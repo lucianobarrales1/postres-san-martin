@@ -100,9 +100,23 @@ td input.t{min-width:118px;font-size:14px;padding:6px 6px}
 .f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;margin:10px 0}
 .f label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--mut)}
 .note{font-size:14px;color:var(--mut);margin:6px 0}
-.lote{display:grid;grid-template-columns:minmax(0,1fr) 78px auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.lote .v{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--soft);white-space:nowrap}
-.v.h{background:var(--car);color:#3a1c17}.v.x{background:var(--rasp);color:#fff}
+.pl{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line);max-width:640px;margin-top:12px}
+.pr,.pt{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px) 46px;gap:5px;align-items:center;padding:5px 8px 5px 12px}
+.pt{position:sticky;top:0;z-index:2;background:var(--choc);color:#fbe9e1;border-radius:16px 16px 0 0;font-weight:800;text-align:center;line-height:1.15;padding-top:8px;padding-bottom:8px}
+.pt>:first-child{text-align:left}.pt b{display:block;font-size:17px}.pt small{font-size:12px;font-weight:700;display:block}
+.pt .vh{background:var(--car);color:#3a1c17;border-radius:8px;padding:2px 0}
+.pr{border-left:7px solid var(--g);border-bottom:1px solid var(--line)}
+.pr.sep{border-top:5px solid var(--bg)}
+.pr:last-child{border-radius:0 0 16px 16px}
+.pn{font-weight:800;font-size:16px;line-height:1.15;overflow-wrap:break-word}
+.tg{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.tg.p{background:var(--choc);color:#fff;border-color:var(--choc)}.tg.d{background:var(--rasp);color:#fff;border-color:var(--rasp)}
+.pq{width:100%;height:46px;text-align:center;font-weight:800;font-size:19px;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:0}
+.pq::placeholder{color:var(--mut);opacity:.5;font-weight:600}
+.pq:not(:placeholder-shown){border-color:var(--car);background:var(--car2)}
+.pq:focus{border-color:var(--rasp);outline:0;box-shadow:0 0 0 2px var(--rasp)}
+.pz{text-align:center;font-family:"Baloo 2";font-weight:800;font-size:22px;color:var(--mut)}
+.pr.ok .pz{color:var(--rasp)}
 .grp{background:var(--card);border-radius:16px;padding:6px 18px 8px;margin-top:12px;box-shadow:0 1px 0 var(--line)}
 .grp h3{font-size:21px;padding-top:8px;display:flex;justify-content:space-between;gap:8px}
 .grp h3 span{font-family:"Nunito Sans";font-size:15px;color:var(--mut)}
@@ -110,7 +124,7 @@ td input.t{min-width:118px;font-size:14px;padding:6px 6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--choc);color:#fbe9e1;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 .dim{opacity:.55;pointer-events:none}
-@media(max-width:640px){nav .brand{flex-basis:100%}nav a{padding:8px 12px}.hero{grid-template-columns:1fr}.it .nm{font-size:17px}.lote{grid-template-columns:minmax(0,1fr) 72px auto}.lote .dt{grid-column:1/-1}}
+@media(max-width:640px){nav .brand{flex-basis:100%}nav a{padding:8px 12px}.hero{grid-template-columns:1fr}.it .nm{font-size:17px}.pr,.pt{grid-template-columns:minmax(0,1fr) repeat(3,52px) 42px;gap:4px;padding-left:8px;padding-right:6px}.seg{display:flex}.seg button{flex:1;padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -424,7 +438,7 @@ function calc(D){
  const dia=S.stock.dia;
  if(dia&&lotes.some(l=>l.v>=D&&l.f<=D)){
   if(dia<add(D,-1))warn.push('📦 El stock cargado es del conteo del '+dm(dia)+': para este pedido hace falta el del '+dm(add(D,-1))+'.');
-  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('📦 La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock cargá solo lo que queda libre.');
+  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('📦 La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock va solo lo que queda libre.');
  }
  if(budin){items.push({key:'TT:budin',t:'TT',r:'budin',q:1,s:0,c:0,sur:0,src:[],nota:'1 bandeja para todo el día'});
   warn.push('🍞 Hay budín de pan en el turno tarde: el pan tenía que quedar en remojo desde el turno mañana.')}
@@ -485,12 +499,12 @@ function hero(res){
  const{inf}=res,p=res.p,D=S.date;
  const g=inf.g?res.c.guard[inf.g-1]:null;
  $('hero').innerHTML=`<div>
-  <h1>${S.tab==='pedido'?'Postres para el '+esc(dm(D)):S.tab==='stock'?'Stock por lote':'Ajustes'}</h1>
-  <div class="sub">${S.tab==='pedido'?'Turno tarde del '+esc(dm(add(D,-1)))+' y turno mañana del '+esc(dm(D)):S.tab==='stock'?S.stock.dia?'Último conteo: '+esc(dm(S.stock.dia)):'Cargá el conteo tal cual, como en la planilla':'Todos los números que usa el cálculo'}</div>
+  <h1>${S.tab==='pedido'?'Postres para el '+esc(dm(D)):S.tab==='stock'?'Stock de postres':'Ajustes'}</h1>
+  <div class="sub">${S.tab==='pedido'?'Turno tarde del '+esc(dm(add(D,-1)))+' y turno mañana del '+esc(dm(D)):S.tab==='stock'?'Conteo del '+esc(dm(today())):'Todos los números que usa el cálculo'}</div>
   ${S.tab==='pedido'?`<div class="datebox"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(D)}" aria-label="Día de servicio"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Mañana</button></div>
   <div class="chips"><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
  </div>
- ${S.tab==='pedido'?`<div><div class="segl">Raciones</div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio de comanda</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda del día</button></div></div>`:S.tab==='stock'?`<div><div class="segl">¿Cuándo contaste?</div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${S.stock.mom!=='cena'}">🍽️ Después del almuerzo</button><button id="ccena" aria-pressed="${S.stock.mom==='cena'}">🌙 Después de la cena</button></div></div>`:''}`;
+ ${S.tab==='pedido'?`<div><div class="segl">Raciones</div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio de comanda</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda del día</button></div></div>`:S.tab==='stock'?`<div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${vista()!=='cena'}">🍽️ Post almuerzo</button><button id="ccena" aria-pressed="${vista()==='cena'}">🌙 Post cena</button></div></div>`:''}`;
 }
 function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
@@ -558,30 +572,65 @@ function item(it,c){
  <button class="sb" data-mv="${esc(it.key)}" title="Pasar al ${other==='TT'?'turno tarde':'turno mañana'}" aria-label="Pasar al otro turno">⇄</button><button class="sb" data-del="${esc(it.key)}" title="Quitar" aria-label="Quitar">✕</button></div>
  ${det?`<div class="det">${esc(det)}</div>`:''}${ing?`<div class="ing">${esc(ing)}</div>`:''}</li>`;
 }
-function vStock(){
- const c=C();hero({inf:{},p:{},c});
- const T=today(),L=(S.stock.lotes||[]).slice().sort((a,b)=>a.f<b.f?-1:1);
- const grp={};for(const l of L)(grp[l.r]=grp[l.r]||[]).push(l);
- const venc=l=>{const v=add(l.f,2),d=dn(v)-dn(T);return d<0?['x','VENCIDO']:d===0?['h','vence hoy']:d===1?['h','vence mañana']:['','vence '+dm(v)]};
- const opts=Object.keys(c.rec).filter(k=>k!=='remojo').map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('');
- const nv=L.filter(l=>add(l.f,2)<T).length;
- let h=`<div class="grp"><h3>➕ Cargar lote</h3>
-  <div class="f"><label>Postre<select id="nl-r">${opts}</select></label>
-  <label>Envase<select id="nl-e"><option value="s">Vaso 180</option><option value="p">Postrero de sala (vajilla)</option><option value="c">Postrero de comedor</option></select></label>
-  <label>Cantidad<input id="nl-q" type="number" inputmode="numeric" min="0" step="1"></label>
-  <label>Elaborado el<input id="nl-f" type="date" value="${T}"></label>
-  <button class="btn r" id="nl-add">Guardar lote</button></div>
-  <p class="note">Un lote dura 2 días: elaborado el 13 sirve el 13, 14 y 15, y se descarta el 16. ${T<c.anc?'Hasta el '+esc(dm(add(c.anc,-1)))+' la cena es de las listas viejas: cargá solo lo que queda <b>libre</b>, sin lo de la cena de hoy.':S.stock.mom==='cena'?'Cargá <b>todo lo que quedó</b> después de la cena.':'Cargá <b>todo lo que contaste</b>: lo de la cena y la colación TT de hoy se descuenta solo.'} Se usa siempre el más viejo primero.</p>
-  ${nv?`<button class="btn l" id="clr">🗑️ Borrar ${nv} lote${nv>1?'s':''} vencido${nv>1?'s':''}</button>`:''}</div>`;
- const no=L.length?noche(c):null;
+/* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, etiqueta] */
+const PLAN=[[1,'gela','p','Gela','POSTRERO'],[1,'gela','s','Gela','180'],[1,'gelad','s','Gela','DIET'],
+ [2,'flan','p','Flan','POSTRERO'],[2,'flan','s','Flan','180'],[2,'fland','s','Flan','DIET'],
+ [3,'fasada','s','Fruta asada',''],[3,'fasadad','s','Fruta asada','DIET'],[4,'comp','s','Compota','AZÚCAR'],[4,'compd','s','Compota','DIET'],
+ [5,'fec','s','Fécula',''],[5,'feccac','s','Fécula cacao','DIET'],
+ [6,'pvai','s','Postre vainilla',''],[6,'pch','s','Postre choco',''],[6,'pddl','s','Postre D.D. leche',''],
+ [1,'gelal','s','Gela c/ leche',''],[1,'gelald','s','Gela c/ leche','DIET'],
+ [7,'gelast','s','Gela s/ TACC',''],[7,'flanstl','s','Flan s/ TACC',''],
+ [8,'gela','c','Gela','COMEDOR'],[8,'flan','c','Flan','COMEDOR']];
+const GCOL=['#80615a','#e0245e','#f2a93b','#b5522b','#8a9a3b','#a98467','#7a4a3c','#3f8f8a','#55302a'];
+/* hay dos conteos (post almuerzo y post cena); s.lotes/s.dia/s.mom son siempre los del último cargado, que es el que usa el pedido */
+function conteo(m){const s=S.stock;return s[m]||((s.mom||'alm')===m&&(s.lotes||[]).length&&!s.alm&&!s.cena?{dia:s.dia||'',lotes:s.lotes}:{dia:'',lotes:[]})}
+const vista=()=>S.vst||(S.stock.mom==='cena'&&S.stock.dia===today()?'cena':'alm');
+function setCelda(r,env,f,v){
+ const T=today(),m=vista(),s=clone(S.stock)||{};let k=clone(conteo(m));
+ if(k.dia!==T)k={dia:T,lotes:[],prev:{dia:k.dia,lotes:k.lotes}};
+ const id=r+'-'+env+'-'+f;k.lotes=k.lotes.filter(l=>!(l.r===r&&l.env===env&&l.f===f));if(v>0)k.lotes.push({id,r,env,q:v,f});
+ // si se borra todo lo cargado hoy, vuelve el conteo anterior
+ if(!k.lotes.length&&k.prev)k=k.prev;
+ const o=m==='alm'?'cena':'alm';if(!s[o]){const x=clone(conteo(o));if(x.lotes.length)s[o]=x}
+ s[m]=k;
+ const u=['alm','cena'].filter(x=>s[x]&&s[x].lotes.length).sort((a,b)=>s[a].dia===s[b].dia?(a==='alm'?-1:1):s[a].dia<s[b].dia?-1:1).pop();
+ s.mom=u||m;s.dia=(u?s[u]:k).dia;s.lotes=u?clone(s[u].lotes):[];
+ S.stock=s;save('postres/stock',s);
+}
+const nomMom=m=>m==='cena'?'post cena':'post almuerzo';
+function stArriba(c){
+ const T=today(),m=vista(),k=conteo(m),s=S.stock;let h='';
+ if(m==='alm'&&T<c.anc)h+=`<div class="al">Hasta el ${esc(dm(add(c.anc,-1)))} cargá solo lo <b>libre</b>, sin la cena de hoy: esas listas viejas la app no las conoce.</div>`;
+ if(k.dia!==T&&(s.lotes||[]).length)h+=`<div class="al">Este conteo está sin cargar. El pedido usa el ${s.dia?nomMom(s.mom)+' del '+esc(dm(s.dia)):'último guardado'}.</div>`;
+ return h;
+}
+function stAbajo(c){
+ const m=vista(),T=today();let h='';
+ const no=m==='alm'&&S.stock.mom!=='cena'&&S.stock.dia===T&&(S.stock.lotes||[]).length?noche(c):null;
  if(no&&!no.vieja){const g={};for(const x of no.sale){const k=x.rid+x.env,a=g[k]||(g[k]={r:x.rid,env:x.env,q:0,st:0});a.q+=x.q;a.st+=x.st}
   const G=Object.values(g).map(a=>({...a,q:Math.ceil(a.q-1e-9),st:Math.ceil(a.st-1e-9)})),f=G.filter(a=>a.st<a.q).length;
-  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale la noche del ${esc(dm(no.E))}</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':'')+' en el conteo':'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Hay en el conteo</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>':a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de ese día.</p></div></details>`}
- if(!L.length)h+=`<div class="grp"><p class="empty">No hay lotes cargados. El pedido se calcula como si no hubiera stock.</p></div>`;
- for(const r in grp){const tot=grp[r].reduce((a,l)=>a+l.q,0);
-  h+=`<div class="grp"><h3>${esc((c.rec[r]||{n:r}).n)} <span>${tot} en total</span></h3>${grp[r].map(l=>{const[k,t]=venc(l);
-   return`<div class="lote"><div><b>${l.env==='c'?'Postrero comedor':l.env==='p'?'Postrero sala':'Vaso 180'}</b> · elaborado ${esc(dm(l.f))}</div><input class="qty" id="lq-${esc(l.id)}" data-lq="${esc(l.id)}" type="number" inputmode="numeric" min="0" value="${esc(l.q)}" aria-label="Cantidad"><span class="v ${k} dt">${t}</span><button class="sb" data-ldel="${esc(l.id)}" aria-label="Borrar lote">✕</button></div>`}).join('')}</div>`}
- $('view').innerHTML=h;
+  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale esta noche</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':''):'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Contaste</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>':a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de hoy.</p></div></details>`}
+ return h;
+}
+function vStock(){
+ const c=C();hero({inf:{},p:{},c});
+ const T=today(),m=vista(),k=conteo(m),hoy=k.dia===T,act=hoy?k.lotes:[];
+ // en gris, de guía: lo que se había contado antes
+ const ant=hoy?(k.prev||{lotes:[]}).lotes:k.lotes,alm=conteo('alm'),guia=m==='cena'&&alm.dia===T?alm.lotes:ant;
+ const F=[add(T,-2),add(T,-1),T],val=(L,r,e,f)=>L.filter(l=>l.r===r&&l.env===e&&l.f===f).reduce((a,l)=>a+l.q,0);
+ const filas=PLAN.filter(x=>c.rec[x[1]]),tiene=(r,e)=>filas.some(x=>x[1]===r&&x[2]===e);
+ for(const l of[...act,...guia])if(c.rec[l.r]&&F.includes(l.f)&&!tiene(l.r,l.env))filas.push([0,l.r,l.env,c.rec[l.r].n,l.env==='p'?'POSTRERO':l.env==='c'?'COMEDOR':'']);
+ for(const x of S.xr||[])if(c.rec[x]&&!tiene(x,'s'))filas.push([0,x,'s',c.rec[x].n,'']);
+ let g=null;
+ const tag=t=>t?` <span class="tg${t==='DIET'?' d':t==='POSTRERO'?' p':''}">${t}</span>`:'';
+ $('view').innerHTML=`<div id="st-a" class="alerts" style="max-width:640px;margin-bottom:0">${stArriba(c)}</div>
+ <div class="pl"><div class="pt"><span>Elaborado el</span>${F.map((f,i)=>`<span class="${i?'':'vh'}"><small>${DAYS[pd(f).getDay()]}</small><b>${f.slice(8)}/${f.slice(5,7)}</b><small>${i===0?'vence hoy':i===1?'ayer':'hoy'}</small></span>`).join('')}<span><b>T</b></span></div>
+ ${filas.map(([gr,r,e,n,t])=>{const sep=g!==null&&g!==gr;g=gr;const tot=F.reduce((a,f)=>a+val(act,r,e,f),0);
+  return`<div class="pr${sep?' sep':''}${tot?' ok':''}" style="--g:${GCOL[gr]}"><div class="pn">${esc(n)}${tag(t)}</div>${F.map(f=>{const v=val(act,r,e,f),w=val(guia,r,e,f);
+   return`<input class="pq" id="pq-${r}-${e}-${f}" data-pq="${r}:${e}:${f}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" maxlength="4" value="${v||''}" placeholder="${w||' '}" aria-label="${esc(n+' '+t+', elaborado '+dm(f))}">`}).join('')}<div class="pz">${tot||'–'}</div></div>`}).join('')}</div>
+ <div class="f" style="max-width:640px"><label><select id="xr" aria-label="Agregar otro postre"><option value="">+ Otro postre…</option>${Object.keys(c.rec).filter(x=>x!=='remojo'&&!filas.some(y=>y[1]===x)).map(x=>`<option value="${x}">${esc(c.rec[x].n)}</option>`).join('')}</select></label></div>
+ <p class="note" style="max-width:640px">Se guarda solo. En gris, lo del conteo anterior, de guía: no suma hasta que lo escribas.${m==='alm'&&T>=c.anc?' Cargá todo lo que contaste: la cena y la colación TT de hoy se descuentan solas.':''}</p>
+ <div id="st-b" style="max-width:640px">${stAbajo(c)}</div>`;
 }
 function vAjustes(){
  const c=C();hero({inf:{},p:{},c});
@@ -750,9 +799,7 @@ function mailHref(){const c=C();const to=mailDe(c);if(!to)return'';
 function setOv(key,patch){const p=P();p.ov=p.ov||{};const o=Object.assign({},p.ov[key]||{},patch);
  for(const k in o)if(o[k]==null)delete o[k];if(Object.keys(o).length)p.ov[key]=o;else delete p.ov[key];saveP();render()}
 function setAj(fn){const a=clone(S.aj)||{};fn(a);S.aj=a;save('postres/ajustes',a);render()}
-// el conteo queda con la fecha de hoy; un día nuevo arranca como 'después del almuerzo'
-function contar(s,mom){const T=today();if(mom||s.dia!==T)s.mom=mom||'alm';s.dia=T}
-function setStock(fn){const s=clone(S.stock)||{lotes:[]};s.lotes=s.lotes||[];fn(s);S.stock=s;save('postres/stock',s);render()}
+
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 document.addEventListener('click',e=>{const a=e.target.closest('#ml');if(!a)return;try{navigator.clipboard.writeText(textoPlano()).catch(()=>{})}catch(x){}},true);
 document.addEventListener('click',async e=>{
@@ -776,11 +823,8 @@ document.addEventListener('click',async e=>{
   if(!dlc){toast('Descarga no disponible acá: usá Copiar texto');return}
   try{await dlc.save({filename:'Postres '+S.date+'.html',data:html});toast('Abrilo y imprimilo en A4 horizontal')}catch(err){if(err&&err.code!=='declined')toast('No se pudo descargar')}return}
  if(id==='cp'){try{await navigator.clipboard.writeText(textoPlano());toast('Copiado')}catch(err){toast('No se pudo copiar')}return}
- if(id==='nl-add'){const r=$('nl-r').value,env=$('nl-e').value,qv=pnum($('nl-q').value),f=$('nl-f').value;if(!qv||!f){$('nl-q').focus();return}
-  setStock(s=>{contar(s);s.lotes.push({id:uid(),r,env,q:qv,f})});toast('Lote guardado');return}
- if(ds.ldel){setStock(s=>s.lotes=s.lotes.filter(l=>l.id!==ds.ldel));return}
- if(id==='calm'||id==='ccena'){setStock(s=>contar(s,id==='calm'?'alm':'cena'));toast(id==='calm'?'Conteo de hoy, después del almuerzo':'Conteo de hoy, después de la cena');return}
- if(id==='clr'){const T=today();setStock(s=>s.lotes=s.lotes.filter(l=>add(l.f,2)>=T));return}
+ if(id==='calm'||id==='ccena'){S.vst=id==='calm'?'alm':'cena';render();return}
+
  if(id==='salir'){try{localStorage.removeItem('pst:codigo')}catch(x){}S.code=null;S.needCode=true;S.codeErr='';render();return}
  if(id==='acadd'){setAj(a=>{const col=clone(a.colq||COL0);col[S.ajCT][S.ajCL-1].push({r:'flan',q:0,d:''});a.colq=col});return}
  if(ds.acdel){setAj(a=>{const col=clone(a.colq||COL0);col[S.ajCT][S.ajCL-1].splice(+ds.acdel,1);a.colq=col});return}
@@ -803,7 +847,7 @@ document.addEventListener('change',e=>{
  if(ds.cq){const[s2,i]=ds.cq.split(':');const p=P();p.colq=p.colq||{};p.colq[s2]=p.colq[s2]||{};const v=pnum(el.value);
   const bl=((C().col||COL0)[s2]||[])[info(S.date,C()).n-1]||[];const b=bl[+i];const def=b?(b.f||b.q):null;if(v!=null&&b&&b.f)v=r3(v/kOf(C().rec[b.r]));
   if(v==null||v===def)delete p.colq[s2][i];else p.colq[s2][i]=v;saveP();render();return}
- if(ds.lq){const v=pnum(el.value)??0;setStock(s=>{const l=s.lotes.find(l=>l.id===ds.lq);if(l)l.q=v;contar(s)});return}
+ if(id==='xr'){if(!el.value)return;const x=el.value;S.xr=[...(S.xr||[]),x];render();$('pq-'+x+'-s-'+today())?.focus();return}
  if(ds.ar){const[k,d]=ds.ar.split(':');const v=pnum(el.value);setAj(a=>{a.rac=a.rac||{};a.rac[k]=a.rac[k]||{};if(v==null)delete a.rac[k][d];else a.rac[k][d]=v});return}
  if(id==='ac-l'){S.ajCL=el.value;render();return}if(id==='ac-t'){S.ajCT=el.value;render();return}
  if(ds.ac){const[i,f]=ds.ac.split(':');setAj(a=>{const col=clone(a.colq||COL0);const L=col[S.ajCT][S.ajCL-1];const x=L[+i];if(!x)return;
@@ -831,6 +875,13 @@ document.addEventListener('change',e=>{
  if(ds.ag&&el.value){const[i,f]=ds.ag.split(':');setAj(a=>{const g=clone(Array.isArray(a.ancG)?a.ancG:DEF.ancG);g[+i][f]=el.value;a.ancG=g});return}
 });
 document.addEventListener('toggle',e=>{if(e.target.id==='bx-no')S.openNo=e.target.open;if(e.target.id==='bx-rac')S.openRac=e.target.open;if(e.target.id==='bx-col')S.openCol=e.target.open},true);
+// planilla de stock: suma y guarda mientras se escribe, sin redibujar (no se pierde el teclado)
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.pq)return;
+ const d=el.value.replace(/\D/g,'');if(d!==el.value)el.value=d;const[r,env,f]=el.dataset.pq.split(':');setCelda(r,env,f,Number(d)||0);
+ const row=el.closest('.pr'),t=[...row.querySelectorAll('.pq')].reduce((a,i)=>a+(Number(i.value)||0),0);row.querySelector('.pz').textContent=t||'–';row.classList.toggle('ok',t>0);
+ const c=C();$('st-a').innerHTML=stArriba(c);$('st-b').innerHTML=stAbajo(c)});
+document.addEventListener('focusin',e=>{if(e.target.matches('.pq'))e.target.select()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pq')){e.preventDefault();const L=[...document.querySelectorAll('.pq')];const n=L[L.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.qty,input.n')){e.target.blur()}});
 
 /* ================= Supabase (versión del equipo, fuera de Claude) ================= */

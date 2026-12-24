@@ -134,12 +134,17 @@ Fruta, naranja, banana, manzana sola, durazno, queso y dulce, alfajor, sándwich
 - Cada lote tiene postre, envase, cantidad y fecha de elaboración.
 - **Dura 2 días**: elaborado el 13, sirve el 13, el 14 y el 15, y se descarta el 16.
 - Se usa siempre **el más viejo primero**.
-- Arriba, en Stock, se elige **cuándo se contó**:
-  - **Después del almuerzo** (lo normal): se carga el conteo **tal cual**, y la app descuenta sola la cena y la colación TT de esa noche, siempre del lote más viejo.
-  - **Después de la cena**: no se descuenta nada.
-- Al cargar o cambiar un lote, el conteo queda con la fecha de ese día y, si es un día nuevo, vuelve a "Después del almuerzo". Se guarda en `postres/stock` como `dia` y `mom`.
+- **La pantalla de Stock copia la planilla de papel** de Luciano (mismos renglones y orden):
+  - un renglón por postre y envase, con **3 casilleros** (elaborado anteayer, ayer y hoy, porque dura 2 días) y la **T**, que se suma sola;
+  - arriba, dos conteos separados: **Post almuerzo** y **Post cena**;
+  - se guarda solo mientras se escribe; en gris se ve el conteo anterior, de guía, y no suma;
+  - renglones agregados a los del papel: fruta asada diet, y comedor separado en gela y flan. El resto va en "+ Otro postre".
+- **Post almuerzo:** se carga el conteo **tal cual**; la app descuenta sola la cena y la colación TT de esa noche, siempre del lote más viejo.
+- **Post cena:** no se descuenta nada.
+- El pedido usa **el último conteo cargado**. Uno vacío no pisa al anterior.
+- En `postres/stock`: `alm` y `cena` guardan cada conteo (`dia`, `lotes`, `prev`); `lotes`, `dia` y `mom` son la copia del que usa el pedido.
 - El descuento usa las raciones de ese día (o la comanda real, si se cargó). Las cantidades fijas de la colación TT se descuentan enteras.
-- "🌙 Sale la noche del…" muestra qué se descuenta y si alcanza el conteo.
+- "🌙 Sale esta noche" muestra qué se descuenta y si alcanza el conteo.
 - **Hasta el 10/01/2027 no descuenta**: esas cenas son de las listas viejas. Ahí se carga solo lo libre, y la app avisa.
 - Si el conteo no es del día anterior al servicio, el pedido lo avisa.
 - Lo que sobra del turno tarde se descuenta de lo que necesita el turno mañana.
