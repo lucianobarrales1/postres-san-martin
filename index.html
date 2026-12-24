@@ -320,8 +320,8 @@ function tieneBudin(c,inf,p){
 /* ================= cálculo del pedido ================= */
 const ORD=['ctm','alm','ctt','cena'];
 const TAN={ctm:'TT',alm:'TT',ctt:'TM',cena:'TM'};
-function calc(D){
- const c=C(),inf=info(D,c),p=P(),{r:R,base}=raciones(D,c,inf,p);
+// lo que se sirve un día: postres por servicio, cantidades fijas y si hay budín
+function demanda(c,inf,p,R){
  const dem=[];
  const fixed=[];let budin=false;
  for(const s of ORD){
@@ -329,7 +329,7 @@ function calc(D){
     if(x.f)fixed.push({t:TAN[s],r:x.r,q:x.f,nota:'fijo · '+SN[s]+(x.d?' ('+x.d+')':'')});else if(x.q>0)dem.push({s,d:x.d||'',name:c.rec[x.r].n,rid:x.r,env:'s',q:x.q,iddsi:!!x.i})});continue}
   for(const d of SDIETS[s]){
   const qn=R[s][d];if(!qn)continue;const name=postreDe(c,inf,s,d);let rid=mapRec(name,d,c);
-  if(rid==='budin'){budin=true;rid=null;dem.push({s,d,name:name+' (sale de la bandeja del día)',rid,env:'s',q:qn});continue}
+  if(rid==='budin'){budin=true;rid=null;dem.push({s,d,name:name+' (sale de la bandeja del día)',rid,env:'s',q:qn,bud:true});continue}
   let qq=qn;if(s==='alm'&&d==='gen')qq=Math.max(0,qn-c.nef);if(!qq)continue;
   dem.push({s,d,name,rid,env:d==='aut'?'c':'s',q:qq});
  }
@@ -339,12 +339,33 @@ function calc(D){
    let left=P;for(const x of dem.filter(x=>x.s===s&&x.rid===r&&x.env==='s'&&!/^i[456]$/.test(x.d)).sort((a,b)=>a.d==='gen'?-1:1)){const t=Math.min(x.q,left);x.q-=t;left-=t;if(left<=0)break}
    dem.push({s,d:'ps',name:c.rec[r].n+' (postrero de sala)',rid:r,env:'p',q:P,pstock:v==='stock'});}
  }
- const lotes=(S.stock.lotes||[]).filter(l=>l.q>0&&c.rec[l.r]).map(l=>({...l,v:add(l.f,2)}));
- const pool0=()=>lotes.filter(l=>l.v>=D&&l.f<=D).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0).map(l=>({...l,left:l.q}));
- const alloc=(pool)=>{for(const x of dem){x.st=0;x.rest=x.q;x.comodin=0;if(!x.rid)continue;
+ return{dem,fixed,budin};
+}
+// saca del stock (pool, del más viejo al más nuevo) lo que alcance para cada postre
+function asignar(dem,pool){for(const x of dem){x.st=0;x.rest=x.q;x.comodin=0;if(!x.rid)continue;
   for(const l of pool){if(x.rest<=0)break;if(l.r!==x.rid||l.env!==x.env||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t}
   if(x.env==='p'&&x.rest>0)for(const l of pool){if(x.rest<=0)break;if(l.r!==x.rid||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t}
-  if(x.iddsi&&x.rest>0)for(const l of pool){if(x.rest<=0)break;if(l.r!=='gelald'||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t;x.comodin=(x.comodin||0)+t}}};
+  if(x.iddsi&&x.rest>0)for(const l of pool){if(x.rest<=0)break;if(l.r!=='gelald'||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t;x.comodin=(x.comodin||0)+t}}}
+const lotesOk=c=>(S.stock.lotes||[]).filter(l=>l.q>0&&c.rec[l.r]).map(l=>({...l,v:add(l.f,2)}));
+const enUso=(lotes,D)=>lotes.filter(l=>l.v>=D&&l.f<=D).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0).map(l=>({...l,left:l.q}));
+/* conteo de después del almuerzo: incluye lo ya hecho para la cena y la colación TT de ese día (E).
+   Devuelve lo que sale esa noche y cuánto queda de cada lote. null = no hay nada que descontar */
+function noche(c){
+ const E=S.stock.dia;if(!E||S.stock.mom==='cena')return null;
+ if(E<c.anc)return{E,vieja:true};
+ const p=S.ped[E]||LS.get(pedPath(E))||{},inf=info(E,c),{r:R}=raciones(E,c,inf,p),{dem,fixed}=demanda(c,inf,p,R);
+ const sale=fixed.filter(f=>f.t==='TM').map(f=>({s:'ctt',rid:f.r,env:'s',q:Math.round(f.q*(c.rec[f.r].ys||1))}))
+  .concat(dem.filter(x=>x.s==='cena'||x.s==='ctt').map(x=>x.bud?{...x,rid:'budin'}:x)).filter(x=>x.rid&&x.q>0);
+ const pool=enUso(lotesOk(c),E);asignar(sale,pool);
+ const queda={};for(const l of pool)queda[l.id]=Math.floor(l.left+1e-9);
+ return{E,sale,queda};
+}
+function calc(D){
+ const c=C(),inf=info(D,c),p=P(),{r:R,base}=raciones(D,c,inf,p);
+ const{dem,fixed,budin}=demanda(c,inf,p,R);
+ const no=noche(c),desc=no&&!no.vieja&&D>no.E;
+ const lotes=lotesOk(c).map(l=>desc&&l.id in no.queda?{...l,q:no.queda[l.id]}:l).filter(l=>l.q>0);
+ const pool0=()=>enUso(lotes,D),alloc=pool=>asignar(dem,pool);
  // pasada 1
  let pool=pool0();alloc(pool);
  const old=pool.filter(l=>l.v===D&&l.left>0);
@@ -400,11 +421,16 @@ function calc(D){
   items.push({key,t:f.t,r:f.r,q:f.q,s:0,c:0,sur:0,src:[],nota:f.nota})}
  // budín de pan: 1 bandeja por día, la hace el turno tarde
  const warn=[];
+ const dia=S.stock.dia;
+ if(dia&&lotes.some(l=>l.v>=D&&l.f<=D)){
+  if(dia<add(D,-1))warn.push('📦 El stock cargado es del conteo del '+dm(dia)+': para este pedido hace falta el del '+dm(add(D,-1))+'.');
+  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('📦 La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock cargá solo lo que queda libre.');
+ }
  if(budin){items.push({key:'TT:budin',t:'TT',r:'budin',q:1,s:0,c:0,sur:0,src:[],nota:'1 bandeja para todo el día'});
   warn.push('🍞 Hay budín de pan en el turno tarde: el pan tenía que quedar en remojo desde el turno mañana.')}
  const D1=add(D,1),inf1=info(D1,c);
  if(!inf1.before&&tieneBudin(c,inf1,S.ped[D1]||{}))items.push({key:'TM:remojo',t:'TM',r:'remojo',q:1,s:0,c:0,sur:0,src:[],nota:'para el budín de mañana ('+dm(D1)+')'});
- return{c,inf,R,base,dem,items,u7,emInfo,warn,lotes,tonight:lotes.filter(l=>l.v===add(D,-1)),p};
+ return{c,inf,R,base,dem,items,u7,emInfo,warn,lotes,tonight:lotes.filter(l=>l.v===add(D,-1)),noche:desc?no:null,p};
 }
 function final(res){
  const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},del=[];
@@ -460,11 +486,11 @@ function hero(res){
  const g=inf.g?res.c.guard[inf.g-1]:null;
  $('hero').innerHTML=`<div>
   <h1>${S.tab==='pedido'?'Postres para el '+esc(dm(D)):S.tab==='stock'?'Stock por lote':'Ajustes'}</h1>
-  <div class="sub">${S.tab==='pedido'?'Turno tarde del '+esc(dm(add(D,-1)))+' y turno mañana del '+esc(dm(D)):S.tab==='stock'?'Lo que queda libre en la cámara, del más viejo al más nuevo':'Todos los números que usa el cálculo'}</div>
+  <div class="sub">${S.tab==='pedido'?'Turno tarde del '+esc(dm(add(D,-1)))+' y turno mañana del '+esc(dm(D)):S.tab==='stock'?S.stock.dia?'Último conteo: '+esc(dm(S.stock.dia)):'Cargá el conteo tal cual, como en la planilla':'Todos los números que usa el cálculo'}</div>
   ${S.tab==='pedido'?`<div class="datebox"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(D)}" aria-label="Día de servicio"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Mañana</button></div>
   <div class="chips"><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
  </div>
- ${S.tab==='pedido'?`<div><div class="segl">Raciones</div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio de comanda</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda del día</button></div></div>`:''}`;
+ ${S.tab==='pedido'?`<div><div class="segl">Raciones</div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio de comanda</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda del día</button></div></div>`:S.tab==='stock'?`<div><div class="segl">¿Cuándo contaste?</div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${S.stock.mom!=='cena'}">🍽️ Después del almuerzo</button><button id="ccena" aria-pressed="${S.stock.mom==='cena'}">🌙 Después de la cena</button></div></div>`:''}`;
 }
 function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
@@ -515,6 +541,7 @@ function vPedido(){
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Pedido</th><th>Del stock</th><th>A elaborar</th></tr></thead><tbody>
   ${Object.entries(agg).map(([r,a])=>`<tr><td>${esc(c.rec[r].n)}</td><td>${num(a.q)}</td><td>${num(a.st)}</td><td><b>${num(a.rest)}</b></td></tr>`).join('')}
   </tbody></table></div>
+  ${res.noche?`<p class="note"><b>Stock:</b> del conteo del ${esc(dm(res.noche.E))} ya se descontó la cena y la colación TT de esa noche.</p>`:''}
   ${res.emInfo.length?`<p class="note"><b>Stock de emergencia:</b> ${res.emInfo.map(e=>esc(c.rec[e.r].n)+(e.p?' en postrero de sala':'')+' '+e.E+' (queda '+num(e.have)+' + sobra '+num(Math.floor(e.sur))+(e.falta>0?' → se agregan '+Math.ceil(e.falta)+' al turno mañana':' ✓')+')').join(' · ')}</p>`:''}
   ${res.dem.some(x=>x.comodin)?`<p class="note"><b>Comodín:</b> ${res.dem.filter(x=>x.comodin).map(x=>x.comodin+' gela c/ leche diet cubren '+esc(x.name)+' ('+esc(x.d)+')').join(' · ')}</p>`:''}
   ${skip.length?`<p class="note"><b>No se elaboran:</b> ${esc(skip.join(', '))}.</p>`:''}
@@ -544,8 +571,12 @@ function vStock(){
   <label>Cantidad<input id="nl-q" type="number" inputmode="numeric" min="0" step="1"></label>
   <label>Elaborado el<input id="nl-f" type="date" value="${T}"></label>
   <button class="btn r" id="nl-add">Guardar lote</button></div>
-  <p class="note">Un lote dura 2 días: elaborado el 13 sirve el 13, 14 y 15, y se descarta el 16. Cargá lo que queda <b>libre</b> (sin contar lo reservado para la cena de hoy). Se usa siempre el más viejo primero.</p>
+  <p class="note">Un lote dura 2 días: elaborado el 13 sirve el 13, 14 y 15, y se descarta el 16. ${T<c.anc?'Hasta el '+esc(dm(add(c.anc,-1)))+' la cena es de las listas viejas: cargá solo lo que queda <b>libre</b>, sin lo de la cena de hoy.':S.stock.mom==='cena'?'Cargá <b>todo lo que quedó</b> después de la cena.':'Cargá <b>todo lo que contaste</b>: lo de la cena y la colación TT de hoy se descuenta solo.'} Se usa siempre el más viejo primero.</p>
   ${nv?`<button class="btn l" id="clr">🗑️ Borrar ${nv} lote${nv>1?'s':''} vencido${nv>1?'s':''}</button>`:''}</div>`;
+ const no=L.length?noche(c):null;
+ if(no&&!no.vieja){const g={};for(const x of no.sale){const k=x.rid+x.env,a=g[k]||(g[k]={r:x.rid,env:x.env,q:0,st:0});a.q+=x.q;a.st+=x.st}
+  const G=Object.values(g).map(a=>({...a,q:Math.ceil(a.q-1e-9),st:Math.ceil(a.st-1e-9)})),f=G.filter(a=>a.st<a.q).length;
+  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale la noche del ${esc(dm(no.E))}</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':'')+' en el conteo':'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Hay en el conteo</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>':a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de ese día.</p></div></details>`}
  if(!L.length)h+=`<div class="grp"><p class="empty">No hay lotes cargados. El pedido se calcula como si no hubiera stock.</p></div>`;
  for(const r in grp){const tot=grp[r].reduce((a,l)=>a+l.q,0);
   h+=`<div class="grp"><h3>${esc((c.rec[r]||{n:r}).n)} <span>${tot} en total</span></h3>${grp[r].map(l=>{const[k,t]=venc(l);
@@ -719,6 +750,8 @@ function mailHref(){const c=C();const to=mailDe(c);if(!to)return'';
 function setOv(key,patch){const p=P();p.ov=p.ov||{};const o=Object.assign({},p.ov[key]||{},patch);
  for(const k in o)if(o[k]==null)delete o[k];if(Object.keys(o).length)p.ov[key]=o;else delete p.ov[key];saveP();render()}
 function setAj(fn){const a=clone(S.aj)||{};fn(a);S.aj=a;save('postres/ajustes',a);render()}
+// el conteo queda con la fecha de hoy; un día nuevo arranca como 'después del almuerzo'
+function contar(s,mom){const T=today();if(mom||s.dia!==T)s.mom=mom||'alm';s.dia=T}
 function setStock(fn){const s=clone(S.stock)||{lotes:[]};s.lotes=s.lotes||[];fn(s);S.stock=s;save('postres/stock',s);render()}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 document.addEventListener('click',e=>{const a=e.target.closest('#ml');if(!a)return;try{navigator.clipboard.writeText(textoPlano()).catch(()=>{})}catch(x){}},true);
@@ -744,8 +777,9 @@ document.addEventListener('click',async e=>{
   try{await dlc.save({filename:'Postres '+S.date+'.html',data:html});toast('Abrilo y imprimilo en A4 horizontal')}catch(err){if(err&&err.code!=='declined')toast('No se pudo descargar')}return}
  if(id==='cp'){try{await navigator.clipboard.writeText(textoPlano());toast('Copiado')}catch(err){toast('No se pudo copiar')}return}
  if(id==='nl-add'){const r=$('nl-r').value,env=$('nl-e').value,qv=pnum($('nl-q').value),f=$('nl-f').value;if(!qv||!f){$('nl-q').focus();return}
-  setStock(s=>s.lotes.push({id:uid(),r,env,q:qv,f}));toast('Lote guardado');return}
+  setStock(s=>{contar(s);s.lotes.push({id:uid(),r,env,q:qv,f})});toast('Lote guardado');return}
  if(ds.ldel){setStock(s=>s.lotes=s.lotes.filter(l=>l.id!==ds.ldel));return}
+ if(id==='calm'||id==='ccena'){setStock(s=>contar(s,id==='calm'?'alm':'cena'));toast(id==='calm'?'Conteo de hoy, después del almuerzo':'Conteo de hoy, después de la cena');return}
  if(id==='clr'){const T=today();setStock(s=>s.lotes=s.lotes.filter(l=>add(l.f,2)>=T));return}
  if(id==='salir'){try{localStorage.removeItem('pst:codigo')}catch(x){}S.code=null;S.needCode=true;S.codeErr='';render();return}
  if(id==='acadd'){setAj(a=>{const col=clone(a.colq||COL0);col[S.ajCT][S.ajCL-1].push({r:'flan',q:0,d:''});a.colq=col});return}
@@ -769,7 +803,7 @@ document.addEventListener('change',e=>{
  if(ds.cq){const[s2,i]=ds.cq.split(':');const p=P();p.colq=p.colq||{};p.colq[s2]=p.colq[s2]||{};const v=pnum(el.value);
   const bl=((C().col||COL0)[s2]||[])[info(S.date,C()).n-1]||[];const b=bl[+i];const def=b?(b.f||b.q):null;if(v!=null&&b&&b.f)v=r3(v/kOf(C().rec[b.r]));
   if(v==null||v===def)delete p.colq[s2][i];else p.colq[s2][i]=v;saveP();render();return}
- if(ds.lq){const v=pnum(el.value)??0;setStock(s=>{const l=s.lotes.find(l=>l.id===ds.lq);if(l)l.q=v});return}
+ if(ds.lq){const v=pnum(el.value)??0;setStock(s=>{const l=s.lotes.find(l=>l.id===ds.lq);if(l)l.q=v;contar(s)});return}
  if(ds.ar){const[k,d]=ds.ar.split(':');const v=pnum(el.value);setAj(a=>{a.rac=a.rac||{};a.rac[k]=a.rac[k]||{};if(v==null)delete a.rac[k][d];else a.rac[k][d]=v});return}
  if(id==='ac-l'){S.ajCL=el.value;render();return}if(id==='ac-t'){S.ajCT=el.value;render();return}
  if(ds.ac){const[i,f]=ds.ac.split(':');setAj(a=>{const col=clone(a.colq||COL0);const L=col[S.ajCT][S.ajCL-1];const x=L[+i];if(!x)return;
@@ -796,7 +830,7 @@ document.addEventListener('change',e=>{
  if(id==='aj-anc'&&el.value){setAj(a=>a.anc=el.value);return}
  if(ds.ag&&el.value){const[i,f]=ds.ag.split(':');setAj(a=>{const g=clone(Array.isArray(a.ancG)?a.ancG:DEF.ancG);g[+i][f]=el.value;a.ancG=g});return}
 });
-document.addEventListener('toggle',e=>{if(e.target.id==='bx-rac')S.openRac=e.target.open;if(e.target.id==='bx-col')S.openCol=e.target.open},true);
+document.addEventListener('toggle',e=>{if(e.target.id==='bx-no')S.openNo=e.target.open;if(e.target.id==='bx-rac')S.openRac=e.target.open;if(e.target.id==='bx-col')S.openCol=e.target.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.qty,input.n')){e.target.blur()}});
 
 /* ================= Supabase (versión del equipo, fuera de Claude) ================= */
@@ -830,7 +864,7 @@ async function sbPoll(){
 }
 const editing=()=>{const a=document.activeElement;return a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
 async function sbStart(){
- try{S.since=null;await sbLoad(['postres/ajustes','postres/stock',pedPath(S.date),pedPath(add(S.date,1))]);S.needCode=false;S.codeErr='';LS.set('codigo',S.code);render();for(const p in q)flush(p)}
+ try{S.since=null;await sbLoad(['postres/ajustes','postres/stock',pedPath(S.date),pedPath(add(S.date,1)),pedPath(add(S.date,-1))]);S.needCode=false;S.codeErr='';LS.set('codigo',S.code);render();for(const p in q)flush(p)}
  catch(e){if(e.code==='codigo'){S.needCode=true;S.codeErr='Ese código no es el del equipo.';S.code=null;try{localStorage.removeItem('pst:codigo')}catch(x){}}else{S.codeErr='';S.off=true;toast('Sin conexión: se usa lo último guardado en este teléfono')}render()}
 }
 function vLogin(){
@@ -843,12 +877,12 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='lg')return;e.prev
 let unPed=null;
 function subPed(){
  if(unPed){unPed();unPed=null}
- if(S.sb){if(S.code&&!S.needCode)sbLoad([pedPath(S.date),pedPath(add(S.date,1))]).then(ch=>{if(ch)render()}).catch(()=>{});return}
+ if(S.sb){if(S.code&&!S.needCode)sbLoad([pedPath(S.date),pedPath(add(S.date,1)),pedPath(add(S.date,-1))]).then(ch=>{if(ch)render()}).catch(()=>{});return}
  if(!S.db)return;const d=S.date;
  unPed=S.db.doc(pedPath(d)).onSnapshot(sn=>{if(sn.metadata.fromCache&&!sn.exists)return;if(q[pedPath(d)]||busy[pedPath(d)])return;
   const v=sn.exists?clone(sn.data()):{};if(JSON.stringify(v)===JSON.stringify(S.ped[d]||{}))return;S.ped[d]=v;LS.set(pedPath(d),v);render()},()=>{});
- // el día siguiente se usa para el pan en remojo
- const d1=add(d,1);S.db.doc(pedPath(d1)).get().then(sn=>{if(sn.exists&&!q[pedPath(d1)]){S.ped[d1]=clone(sn.data());if(S.date===d)render()}}).catch(()=>{});
+ // el día siguiente se usa para el pan en remojo; el anterior, para descontar la cena
+ for(const d1 of[add(d,1),add(d,-1)])S.db.doc(pedPath(d1)).get().then(sn=>{if(sn.exists&&!q[pedPath(d1)]){S.ped[d1]=clone(sn.data());if(S.date===d)render()}}).catch(()=>{});
 }
 function setDate(d){S.date=d;location.hash='pedido';subPed();render();window.scrollTo({top:0})}
 function route(){const h=location.hash.slice(1);S.tab=['stock','ajustes'].includes(h)?h:'pedido';render()}

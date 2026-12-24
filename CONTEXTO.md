@@ -134,7 +134,14 @@ Fruta, naranja, banana, manzana sola, durazno, queso y dulce, alfajor, sándwich
 - Cada lote tiene postre, envase, cantidad y fecha de elaboración.
 - **Dura 2 días**: elaborado el 13, sirve el 13, el 14 y el 15, y se descarta el 16.
 - Se usa siempre **el más viejo primero**.
-- Se carga **el stock libre**, sin lo reservado para la cena de hoy.
+- Arriba, en Stock, se elige **cuándo se contó**:
+  - **Después del almuerzo** (lo normal): se carga el conteo **tal cual**, y la app descuenta sola la cena y la colación TT de esa noche, siempre del lote más viejo.
+  - **Después de la cena**: no se descuenta nada.
+- Al cargar o cambiar un lote, el conteo queda con la fecha de ese día y, si es un día nuevo, vuelve a "Después del almuerzo". Se guarda en `postres/stock` como `dia` y `mom`.
+- El descuento usa las raciones de ese día (o la comanda real, si se cargó). Las cantidades fijas de la colación TT se descuentan enteras.
+- "🌙 Sale la noche del…" muestra qué se descuenta y si alcanza el conteo.
+- **Hasta el 10/01/2027 no descuenta**: esas cenas son de las listas viejas. Ahí se carga solo lo libre, y la app avisa.
+- Si el conteo no es del día anterior al servicio, el pedido lo avisa.
 - Lo que sobra del turno tarde se descuenta de lo que necesita el turno mañana.
 
 ### 7ma y UAC
@@ -355,6 +362,6 @@ Todo queda guardado por día.
 - **Conteo de stock** (Luciano tiene una planilla de Word en papel, con cantidad y fecha de elaboración por postre y envase: gelatina en postrero, gelatina en vaso 180, gelatina diet, flan en postrero, etc.):
   - **Después del almuerzo:** es el conteo que se usa para **armar el pedido**.
   - **Después de la cena:** es solo un control, para ver si falta algo y mandarlo a hacer esa tarde como emergencia para la mañana siguiente. Con los postres automáticos no debería faltar.
-  - **Mejora pendiente:** el conteo de después del almuerzo **incluye los postres ya hechos para la cena y la colación TT de hoy**. Hoy la app pide cargar solo el stock libre. Conviene que la app descuente sola lo que sale esa noche, para que se pueda cargar el conteo tal cual.
+  - **Hecho el 24/12/2026:** la app descuenta sola la cena y la colación TT de esa noche (ver "Stock por lote").
 - **Datos de cada versión:** la versión del equipo (GitHub) guarda en Supabase y **arranca sin stock cargado**. Lo que se haya cargado en el artefacto de Claude queda guardado aparte y no pasa solo a GitHub. El primer día hay que cargar el stock en la versión de GitHub.
 - **Código del equipo:** lo guarda Luciano. Nunca va escrito en el repositorio.
