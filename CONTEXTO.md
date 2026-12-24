@@ -155,7 +155,8 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 - Hasta **26 pacientes de General** por servicio, en almuerzo y cena.
 - Reemplazan el postre de General. Las dietas especiales de esas salas mantienen su postre.
-- También se avisa de lo que vence hoy a la noche.
+- **Lo que vence hoy se usa primero en la cena de hoy, en todos los menús que lleven ese postre. A 7ma y UAC va solo lo que sobra después de eso.** (Regla de Luciano, 24/12/2026.)
+  - Desde el 11/01/2027 la app hace esa cuenta sola. Antes no conoce la cena (hasta el 10/01 rigen las 5 listas de la obra), así que solo lo recuerda en el aviso.
 - **Esto no sale en la hoja impresa**: Luciano lo anota a mano.
 
 ### Stock de emergencia

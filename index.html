@@ -518,7 +518,9 @@ function vPedido(){
  const u7l=[];
  for(const s of['alm','cena'])if(res.u7[s]&&res.u7[s].length)u7l.push(`<li><b>${SN[s]} ${esc(dm(S.date))}:</b> ${res.u7[s].map(x=>x.q+' '+esc(c.rec[x.r].n)+(x.env==='c'?' (comedor)':'')).join(' + ')} <span class="st">en vez del postre General</span></li>`);
  const ton=res.tonight.filter(l=>l.q>0);
- if(ton.length)u7l.unshift(`<li><b>Hoy a la noche (${esc(dm(add(S.date,-1)))}):</b> vencen ${ton.map(l=>l.q+' '+esc(c.rec[l.r].n)).join(' + ')} → hasta ${c.n7} a 7ma / UAC</li>`);
+ // lo que vence hoy primero se usa en la cena; a 7ma/UAC va solo lo que sobra
+ if(ton.length){const q=ton.map(l=>num(l.q)+' '+esc(c.rec[l.r].n)).join(' + '),E=add(S.date,-1),pc=S.stock.mom==='cena'&&S.stock.dia===E;
+  u7l.unshift(`<li><b>Hoy a la noche (${esc(dm(E))}):</b> `+(res.noche?`cubierta la cena, sobran y vencen ${q} → hasta ${c.n7} a 7ma / UAC`:pc?`sobraron de la cena ${q}, que vencen hoy: mañana ya no sirven`:`vencen ${q}. Usalos primero en la cena; <b>solo lo que sobre</b> va a 7ma / UAC (hasta ${c.n7})`)+'</li>')}
  if(u7l.length)h+=`<div class="u7"><h3>🏥 Sobrantes para 7ma y UAC</h3><ul>${u7l.join('')}</ul><div class="note">Solo pacientes de dieta General (hasta ${c.n7}); las dietas especiales de esas salas mantienen su postre. No sale en la hoja impresa.</div></div>`;
  // tandas
  const card=(t)=>{const L=out[t];const day=t==='TT'?add(S.date,-1):S.date;
