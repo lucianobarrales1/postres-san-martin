@@ -58,12 +58,25 @@ main{padding:22px 0 60px}
 .th h2{font-size:28px;font-weight:800}
 .th p{margin:2px 0 0;font-weight:700;font-size:15px;opacity:.9}
 .items{list-style:none;margin:0;padding:4px 0}
-.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.it{border-bottom:1px solid var(--line)}
 .it:last-child{border-bottom:0}
-.it .nm{font-weight:800;font-size:18px}
-.it .nm small{font-weight:700;color:var(--mut);font-size:13px;margin-left:4px}
-.it .det{grid-column:1/-1;color:var(--mut);font-size:14px}
-.it .ing{grid-column:1/-1;font-size:13px;color:var(--mut);background:var(--soft);border-radius:8px;padding:4px 8px}
+.it>details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:11px 16px 11px 18px;min-height:56px}
+.it summary::-webkit-details-marker{display:none}
+.it summary::after{content:"›";color:var(--mut);font-size:22px;line-height:1;transition:transform .15s;justify-self:center}
+.it details[open]>summary::after{transform:rotate(90deg)}
+.it details[open]{background:var(--soft)}
+.it .nm{font-weight:800;font-size:18px;line-height:1.2}
+.it .ca{font-family:"Baloo 2";font-weight:800;font-size:24px;line-height:1;white-space:nowrap;text-align:right}
+.it .ca small{font-family:"Nunito Sans";font-size:14px;font-weight:700;color:var(--mut);margin-left:4px}
+.it .ca.ed{color:var(--rasp)}
+.dd{padding:0 18px 16px;display:grid;gap:12px}
+.dd ul{list-style:none;margin:0;padding:0;font-size:16px;font-weight:600}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
+.dd .st{line-height:1.4}
+.dd .ctl{flex-wrap:wrap}.dd .sb{padding:0 14px;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.ag>summary{list-style:none;cursor:pointer;padding:12px 18px;font-weight:800;color:var(--mut);min-height:48px}
+.ag>summary::-webkit-details-marker{display:none}
 .ctl{display:flex;gap:6px;align-items:center}
 .qty{width:78px;text-align:center;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 4px;font-weight:800;font-size:17px;min-height:44px}
 .qty.ed{border-color:var(--rasp)}
@@ -124,7 +137,7 @@ td input.t{min-width:118px;font-size:14px;padding:6px 6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--choc);color:#fbe9e1;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 .dim{opacity:.55;pointer-events:none}
-@media(max-width:640px){nav .brand{flex-basis:100%}nav a{padding:8px 12px}.hero{grid-template-columns:1fr}.it .nm{font-size:17px}.pr,.pt{grid-template-columns:minmax(0,1fr) repeat(3,52px) 42px;gap:4px;padding-left:8px;padding-right:6px}.seg{display:flex}.seg button{flex:1;padding:8px 6px}}
+@media(max-width:640px){nav .brand{flex-basis:100%}nav a{padding:8px 12px}.hero{grid-template-columns:1fr}.pr,.pt{grid-template-columns:minmax(0,1fr) repeat(3,52px) 42px;gap:4px;padding-left:8px;padding-right:6px}.seg{display:flex}.seg button{flex:1;padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -474,25 +487,6 @@ const unidad=(rc,q)=>{if(!rc)return'';const v=qd(rc,q);if(rc.t==='c')return v===
 const cant=(rc,q)=>num(qd(rc,q))+' '+unidad(rc,q);
 const base=rc=>rc.t==='t'?num(kOf(rc))+' '+unidad(rc,1):rc.t==='c'?'1 cajita':'1 porción';
 function recName(it,c){return it.extra&&!it.extra.r?it.extra.n:(c.rec[it.r]||{}).n||'?'}
-function detalle(it,c){
- const rc=c.rec[it.r];if(!rc)return'';const bits=[];
- if(it.guard)bits.push('para guardería');
- if(it.nota)bits.push(it.nota);
- if(it.s||it.c||it.p){const parts=[];
-  if(it.s)parts.push(Math.ceil(it.s-1e-9)+(rc.t==='u'?'':' '+(rc.e||'vasos')));if(it.p)parts.push(Math.ceil(it.p-1e-9)+' postreros sala');if(it.c)parts.push(Math.ceil(it.c-1e-9)+' postreros comedor');
-  bits.push('se necesitan '+parts.join(' + '));
-  if(it.sur>=1)bits.push('sobran ~'+Math.floor(it.sur+1e-9));
- }
- if(it.src&&it.src.some(x=>x.comodin))bits.push('usa '+it.src.reduce((a,x)=>a+(x.comodin||0),0)+' gela c/ leche diet de comodín');
- if(it.aTM)bits.push(it.aTM+' de la sobra van a la '+(it.cubre?'cena / colación TT (ya no hace falta elaborar en el turno mañana)':'cena / colación TT'));
- if(it.dTT)bits.push('ya descuenta '+it.dTT+' que sobran del turno tarde');
- if(it.emp)bits.push('incluye '+Math.ceil(it.emp)+' postreros sala para stock de emergencia');
- if(it.em)bits.push('incluye '+Math.ceil(it.em)+' para stock de emergencia');
- if(rc.d)bits.push('marcar con "D"');
- if(it.ed)bits.push('calculado: '+cant(rc,it.q));
- if(it.mv)bits.push('movido de '+(it.t==='TT'?'turno tarde':'turno mañana'));
- return bits.join(' · ');
-}
 
 /* ================= vistas ================= */
 function hero(res){
@@ -500,11 +494,11 @@ function hero(res){
  const g=inf.g?res.c.guard[inf.g-1]:null;
  $('hero').innerHTML=`<div>
   <h1>${S.tab==='pedido'?'Postres para el '+esc(dm(D)):S.tab==='stock'?'Stock de postres':'Ajustes'}</h1>
-  <div class="sub">${S.tab==='pedido'?'Turno tarde del '+esc(dm(add(D,-1)))+' y turno mañana del '+esc(dm(D)):S.tab==='stock'?'Conteo del '+esc(dm(today())):'Todos los números que usa el cálculo'}</div>
+  <div class="sub">${S.tab==='pedido'?'':S.tab==='stock'?'Conteo del '+esc(dm(today())):'Todos los números que usa el cálculo'}</div>
   ${S.tab==='pedido'?`<div class="datebox"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(D)}" aria-label="Día de servicio"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Mañana</button></div>
   <div class="chips"><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
  </div>
- ${S.tab==='pedido'?`<div><div class="segl">Raciones</div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio de comanda</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda del día</button></div></div>`:S.tab==='stock'?`<div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${vista()!=='cena'}">🍽️ Post almuerzo</button><button id="ccena" aria-pressed="${vista()==='cena'}">🌙 Post cena</button></div></div>`:''}`;
+ ${S.tab==='pedido'?`<div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda real</button></div></div>`:S.tab==='stock'?`<div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${vista()!=='cena'}">🍽️ Post almuerzo</button><button id="ccena" aria-pressed="${vista()==='cena'}">🌙 Post cena</button></div></div>`:''}`;
 }
 function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
@@ -521,21 +515,21 @@ function vPedido(){
  // lo que vence hoy primero se usa en la cena; a 7ma/UAC va solo lo que sobra
  if(ton.length){const q=ton.map(l=>num(l.q)+' '+esc(c.rec[l.r].n)).join(' + '),E=add(S.date,-1),pc=S.stock.mom==='cena'&&S.stock.dia===E;
   u7l.unshift(`<li><b>Hoy a la noche (${esc(dm(E))}):</b> `+(res.noche?`cubierta la cena, sobran y vencen ${q} → hasta ${c.n7} a 7ma / UAC`:pc?`sobraron de la cena ${q}, que vencen hoy: mañana ya no sirven`:`vencen ${q}. Usalos primero en la cena; <b>solo lo que sobre</b> va a 7ma / UAC (hasta ${c.n7})`)+'</li>')}
- if(u7l.length)h+=`<div class="u7"><h3>🏥 Sobrantes para 7ma y UAC</h3><ul>${u7l.join('')}</ul><div class="note">Solo pacientes de dieta General (hasta ${c.n7}); las dietas especiales de esas salas mantienen su postre. No sale en la hoja impresa.</div></div>`;
+ if(u7l.length)h+=`<div class="u7"><h3>🏥 Sobrantes para 7ma y UAC</h3><ul>${u7l.join('')}</ul></div>`;
  // tandas
  const card=(t)=>{const L=out[t];const day=t==='TT'?add(S.date,-1):S.date;
-  const para=t==='TT'?'Para almuerzo, colación TM'+(inf.g?' y guardería':'')+' del '+dm(S.date):'Para cena y colación TT del '+dm(S.date);
+  const para=t==='TT'?'Almuerzo · colación TM'+(inf.g?' · guardería':''):'Cena · colación TT';
   return`<section class="tanda ${t.toLowerCase()}"><div class="th"><h2>${t==='TT'?'Turno tarde':'Turno mañana'} · ${esc(dm(day))}</h2><p>${esc(para)}</p></div>
   <ul class="items">${L.length?L.map(it=>item(it,c)).join(''):`<li class="empty">Nada para elaborar 🎉</li>`}</ul>
-  <div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">+ Agregar postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div>
+  <details class="ag"><summary>+ Agregar postre</summary><div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">Elegí el postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div></details>
   ${del.filter(i=>(i.t)===t).length?`<div class="restored">Quitaste: ${del.filter(i=>i.t===t).map(i=>`${esc(c.rec[i.r].n)} <button data-undel="${esc(i.key)}">volver a poner</button>`).join(' · ')}</div>`:''}
   </section>`};
  h+=`<div class="board">${card('TT')}${card('TM')}</div>`;
- h+=`<div class="acts" id="acts"><button class="btn r" id="dl">${S.sb?'🖨️ Hoja para imprimir':'⬇️ Descargar hoja para imprimir'}</button>${mailDe()?`<a class="btn" id="ml" href="${esc(mailHref())}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Enviar por mail</a>`:''}<button class="btn l" id="cp">📋 Copiar texto</button>${(p.ov&&Object.keys(p.ov).length)||(p.extra&&p.extra.length)?'<button class="btn l" id="rs">↺ Volver al cálculo</button>':''}</div>${mailDe()?`<p class="note" style="margin-top:-8px">El mail se arma solo para <b>${esc(mailDe())}</b>; revisalo y tocá enviar. Si no se abre tu app de mail, el texto queda copiado para pegarlo.</p>`:''}`;
+ h+=`<div class="acts" id="acts"><button class="btn r" id="dl">${S.sb?'🖨️ Imprimir':'⬇️ Descargar hoja'}</button>${mailDe()?`<a class="btn" id="ml" href="${esc(mailHref())}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Mail</a>`:''}<button class="btn l" id="cp">📋 Copiar</button>${(p.ov&&Object.keys(p.ov).length)||(p.extra&&p.extra.length)?'<button class="btn l" id="rs">↺ Volver al cálculo</button>':''}</div>`;
  // raciones del día
  const tot=s=>SDIETS[s].reduce((a,d)=>a+(Number(res.R[s][d])||0),0);
  const man=p.modo==='man';
- h+=`<details class="box" id="bx-rac"${S.openRac?' open':''}><summary><b>📋 Raciones del día</b><span>${SERV.map(([s,l])=>l+' '+num(tot(s))).join(' · ')} · colaciones de la lista ${inf.n}</span></summary><div class="in">
+ h+=`<details class="box" id="bx-rac"${S.openRac?' open':''}><summary><b>📋 Raciones del día</b><span>${SERV.map(([s,l])=>l+' '+num(tot(s))).join(' · ')}</span></summary><div class="in">
   <p class="note">${man?'Cargá los números de la comanda del día. Lo que dejes vacío usa el promedio (en gris).':'Promedios de la comanda de la lista '+inf.n+' '+(inf.inv?'invertida':'derecho')+'. Si cambiás un número vale solo para este día (queda marcado).'}</p>
   <div class="scroll"><table><thead><tr><th>Dieta</th>${SERV.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>
   ${DIETS.map(([d,l])=>`<tr><td><b>${l}</b></td>${SERV.map(([s])=>{if(!SDIETS[s].includes(d))return'<td class="na">—</td>';
@@ -553,7 +547,7 @@ function vPedido(){
  const agg={};
  for(const x of res.dem){if(!x.rid)continue;const a=agg[x.rid]||(agg[x.rid]={q:0,st:0,rest:0});a.q+=x.q;a.st+=x.st;a.rest+=x.rest}
  const skip=[...new Set(res.dem.filter(x=>!x.rid).map(x=>x.name))].filter(Boolean);
- h+=`<details class="box"><summary><b>🧮 Cómo se calculó</b><span>${Object.keys(agg).length} postres para elaborar o sacar del stock</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>🧮 Cómo se calculó</b></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Pedido</th><th>Del stock</th><th>A elaborar</th></tr></thead><tbody>
   ${Object.entries(agg).map(([r,a])=>`<tr><td>${esc(c.rec[r].n)}</td><td>${num(a.q)}</td><td>${num(a.st)}</td><td><b>${num(a.rest)}</b></td></tr>`).join('')}
   </tbody></table></div>
@@ -564,15 +558,21 @@ function vPedido(){
  </div></details>`;
  $('view').innerHTML=h;
 }
+// solo postre y cantidad; al tocarlo se ven ingredientes, envases y los cambios
 function item(it,c){
- const rc=c.rec[it.r]||{t:'u',i:''};const nm=recName(it,c);
- const det=it.extra?(it.extra.r?'agregado a mano':'agregado a mano (texto libre)'):detalle(it,c);
- const ing=it.extra&&!it.extra.r?'':rc.i&&rc.t!=='u'?'Por cada '+base(rc)+': '+parseIng(rc.i).map(g=>fmtIng(g,1)).join(' · '):'';
- const other=it.t==='TT'?'TM':'TT';
- return`<li class="it"><div><div class="nm">${esc(nm)}</div></div>
- <div class="ctl"><input class="qty${it.ed?' ed':''}" id="q-${esc(it.key)}" data-q="${esc(it.key)}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(it.extra&&!it.extra.r?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}"><span class="un">${esc(it.extra&&!it.extra.r?'':unidad(rc,it.qf))}</span>
- <button class="sb" data-mv="${esc(it.key)}" title="Pasar al ${other==='TT'?'turno tarde':'turno mañana'}" aria-label="Pasar al otro turno">⇄</button><button class="sb" data-del="${esc(it.key)}" title="Quitar" aria-label="Quitar">✕</button></div>
- ${det?`<div class="det">${esc(det)}</div>`:''}${ing?`<div class="ing">${esc(ing)}</div>`:''}</li>`;
+ const rc=c.rec[it.r]||{t:'u',i:''},nm=recName(it,c),lib=it.extra&&!it.extra.r,k=esc(it.key);
+ const corta=lib?'':unidad(rc,it.qf).replace(/^(kg|g) de .*/,'$1');
+ const ing=lib||rc.t==='u'?[]:parseIng(rc.i).map(g=>fmtIng(g,it.qf));
+ const n=v=>Math.ceil(v-1e-9),en=[];
+ if(!it.extra){if(it.s)en.push('🥤 '+n(it.s)+' '+(rc.e||(rc.t==='u'?'porciones':'vasos')));if(it.p)en.push('🍽️ '+n(it.p)+' sala');if(it.c)en.push('🪑 '+n(it.c)+' comedor');if(it.sur>=1&&!it.ed)en.push('sobran '+Math.floor(it.sur+1e-9))}
+ if(rc.d)en.push('marcar D');
+ const nt=[];if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
+ if(it.aTM)nt.push(it.aTM+' de la sobra van a la noche');if(it.dTT)nt.push('ya descuenta '+it.dTT+' del turno tarde');
+ const com=(it.src||[]).reduce((a,x)=>a+(x.comodin||0),0);if(com)nt.push('usa '+com+' gela c/ leche diet');
+ if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.extra)nt.push('agregado a mano');
+ return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}${corta?`<small>${esc(corta)}</small>`:''}</span></summary>
+ <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="ch">${en.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
+ <div class="ctl"><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}"><button class="sb" data-mv="${k}">⇄ Otro turno</button><button class="sb" data-del="${k}">✕ Quitar</button></div></div></details></li>`;
 }
 /* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, etiqueta] */
 const PLAN=[[1,'gela','p','Gela','POSTRERO'],[1,'gela','s','Gela','180'],[1,'gelad','s','Gela','DIET'],
@@ -876,7 +876,7 @@ document.addEventListener('change',e=>{
  if(id==='aj-anc'&&el.value){setAj(a=>a.anc=el.value);return}
  if(ds.ag&&el.value){const[i,f]=ds.ag.split(':');setAj(a=>{const g=clone(Array.isArray(a.ancG)?a.ancG:DEF.ancG);g[+i][f]=el.value;a.ancG=g});return}
 });
-document.addEventListener('toggle',e=>{if(e.target.id==='bx-no')S.openNo=e.target.open;if(e.target.id==='bx-rac')S.openRac=e.target.open;if(e.target.id==='bx-col')S.openCol=e.target.open},true);
+document.addEventListener('toggle',e=>{const di=e.target.dataset&&e.target.dataset.it;if(di){if(e.target.open){S.openIt=di;document.querySelectorAll('details[data-it][open]').forEach(d=>{if(d!==e.target)d.open=false})}else if(S.openIt===di)S.openIt=null}if(e.target.id==='bx-no')S.openNo=e.target.open;if(e.target.id==='bx-rac')S.openRac=e.target.open;if(e.target.id==='bx-col')S.openCol=e.target.open},true);
 // planilla de stock: suma y guarda mientras se escribe, sin redibujar (no se pierde el teclado)
 document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.pq)return;
  const d=el.value.replace(/\D/g,'');if(d!==el.value)el.value=d;const[r,env,f]=el.dataset.pq.split(':');setCelda(r,env,f,Number(d)||0);

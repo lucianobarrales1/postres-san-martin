@@ -329,6 +329,13 @@ Tiene que verse **exactamente igual** que la hoja **IMPRIMIR** del Excel "PEDIDO
 
 El botón "Enviar por mail" abre un mailto a **hospitalsanmartin@belclau.com.ar**, que se cambia en Ajustes. El mail lleva el texto del pedido con los ingredientes y el reparto de envases. Lo envía cada una desde su propio mail.
 
+### Pantalla del pedido (minimalista)
+
+- Luciano pidió **pocas palabras**: cada renglón muestra **solo el postre y la cantidad**.
+- Al tocarlo se abre (de a uno) y muestra los ingredientes ya multiplicados, los envases, las notas y los botones para cambiar o quitar.
+- Una cantidad en frambuesa indica que se cambió, se movió de turno o se agregó a mano.
+- "+ Agregar postre" está plegado. **No volver a poner textos explicativos a la vista.**
+
 ### Edición a mano
 
 En el pedido se puede:
