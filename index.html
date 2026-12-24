@@ -493,10 +493,10 @@ function hero(res){
  const{inf}=res,p=res.p,D=S.date;
  const g=inf.g?res.c.guard[inf.g-1]:null;
  $('hero').innerHTML=`<div>
-  <h1>${S.tab==='pedido'?'Postres para el '+esc(dm(D)):S.tab==='stock'?'Stock de postres':'Ajustes'}</h1>
+  ${S.tab==='pedido'?'':'<h1>'+(S.tab==='stock'?'Stock de postres':'Ajustes')+'</h1>'}
   <div class="sub">${S.tab==='pedido'?'':S.tab==='stock'?'Conteo del '+esc(dm(today())):'Todos los números que usa el cálculo'}</div>
-  ${S.tab==='pedido'?`<div class="datebox"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(D)}" aria-label="Día de servicio"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Mañana</button></div>
-  <div class="chips"><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
+  ${S.tab==='pedido'?`<div class="segl" style="font-size:16px">Elaboro el <b style="color:#fff">${esc(dm(add(D,-1)))}</b></div><div class="datebox" style="margin-top:4px"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(add(D,-1))}" aria-label="Día de elaboración"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Hoy</button></div>
+  <div class="chips"><span class="chip">Para el ${esc(dm(D))}</span><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
  </div>
  ${S.tab==='pedido'?`<div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda real</button></div></div>`:S.tab==='stock'?`<div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${vista()!=='cena'}">🍽️ Post almuerzo</button><button id="ccena" aria-pressed="${vista()==='cena'}">🌙 Post cena</button></div></div>`:''}`;
 }
@@ -504,7 +504,7 @@ function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
  hero(res);
  const al=[];
- if(inf.before)al.push(['r','⚠️ Esta fecha es anterior al '+dm(c.anc)+'/'+c.anc.slice(0,4)+': las listas 2027 todavía no rigen (podés cambiar el ancla en Ajustes).']);
+ if(inf.before)al.push(['r','⚠️ Las listas nuevas arrancan con lo que se sirve el '+dm(c.anc)+'. Para fechas anteriores, no uses este pedido.']);
  res.warn.forEach(w=>al.push(['',w]));
  if(p.modo==='man'){const f=['alm','cena'].some(s=>SDIETS[s].some(d=>((p.man||{})[s]||{})[d]==null));if(f)al.push(['','✍️ Comanda del día: los casilleros vacíos usan el promedio.'])}
  let h=`<div class="alerts">${al.map(a=>`<div class="al ${a[0]}">${esc(a[1])}</div>`).join('')}</div>`;
@@ -841,7 +841,7 @@ document.addEventListener('click',async e=>{
 function showFree(t,qv){const box=$('ad-'+t).parentElement;box.innerHTML=`<input id="free-n" placeholder="Qué hay que elaborar" aria-label="Postre"><input class="qty" id="free-q" type="number" inputmode="decimal" value="${esc(qv||1)}" aria-label="Cantidad"><button class="btn" id="free-ok" data-t="${t}">Agregar</button>`;$('free-n').focus()}
 document.addEventListener('change',e=>{
  const el=e.target,ds=el.dataset,id=el.id;
- if(id==='dsel'){if(el.value)setDate(el.value);return}
+ if(id==='dsel'){if(el.value)setDate(add(el.value,1));return} // se elige el día de elaboración; S.date es el de servicio (el siguiente)
  if(ds.q){const c0=C();let v=pnum(el.value);if(ds.q.startsWith('x:')){const p=P();const x=(p.extra||[]).find(x=>'x:'+x.id===ds.q);if(x){x.q=v==null?0:(x.r?r3(v/kOf(c0.rec[x.r])):v);saveP();render()}return}
   const it=calc(S.date).items.find(i=>i.key===ds.q);if(v!=null&&it)v=r3(v/kOf(c0.rec[it.r]));setOv(ds.q,{q:v==null||(it&&Math.abs(v-it.q)<1e-6)?null:v});return}
  if(ds.r){const[s,d]=ds.r.split(':');const p=P();const k=p.modo==='man'?'man':'rac';p[k]=p[k]||{};p[k][s]=p[k][s]||{};const v=pnum(el.value);

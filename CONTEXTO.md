@@ -73,7 +73,7 @@ Documento para retomar el trabajo en una conversación nueva. Lo armó Claude el
 
 ## 3. Lógica del día (lo más importante)
 
-El usuario elige el **día de servicio D** (por defecto, mañana). El pedido sale en **dos mitades**:
+El usuario elige el **día en que elabora** (por defecto, hoy), que es el del turno tarde. El **día de servicio D** es el siguiente, y se aclara en una etiqueta ("Para el lun 11/01"). Por dentro, la app y la base guardan todo por D. **No poner un título grande con la fecha D: confunde.** El pedido sale en **dos mitades**:
 
 | Mitad | Se elabora | Para qué |
 |---|---|---|
