@@ -349,3 +349,12 @@ Todo queda guardado por día.
 - **No tocar el Excel "PEDIDO DE POSTRES.xlsx"** salvo que Luciano lo pida. Ahí los postres de leche siguen con 4 L de agua: el cambio a 3 L se hizo solo en la app.
 - **Skills de Luciano** con datos del hospital: `recetario-postres-san-martin`, `listas-tipificadas-san-martin`, `dietas-hospital-san-martin` y `comandas-pedidos-san-martin`. Para los postres de 2027, **esta app y este documento mandan** sobre el recetario viejo.
 - **Antes de publicar, probar** varias fechas, por ejemplo del 11 al 22/01/2027 incluyendo listas invertidas, y revisar que la hoja impresa salga en una sola A4.
+- **Confirmado por Luciano (24/12/2026):**
+  - **7ma y UAC van en el almuerzo y en la cena.**
+  - **Guardería L6 = arroz con leche.**
+- **Conteo de stock** (Luciano tiene una planilla de Word en papel, con cantidad y fecha de elaboración por postre y envase: gelatina en postrero, gelatina en vaso 180, gelatina diet, flan en postrero, etc.):
+  - **Después del almuerzo:** es el conteo que se usa para **armar el pedido**.
+  - **Después de la cena:** es solo un control, para ver si falta algo y mandarlo a hacer esa tarde como emergencia para la mañana siguiente. Con los postres automáticos no debería faltar.
+  - **Mejora pendiente:** el conteo de después del almuerzo **incluye los postres ya hechos para la cena y la colación TT de hoy**. Hoy la app pide cargar solo el stock libre. Conviene que la app descuente sola lo que sale esa noche, para que se pueda cargar el conteo tal cual.
+- **Datos de cada versión:** la versión del equipo (GitHub) guarda en Supabase y **arranca sin stock cargado**. Lo que se haya cargado en el artefacto de Claude queda guardado aparte y no pasa solo a GitHub. El primer día hay que cargar el stock en la versión de GitHub.
+- **Código del equipo:** lo guarda Luciano. Nunca va escrito en el repositorio.
