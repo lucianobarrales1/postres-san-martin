@@ -168,7 +168,7 @@ const SERV=[['alm','Almuerzo'],['cena','Cena']];
 const CSERV=[['ctm','Colación TM'],['ctt','Colación TT']];
 const SN=Object.fromEntries([...SERV,...CSERV]);
 const SDIETS={alm:DIETS.map(d=>d[0]),cena:DIETS.map(d=>d[0])};
-/* colaciones (siempre al derecho): por lista, postres que se elaboran. q = cantidad promedio; f = tandas fijas; i = es para IDDSI (el sobrante de gela c/ leche diet sirve de comodín) */
+/* colaciones (siempre al derecho): por lista, postres que se elaboran. q = cantidad promedio; f = tandas fijas; i = es para IDDSI */
 const COL0={
  ctm:[[{r:'fland',q:7,d:'DBT'},{r:'flan',q:4,d:'IDDSI 4, 5 y 6',i:1}],[{r:'pvai',q:20,d:'General'},{r:'comp',q:4,d:'IDDSI 4, 5 y 6',i:1}],[{r:'flan',q:20,d:'General'},{r:'fec',q:4,d:'IDDSI 4 y 5',i:1}],
   [{r:'fland',q:7,d:'DBT'},{r:'pddl',q:4,d:'IDDSI 4, 5 y 6',i:1},{r:'budin',f:1,d:'General y FD'}],[{r:'pvai',q:25,d:'General y FD'},{r:'flan',q:4,d:'IDDSI 4, 5 y 6',i:1}],
@@ -361,7 +361,7 @@ function demanda(c,inf,p,R){
   const qn=R[s][d];if(!qn)continue;const name=postreDe(c,inf,s,d);let rid=mapRec(name,d,c);
   if(rid==='budin'){budin=true;rid=null;dem.push({s,d,name:name+' (sale de la bandeja del día)',rid,env:'s',q:qn,bud:true});continue}
   let qq=qn;if(s==='alm'&&d==='gen')qq=Math.max(0,qn-c.nef);if(!qq)continue;
-  dem.push({s,d,name,rid,env:d==='aut'?'c':'s',q:qq,iddsi:/^i[456]$/.test(d)}); // iddsi: la sobra de gela c/ leche diet sirve de comodín, también en almuerzo y cena
+  dem.push({s,d,name,rid,env:d==='aut'?'c':'s',q:qq,iddsi:/^i[456]$/.test(d)});
  }
   // postreros de sala: salen de las raciones de sala (no IDDSI, que va en descartable); el resto queda en vaso 180
   const col=(s==='alm')!==inf.inv?'a':'c';const ps=((c.ps||PS0)[col]||[])[inf.n-1]||{};
@@ -375,9 +375,8 @@ function demanda(c,inf,p,R){
 function asignar(dem,pool){for(const x of dem){x.st=0;x.rest=x.q;x.comodin=0;if(!x.rid)continue;
   for(const l of pool){if(x.rest<=0)break;if(l.r!==x.rid||l.env!==x.env||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t}
   if(x.env==='p'&&x.rest>0)for(const l of pool){if(x.rest<=0)break;if(l.r!==x.rid||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t}}
- // comodín: la sobra de gela c/ leche diet, primero para las colaciones y después para almuerzo y cena
- const col=x=>x.s==='ctm'||x.s==='ctt'?0:1;
- for(const x of dem.filter(x=>x.iddsi&&x.rid&&x.rest>0).sort((a,b)=>col(a)-col(b)))for(const l of pool){if(x.rest<=0)break;if(l.r!=='gelald'||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t;x.comodin+=t}}
+ // la sobra de gela c/ leche diet cubre a IDDSI solo si le toca gela c/ leche, que es el mismo postre (no son diabéticos). Si no se usa, al vencer va a 7ma/UAC
+ for(const x of dem.filter(x=>x.iddsi&&x.rid==='gelal'&&x.rest>0))for(const l of pool){if(x.rest<=0)break;if(l.r!=='gelald'||l.env!=='s'||l.left<=0)continue;const t=Math.min(l.left,x.rest);l.left-=t;x.rest-=t;x.st+=t;x.comodin+=t}}
 const lotesOk=c=>(S.stock.lotes||[]).filter(l=>l.q>0&&c.rec[l.r]).map(l=>({...l,v:add(l.f,2)}));
 const enUso=(lotes,D)=>lotes.filter(l=>l.v>=D&&l.f<=D).sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0).map(l=>({...l,left:l.q}));
 /* conteo de después del almuerzo: incluye lo ya hecho para la cena y la colación TT de ese día (E).

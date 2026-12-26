@@ -207,9 +207,11 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - El botón **Separar** (al tocar el postre) lo vuelve a partir. En la base, el renglón junto usa la clave `J:receta`.
 - El límite es la constante `JUNTA` en `index.html`.
 
-### Gelatina con leche como comodín
+### Sobrante de gelatina con leche
 
-Lo que sobra de **gelatina con leche diet** puede cubrir el postre de **IDDSI en las colaciones, el almuerzo y la cena** (Luciano, 26/12/2026; antes, solo en las colaciones), porque esos pacientes no son diabéticos. Primero se usa el stock del postre que les toca y después el comodín. El comodín cubre primero las colaciones y, con lo que queda, el almuerzo y la cena.
+- Lo que sobra de gelatina con leche (común o diet) cubre a **IDDSI solo si a IDDSI le toca gelatina con leche**, porque es el mismo postre: hoy, el almuerzo del menú de L5. La diet también sirve, porque esos pacientes no son diabéticos.
+- **Si a IDDSI le toca otro postre, no se usa para cubrirlo**, ni en las colaciones ni en el almuerzo ni en la cena. (Corregido por Luciano el 26/12/2026: ya no es un comodín general.)
+- Cuando llega la fecha de vencimiento, lo que sobra puede ir a **7ma y UAC**.
 
 ---
 
@@ -227,7 +229,7 @@ Lo que sobra de **gelatina con leche diet** puede cubrir el postre de **IDDSI en
 | L8 | Flan 4 (IDDSI) · **Budín, 1 bandeja** | Postre de chocolate 20 (General) · Compota 4 (IDDSI) |
 
 - **"Fija"** quiere decir una cantidad fija, sin promedio: 500 g de gelatina con leche, 100 g de gelatina con leche diet, 90 g de fécula diet blanca.
-- **IDDSI:** se calcula con 4 postres. Si el sobrante del mismo postre, o el comodín de gelatina con leche diet, alcanza para cubrirlos, no se elabora.
+- **IDDSI:** se calcula con 4 postres. Si el sobrante del mismo postre alcanza para cubrirlos, no se elabora.
 
 ---
 
