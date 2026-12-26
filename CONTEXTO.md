@@ -188,8 +188,10 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 - **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
 - **En postrero de sala:** solo gelatina, 13. El flan en postrero lo sacó Luciano el 26/12/2026: alcanza con los 20 en vaso.
-- Si no se llega a esos números contando el stock y lo que sobra de lo elaborado, lo que falta se agrega al turno mañana.
-- **La emergencia cuenta como stock común** (Luciano lo confirmó el 26/12/2026): se usa para el menú, el más viejo primero, y se repone. No se guarda aparte.
+- **Queda fijo en la heladera** (Luciano, 26/12/2026, corrige lo anterior): está para cubrir un paciente de más o un postre mal estimado. **No se usa para el menú ni se manda a elaborar todos los días.**
+- Con el conteo del día, la app aparta esos números de lo más nuevo que no venza ese día y elabora **solo lo que falte** (en el turno mañana). Si lo que hay vence, lo repone.
+- **Sin el conteo del día, se toma como que está completo** y no se manda a hacer nada de más.
+- Excepción: los 13 postreros de gelatina se usan para PO1 en los menús que dicen "del stock", y ese día se reponen.
 
 ### Elaboraciones fijas
 
@@ -380,7 +382,7 @@ El botón "Enviar por mail" abre un mailto a **hospitalsanmartin@belclau.com.ar*
 
 - Luciano pidió **pocas palabras**: cada renglón muestra **solo el postre y la cantidad**.
 - Al tocarlo se abre (de a uno) y muestra los ingredientes ya multiplicados, los envases, las notas y las acciones: "Cambiar cantidad", "Pasar a la mañana" (o a la tarde) y "Quitar".
-- Al abrir un postre también se ve **para quién es**: almuerzo sala, almuerzo comedor, cena, colaciones, emergencia y lo que se descontó del stock.
+- Al abrir un postre se ve una tabla con **los envases de cada comida por separado** (almuerzo, cena, colaciones): vaso 180, postrero de sala y postrero de comedor. **No sumar en un mismo número los vasos del almuerzo y los de la cena: confunde** (Luciano, 26/12/2026). El mail va igual.
 - **Postreros y vasos 180 se reparten entre los mismos pacientes de sala**: si hay 116 de General y 52 van en postrero, los otros 64 van en vaso. No se suman aparte.
 - Una cantidad resaltada en caramelo indica que se cambió, se movió de turno o se agregó a mano.
 - "Agregar postre" está plegado. **No volver a poner textos explicativos a la vista.**
