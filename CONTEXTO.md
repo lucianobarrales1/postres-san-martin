@@ -387,14 +387,22 @@ Tiene que verse **exactamente igual** que la hoja **IMPRIMIR** del Excel "PEDIDO
 - **Letra:** Calibri, 16 pt.
 - **No lleva** las líneas de envases ni "marcar D", ni lo de 7ma y UAC.
 
-**Cómo se imprime:**
+**Es un PDF** (Luciano, 26/12/2026), no una página web: así sale igual en cualquier PC y **siempre en una sola hoja**. Antes salía una segunda página en blanco.
 
-- En GitHub, el botón abre la hoja en otra pestaña, con su propio botón de imprimir.
-- En el artefacto, se descarga como HTML.
+- Lo arma la app (`hojaPDF` y `pdfDe` en `index.html`), sin ningún servicio de afuera, con las medidas de la hoja IMPRIMIR: A4 horizontal, márgenes 0,35 y 0,25 pulgadas, escala 91,5 %.
+- La letra va adentro del archivo: **Carlito**, que tiene las mismas medidas que Calibri (constante `LETRA`).
+- El PDF pide imprimirse a **tamaño real**, para que no salga ni más chico ni más grande.
+- Si un día no entran los 25 renglones por columna, los achica para que siga siendo una hoja.
+- **Botón Imprimir:** en el iPhone abre el menú de compartir (ahí está Imprimir); en la computadora abre el PDF.
 
 ### Mail
 
-El botón "Enviar por mail" abre un mailto a **hospitalsanmartin@belclau.com.ar**, que se cambia en Ajustes. El mail lleva el texto del pedido con los ingredientes y el reparto de envases. Lo envía cada una desde su propio mail.
+El botón **Mail** manda **el PDF adjunto, no el texto del pedido** (Luciano, 26/12/2026):
+
+- **En el celular:** abre el menú de compartir con el PDF; se elige Mail. La dirección (**hospitalsanmartin@belclau.com.ar**, se cambia en Ajustes) queda copiada para pegarla en "Para", porque el celular no deja que una página la complete.
+- **En la computadora:** descarga el PDF y abre el correo con la dirección, el asunto y una línea. El PDF se adjunta a mano: una página no puede adjuntar sola.
+- **En el artefacto:** los dos botones guardan el PDF, porque ahí los enlaces de mail están bloqueados.
+- El texto del pedido sigue en el botón **Copiar**.
 
 ### Pantalla del pedido (minimalista)
 

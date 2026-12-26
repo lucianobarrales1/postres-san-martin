@@ -8,7 +8,7 @@ App para armar el pedido diario de postres del servicio de cocina del Hospital S
   - el stock de emergencia;
   - las colaciones, la guardería y las elaboraciones fijas.
 - Calcula los envases: vaso 180, postrero de sala y postrero de comedor.
-- Imprime una hoja A4 con los dos turnos, una en cada mitad, y arma el mail del pedido.
+- Arma un PDF de una hoja A4 con los dos turnos, uno en cada mitad, para imprimir o mandar por mail.
 - Los datos se guardan en Supabase (proyecto `postres-san-martin`). Los comparten todas las que entran con el **código del equipo**.
 - Se instala en el celular desde el navegador: menú → "Agregar a la pantalla de inicio".
 
