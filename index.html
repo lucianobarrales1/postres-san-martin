@@ -387,6 +387,12 @@ function noche(c){
  const queda={};for(const l of pool)queda[l.id]=Math.floor(l.left+1e-9);
  return{E,sale,queda};
 }
+const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,frac,sur=0;
+  o.p=o.p||0;
+  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
+  else if(rc.t==='c'){qty=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
+  else{qty=Math.ceil(o.s+o.c+o.p-1e-9)}
+  return Object.assign({key:t+':'+r,t,r,q:qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
 function calc(D){
  const c=C(),inf=info(D,c),p=P(),{r:R,base}=raciones(D,c,inf,p);
  const{dem,fixed,budin}=demanda(c,inf,p,R);
@@ -412,12 +418,7 @@ function calc(D){
  for(const x of dem)if(x.rid&&x.rest>0){addN(TAN[x.s],x.rid,x.env,x.rest);need[TAN[x.s]][x.rid].src.push(x)}
  // redondeo
  const items=[];
- const mk=(t,r,o,extra)=>{const rc=c.rec[r];let qty,frac,sur=0;
-  o.p=o.p||0;
-  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
-  else if(rc.t==='c'){qty=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
-  else{qty=Math.ceil(o.s+o.c+o.p-1e-9)}
-  return Object.assign({key:t+':'+r,t,r,q:qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
+ const mk=(t,r,o,extra)=>armar(c,t,r,o,extra);
  for(const r in need.TT)items.push(mk('TT',r,need.TT[r]));
  for(const r in need.TM){const o=need.TM[r],tt=items.find(i=>i.key==='TT:'+r);let use=0;
   if(tt&&tt.sur>0.5&&o.s>0){use=Math.min(Math.floor(tt.sur+1e-9),o.s);o.s-=use;tt.sur-=use;tt.aTM=use}
@@ -459,9 +460,31 @@ function calc(D){
  if(!inf1.before&&tieneBudin(c,inf1,S.ped[D1]||{}))items.push({key:'TM:remojo',t:'TM',r:'remojo',q:1,s:0,c:0,sur:0,src:[],nota:'para el budín de mañana ('+dm(D1)+')'});
  return{c,inf,R,base,dem,items,u7,emInfo,warn,lotes,tonight:lotes.filter(l=>l.v===add(D,-1)),noche:desc?no:null,p};
 }
+/* si un postre toca en los dos turnos y una de las partes es poca (hasta JUNTA porciones), se hace todo junto en el primero.
+   También se juntan si se pasa uno al turno del otro. Clave del renglón junto: 'J:'+receta */
+const JUNTA=40;
+function juntos(res,ov){
+ const c=res.c,L=[];
+ for(const a of res.items){if(a.key!=='TT:'+a.r||a.r==='budin')continue;
+  const b=res.items.find(i=>i.key==='TM:'+a.r);if(!b)continue;
+  const oa=ov[a.key]||{},ob=ov[b.key]||{},oj=ov['J:'+a.r]||{},rc=c.rec[a.r];
+  if(oj.sep||oa.del||ob.del||oa.q!=null||ob.q!=null)continue;
+  const po=x=>rc.t==='u'?x.q:x.q*rc.ys,pasado=(oa.t||'TT')===(ob.t||'TM');
+  if(!pasado&&(oa.t||ob.t||Math.min(po(a),po(b))>JUNTA))continue;
+  // la emergencia se cuenta entera: por separado, parte la cubría lo que sobraba del redondeo
+  const e=res.emInfo.find(x=>x.r===a.r&&!x.p),em=e?Math.max(0,e.E-e.have):0;
+  const o={s:a.s+(b.dTT||0)+b.s-(b.em||0)+em,c:a.c+b.c,p:(a.p||0)+(b.p||0),src:[...a.src,...b.src]};
+  const j=armar(c,pasado?(oa.t||'TT'):'TT',a.r,o,{key:'J:'+a.r,em,emp:b.emp||0,junto:true});
+  // nunca más que la suma de los dos turnos por separado
+  if(j.q>a.q+b.q){j.sur=Math.max(0,j.sur-(j.q-a.q-b.q)*(rc.ys||1));j.q=a.q+b.q}
+  L.push({a,b,j})}
+ return L;
+}
+function itemDe(k){const res=calc(S.date);return res.items.find(i=>i.key===k)||juntos(res,P().ov||{}).map(x=>x.j).find(i=>i.key===k)}
 function final(res){
- const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},del=[];
- for(const it of res.items){const o=ov[it.key]||{};if(o.del){del.push(it);continue}
+ const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},del=[],J=juntos(res,ov);
+ for(let it of res.items){const x=J.find(x=>x.a===it||x.b===it);if(x){if(x.b===it)continue;it=x.j}
+  const o=ov[it.key]||{};if(o.del){del.push(it);continue}
   const t=o.t||it.t;out[t].push(Object.assign({},it,{qf:o.q??it.q,ed:o.q!=null&&o.q!==it.q,mv:!!o.t&&o.t!==it.t}))}
  for(const x of (p.extra||[]))out[x.t==='TM'?'TM':'TT'].push({key:'x:'+x.id,extra:x,r:x.r,t:x.t,qf:x.q});
  return{out,del};
@@ -569,10 +592,10 @@ function item(it,c){
  const nt=[];if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
  if(it.aTM)nt.push(it.aTM+' de la sobra van a la noche');if(it.dTT)nt.push('ya descuenta '+it.dTT+' del turno tarde');
  const com=(it.src||[]).reduce((a,x)=>a+(x.comodin||0),0);if(com)nt.push('usa '+com+' gela c/ leche diet');
- if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.extra)nt.push('agregado a mano');
+ if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.junto)nt.push('para los dos turnos');if(it.extra)nt.push('agregado a mano');
  return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}${corta?`<small>${esc(corta)}</small>`:''}</span></summary>
  <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="ch">${en.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
- <div class="ctl"><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}"><button class="sb" data-mv="${k}">⇄ Otro turno</button><button class="sb" data-del="${k}">✕ Quitar</button></div></div></details></li>`;
+ <div class="ctl"><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}"><button class="sb" data-mv="${k}">⇄ Otro turno</button><button class="sb" data-del="${k}">✕ Quitar</button>${it.junto?`<button class="sb" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
 }
 /* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, etiqueta] */
 const PLAN=[[1,'gela','p','Gela','POSTRERO'],[1,'gela','s','Gela','180'],[1,'gelad','s','Gela','DIET'],
@@ -811,8 +834,9 @@ document.addEventListener('click',async e=>{
  if(id==='mprom'||id==='mman'){const p=P();p.modo=id==='mman'?'man':'prom';saveP();render();return}
  if(ds.del){if(ds.del.startsWith('x:')){const p=P();p.extra=(p.extra||[]).filter(x=>'x:'+x.id!==ds.del);saveP();render()}else setOv(ds.del,{del:true});toast('Quitado');return}
  if(ds.undel){setOv(ds.undel,{del:null});return}
+ if(ds.sep){const p=P(),r=ds.sep.slice(2);p.ov=p.ov||{};for(const t of['TT:','TM:'])if(p.ov[t+r]){delete p.ov[t+r].t;if(!Object.keys(p.ov[t+r]).length)delete p.ov[t+r]}p.ov[ds.sep]={sep:1};saveP();render();return}
  if(ds.mv){if(ds.mv.startsWith('x:')){const p=P();const x=(p.extra||[]).find(x=>'x:'+x.id===ds.mv);if(x)x.t=x.t==='TM'?'TT':'TM';saveP();render()}
-  else{const res=calc(S.date);const it=res.items.find(i=>i.key===ds.mv);const cur=(P().ov||{})[ds.mv]?.t||it.t;const nt=cur==='TT'?'TM':'TT';setOv(ds.mv,{t:nt===it.t?null:nt})}return}
+  else{const it=itemDe(ds.mv);if(!it)return;const jk='J:'+it.r;if(ds.mv!==jk&&((P().ov||{})[jk]||{}).sep)delete P().ov[jk];const cur=(P().ov||{})[ds.mv]?.t||it.t;const nt=cur==='TT'?'TM':'TT';setOv(ds.mv,{t:nt===it.t?null:nt})}return}
  if(ds.add){const t=ds.add,sel=$('ad-'+t),r=sel.value,qv=pnum($('aq-'+t).value);if(!r){sel.focus();return}
   const p=P();p.extra=p.extra||[];
   if(r==='_'){showFree(t,qv);return}
@@ -843,7 +867,7 @@ document.addEventListener('change',e=>{
  const el=e.target,ds=el.dataset,id=el.id;
  if(id==='dsel'){if(el.value)setDate(add(el.value,1));return} // se elige el día de elaboración; S.date es el de servicio (el siguiente)
  if(ds.q){const c0=C();let v=pnum(el.value);if(ds.q.startsWith('x:')){const p=P();const x=(p.extra||[]).find(x=>'x:'+x.id===ds.q);if(x){x.q=v==null?0:(x.r?r3(v/kOf(c0.rec[x.r])):v);saveP();render()}return}
-  const it=calc(S.date).items.find(i=>i.key===ds.q);if(v!=null&&it)v=r3(v/kOf(c0.rec[it.r]));setOv(ds.q,{q:v==null||(it&&Math.abs(v-it.q)<1e-6)?null:v});return}
+  const it=itemDe(ds.q);if(v!=null&&it)v=r3(v/kOf(c0.rec[it.r]));setOv(ds.q,{q:v==null||(it&&Math.abs(v-it.q)<1e-6)?null:v});return}
  if(ds.r){const[s,d]=ds.r.split(':');const p=P();const k=p.modo==='man'?'man':'rac';p[k]=p[k]||{};p[k][s]=p[k][s]||{};const v=pnum(el.value);
   if(v==null)delete p[k][s][d];else p[k][s][d]=v;saveP();render();return}
  if(ds.cq){const[s2,i]=ds.cq.split(':');const p=P();p.colq=p.colq||{};p.colq[s2]=p.colq[s2]||{};const v=pnum(el.value);

@@ -176,6 +176,14 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - La hace el **turno tarde**.
 - El día anterior, el turno mañana recibe en su pedido "**pan en remojo**, 1 kg".
 
+### Un solo turno cuando es poco (regla de Luciano, 26/12/2026)
+
+- Si un postre toca en los dos turnos y **una de las dos partes es poca (hasta 40 porciones)**, se hace **todo junto en el primer turno**, que es el turno tarde. Ejemplos: flan 0,5 + 0,5 = 1 kg; fruta asada 73 + 20 = 93.
+- La cantidad junta **nunca supera la suma** de los dos turnos. A veces baja por el redondeo.
+- Si las dos partes son grandes, quedan separadas. Al pasar una al otro turno con ⇄, se suman en un solo renglón.
+- El botón **Separar** (al tocar el postre) lo vuelve a partir. En la base, el renglón junto usa la clave `J:receta`.
+- El límite es la constante `JUNTA` en `index.html`.
+
 ### Gelatina con leche como comodín
 
 Lo que sobra de **gelatina con leche diet** puede cubrir los postres de **IDDSI de las colaciones**, porque esos pacientes no son diabéticos.
