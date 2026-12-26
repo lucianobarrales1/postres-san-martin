@@ -113,6 +113,8 @@ th{font-size:14px;font-weight:600;border-bottom:1.5px solid #000;vertical-align:
 td select{min-width:150px}td .n+.st{white-space:nowrap}
 td input.n{width:76px;text-align:center;padding:6px 4px;font-weight:600}
 td input.n.ed{background:var(--car);border-color:#000}
+.rac th:not(:first-child),.rac td:not(:first-child){text-align:center;width:31%}
+.rac .sub2 th{padding-top:18px}
 td input.t{min-width:118px;font-size:15px;padding:6px 8px}
 .na{color:var(--mut);text-align:center}
 .f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;margin:12px 0}
@@ -174,7 +176,9 @@ main{padding-bottom:60px}.toast{bottom:24px}}
 /* ================= DATOS BASE (comandas 11 al 26/01/2027 y mosaico 2027) ================= */
 const RAC0={"1da":[140,17,15,10,8,8,7,10,15,7],"1dc":[110,17,15,10,8,8,7,10,15,7],"2da":[140,17,15,10,8,8,7,10,15,7],"2dc":[110,17,15,10,8,8,7,10,15,7],"3da":[140,17,15,10,8,8,7,10,15,7],"3dc":[110,17,15,10,8,8,7,10,15,7],"4da":[140,17,15,10,8,8,7,10,15,7],"4dc":[110,17,15,10,8,8,7,10,15,7],"5da":[140,17,15,10,8,8,7,10,15,7],"5dc":[110,17,15,10,8,8,7,10,15,7],"6da":[140,17,15,10,8,8,7,10,15,7],"6dc":[110,17,15,10,8,8,7,10,15,7],"7da":[140,17,15,10,8,8,7,10,15,7],"7dc":[110,17,15,10,8,8,7,10,15,7],"8da":[140,17,15,10,8,8,7,10,15,7],"8dc":[110,17,15,10,8,8,7,10,15,7],"1ia":[140,17,15,10,8,8,7,10,15,7],"1ic":[110,17,15,10,8,8,7,10,15,7],"2ia":[140,17,15,10,8,8,7,10,15,7],"2ic":[110,17,15,10,8,8,7,10,15,7],"3ia":[140,17,15,10,8,8,7,10,15,7],"3ic":[110,17,15,10,8,8,7,10,15,7],"4ia":[140,17,15,10,8,8,7,10,15,7],"4ic":[110,17,15,10,8,8,7,10,15,7],"5ia":[140,17,15,10,8,8,7,10,15,7],"5ic":[110,17,15,10,8,8,7,10,15,7],"6ia":[140,17,15,10,8,8,7,10,15,7],"6ic":[110,17,15,10,8,8,7,10,15,7],"7ia":[140,17,15,10,8,8,7,10,15,7],"7ic":[110,17,15,10,8,8,7,10,15,7],"8ia":[140,17,15,10,8,8,7,10,15,7],"8ic":[110,17,15,10,8,8,7,10,15,7]};
 const RK=['gen','fd','dbt','ast','i4','i5','i6','po1','po2','liq'];
-const DIETS=[['gen','General'],['hip','Hiper'],['aut','Autorizados'],['fd','FD'],['dbt','DBT'],['ast','Astringente'],['i4','IDDSI 4'],['i5','IDDSI 5'],['i6','IDDSI 6'],['po1','PO1'],['po2','PO2'],['liq','Líquido']];
+// orden de Luciano (26/12/2026). DOS: las que llevan un número para el almuerzo y otro para la cena; en las demás el promedio es uno solo para los dos
+const DIETS=[['aut','Autorizados'],['gen','General'],['hip','Hiper'],['fd','FD'],['dbt','DBT'],['po1','PO1'],['po2','PO2'],['ast','Astringente'],['liq','Líquido'],['i4','IDDSI 4'],['i5','IDDSI 5'],['i6','IDDSI 6']];
+const DOS=['aut','gen'];
 const DN=Object.fromEntries(DIETS);
 const SERV=[['alm','Almuerzo'],['cena','Cena']];
 const CSERV=[['ctm','Colación TM'],['ctt','Colación TT']];
@@ -575,6 +579,9 @@ function hero(res){
  <p class="sub">Para servir el ${esc(DAYL[pd(D).getDay()]+' '+pd(D).getDate())}, lista ${inf.n} ${inf.inv?'invertida':'derecho'}${inf.fer?', <b>feriado</b>':''}</p>${g?`<p class="sub g">Guardería: ${esc(g.p.toLowerCase())}</p>`:''}${E!==today()?'<p class="sub" style="margin:0"><button class="lk" id="dman">Volver a hoy</button></p>':''}
  ${seg('Origen de las raciones',[['mprom','Promedio',(p.modo||'prom')==='prom'],['mman','Comanda real',p.modo==='man']])}`;
 }
+/* una sola celda para almuerzo y cena. Si quedaron distintos, se ven los dos en gris y al escribir se igualan */
+const SUBT='<tr class="sub2"><th></th><th colspan="2">Almuerzo y cena</th></tr>';
+const filaUna=(l,id,dat,a,b,ed)=>`<tr><td><b>${l}</b></td><td colspan="2"><input class="n${ed?' ed':''}" id="${id}" ${dat} type="number" inputmode="decimal" min="0" step="0.5" value="${a===b?esc(a):''}" placeholder="${a===b?'':esc(num(a)+' y '+num(b))}" aria-label="${l}, almuerzo y cena"></td></tr>`;
 function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del,cub}=final(res),p=res.p;
  hero(res);
@@ -609,10 +616,10 @@ function vPedido(){
  const man=p.modo==='man';
  h+=`<details class="box" id="bx-rac"${S.openRac?' open':''}><summary><b>Raciones del día</b><span>${SERV.map(([s,l])=>l+' '+num(tot(s))).join(' · ')}</span></summary><div class="in">
   <p class="note">${man?'Cargá los números de la comanda del día. Lo que dejes vacío usa el promedio (en gris).':'Promedios de la comanda de la lista '+inf.n+' '+(inf.inv?'invertida':'derecho')+'. Si cambiás un número vale solo para este día (queda marcado).'}</p>
-  <div class="scroll"><table><thead><tr><th>Dieta</th>${SERV.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>
-  ${DIETS.map(([d,l])=>`<tr><td><b>${l}</b></td>${SERV.map(([s])=>{if(!SDIETS[s].includes(d))return'<td class="na">—</td>';
-   const src=man?(p.man||{}):(p.rac||{});const v=(src[s]||{})[d];const b=res.base[s][d];
-   return`<td><input class="n${v!=null?' ed':''}" id="r-${s}-${d}" data-r="${s}:${d}" type="number" inputmode="decimal" min="0" step="0.5" value="${v!=null?esc(v):man?'':esc(b)}" placeholder="${esc(b)}" aria-label="${l} ${SN[s]}"></td>`}).join('')}</tr>`).join('')}
+  <div class="scroll"><table class="rac"><thead><tr><th>Dieta</th>${SERV.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>
+  ${DIETS.map(([d,l],k)=>{const src=man?(p.man||{}):(p.rac||{}),v=s=>(src[s]||{})[d],b=s=>res.base[s][d];
+   if(man||DOS.includes(d))return`<tr><td><b>${l}</b></td>${SERV.map(([s])=>`<td><input class="n${v(s)!=null?' ed':''}" id="r-${s}-${d}" data-r="${s}:${d}" type="number" inputmode="decimal" min="0" step="0.5" value="${v(s)!=null?esc(v(s)):man?'':esc(b(s))}" placeholder="${esc(b(s))}" aria-label="${l} ${SN[s]}"></td>`).join('')}</tr>`;
+   return(k===DOS.length?SUBT:'')+filaUna(l,`r-2-${d}`,`data-r="2:${d}"`,v('alm')??b('alm'),v('cena')??b('cena'),v('alm')!=null||v('cena')!=null)}).join('')}
   </tbody></table></div>
   <p class="note">Al General del almuerzo se le restan ${nefro(c,inf)} de nefro. El hiper va aparte.</p>
   <div class="note">Postres de cada dieta: ${['alm','cena'].map(s=>SN[s]+': '+DIETS.map(([d,l])=>l+' '+postreDe(c,inf,s,d)).join(', ')).map(esc).join('<br>')}</div>
@@ -733,8 +740,8 @@ function vAjustes(){
   <div class="f"><label>Lista<select id="aj-l">${[1,2,3,4,5,6,7,8].map(n=>`<option${S.ajL==n?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>Orientación<select id="aj-o"><option value="d"${S.ajO==='d'?' selected':''}>Derecho</option><option value="i"${S.ajO==='i'?' selected':''}>Invertida</option></select></label>
   <label>Hiper (va aparte)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
-  <div class="scroll"><table><thead><tr><th>Dieta</th><th>Almuerzo</th><th>Cena</th></tr></thead><tbody>
-  ${DIETS.filter(d=>d[0]!=='aut').map(([d,l])=>`<tr><td><b>${l}</b></td>${[['a',ra],['c',rc]].map(([s,o])=>`<td><input class="n${ovr(key+s,d)?' ed':''}" id="ar-${s}-${d}" data-ar="${key+s}:${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(o[d])}" aria-label="${l}"></td>`).join('')}</tr>`).join('')}
+  <div class="scroll"><table class="rac"><thead><tr><th>Dieta</th><th>Almuerzo</th><th>Cena</th></tr></thead><tbody>
+  ${DIETS.filter(d=>d[0]!=='aut').map(([d,l],k)=>DOS.includes(d)?`<tr><td><b>${l}</b></td>${[['a',ra],['c',rc]].map(([s,o])=>`<td><input class="n${ovr(key+s,d)?' ed':''}" id="ar-${s}-${d}" data-ar="${key+s}:${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(o[d])}" aria-label="${l}"></td>`).join('')}</tr>`:(k===1?SUBT:'')+filaUna(l,`ar-2-${d}`,`data-ar="${key}2:${d}"`,ra[d],rc[d],ovr(key+'a',d)||ovr(key+'c',d))).join('')}
   </tbody></table></div>
   <p class="note">El hiper va aparte: no está contado en las otras dietas. Los resaltados los cambiaste vos. <br><button class="lk" id="aj-rr">Volver a la comanda en esta lista</button></p>
  </div></details>`;
@@ -790,7 +797,7 @@ function vAjustes(){
  h+=`<details class="box"><summary><b>Postres por lista</b><span>mosaico 2027 · ${SN[S.ajS]}</span></summary><div class="in">
   <div class="f"><label>Servicio<select id="aj-s">${SERV.map(([s,l])=>`<option value="${s}"${S.ajS===s?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="scroll"><table><thead><tr><th>Dieta</th>${[1,2,3,4,5,6,7,8].map(n=>`<th>L${n}</th>`).join('')}</tr></thead><tbody>
-  ${Object.keys(c.mos[S.ajS]).map(d=>`<tr><td><b>${DN[d]}</b></td>${c.mos[S.ajS][d].map((v,i)=>`<td><input class="t" id="mo-${S.ajS}-${d}-${i}" data-mo="${S.ajS}:${d}:${i}" value="${esc(v)}" list="dl-rec"></td>`).join('')}</tr>`).join('')}
+  ${DIETS.map(d=>d[0]).filter(d=>c.mos[S.ajS][d]).map(d=>`<tr><td><b>${DN[d]}</b></td>${c.mos[S.ajS][d].map((v,i)=>`<td><input class="t" id="mo-${S.ajS}-${d}-${i}" data-mo="${S.ajS}:${d}:${i}" value="${esc(v)}" list="dl-rec"></td>`).join('')}</tr>`).join('')}
   </tbody></table></div><datalist id="dl-rec">${Object.values(c.rec).map(r=>`<option value="${esc(r.n)}">`).join('')}</datalist>
   <p class="note">En días de lista invertida, el almuerzo toma el postre de la cena y al revés. Los autorizados llevan el de General. Fruta, naranja, queso y dulce, alfajor, durazno, banana y sándwiches no se elaboran.</p></div></details>`;
  h+=`<details class="box"><summary><b>Guardería</b><span>10 listas, lunes a viernes</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Lista</th><th>Postre</th><th>Se elabora</th><th>Cantidad</th></tr></thead><tbody>
@@ -937,13 +944,13 @@ document.addEventListener('change',e=>{
  if(id==='dsel'){if(el.value)setDate(add(el.value,1));return} // se elige el día de elaboración; S.date es el de servicio (el siguiente)
  if(ds.q){const c0=C();let v=pnum(el.value);if(ds.q.startsWith('x:')){const p=P();const x=(p.extra||[]).find(x=>'x:'+x.id===ds.q);if(x){x.q=v==null?0:(x.r?r3(v/kOf(c0.rec[x.r])):v);saveP();render()}return}
   const it=itemDe(ds.q);if(v!=null&&it)v=r3(v/kOf(c0.rec[it.r]));setOv(ds.q,{q:v==null||(it&&Math.abs(v-it.q)<1e-6)?null:v});return}
- if(ds.r){const[s,d]=ds.r.split(':');const p=P();const k=p.modo==='man'?'man':'rac';p[k]=p[k]||{};p[k][s]=p[k][s]||{};const v=pnum(el.value);
-  if(v==null)delete p[k][s][d];else p[k][s][d]=v;saveP();render();return}
+ if(ds.r){const[s0,d]=ds.r.split(':');const p=P();const k=p.modo==='man'?'man':'rac';p[k]=p[k]||{};const v=pnum(el.value);
+  for(const s of s0==='2'?['alm','cena']:[s0]){p[k][s]=p[k][s]||{};if(v==null)delete p[k][s][d];else p[k][s][d]=v}saveP();render();return}
  if(ds.cq){const[s2,i]=ds.cq.split(':');const p=P();p.colq=p.colq||{};p.colq[s2]=p.colq[s2]||{};const v=pnum(el.value);
   const bl=((C().col||COL0)[s2]||[])[info(S.date,C()).n-1]||[];const b=bl[+i];const def=b?(b.f||b.q):null;if(v!=null&&b&&b.f)v=r3(v/kOf(C().rec[b.r]));
   if(v==null||v===def)delete p.colq[s2][i];else p.colq[s2][i]=v;saveP();render();return}
  if(id==='xr'){if(!el.value)return;const x=el.value;S.xr=[...(S.xr||[]),x];render();$('pq-'+x+'-s-'+today())?.focus();return}
- if(ds.ar){const[k,d]=ds.ar.split(':');const v=pnum(el.value);setAj(a=>{a.rac=a.rac||{};a.rac[k]=a.rac[k]||{};if(v==null)delete a.rac[k][d];else a.rac[k][d]=v});return}
+ if(ds.ar){const[k,d]=ds.ar.split(':');const v=pnum(el.value);setAj(a=>{a.rac=a.rac||{};for(const x of k.endsWith('2')?[k.slice(0,-1)+'a',k.slice(0,-1)+'c']:[k]){a.rac[x]=a.rac[x]||{};if(v==null)delete a.rac[x][d];else a.rac[x][d]=v}});return}
  if(id==='ac-l'){S.ajCL=el.value;render();return}if(id==='ac-t'){S.ajCT=el.value;render();return}
  if(ds.ac){const[i,f]=ds.ac.split(':');setAj(a=>{const col=clone(a.colq||COL0);const L=col[S.ajCT][S.ajCL-1];const x=L[+i];if(!x)return;
   if(f==='r')x.r=el.value;else if(f==='d')x.d=el.value;else if(f==='i'){if(el.value==='1')x.i=1;else delete x.i}

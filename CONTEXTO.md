@@ -115,6 +115,12 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 1. **Promedio de comanda**: sale de las comandas del 11 al 26/01/2027, por lista, orientación y servicio. Se puede editar para un día puntual.
 2. **Comanda del día**: se cargan los números reales. Lo que queda vacío usa el promedio.
 
+**Cómo se ven las raciones** (Luciano, 26/12/2026), en Raciones del día y en Ajustes:
+
+- Orden: Autorizados, General, Hiper, FD, DBT, PO1, PO2, Astringente, Líquido, IDDSI 4, IDDSI 5, IDDSI 6. (A Hiper no lo nombró; se dejó después de General.)
+- Autorizados y General tienen un número para el almuerzo y otro para la cena. **El resto tiene una sola celda, "Almuerzo y cena"**: el mismo promedio vale para los dos (FD 20 = 20 + 20) y al cambiarla cambian los dos.
+- En "Comanda real" siguen las dos columnas, porque ahí se copian los números de cada comanda.
+
 **Valores base de las comandas:**
 
 | Dieta | Almuerzo | Cena |
