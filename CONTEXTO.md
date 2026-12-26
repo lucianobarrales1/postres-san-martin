@@ -189,6 +189,12 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - La hace el **turno tarde**.
 - El día anterior, el turno mañana recibe en su pedido "**pan en remojo**, 1 kg".
 
+### Cuándo está lista cada cosa (regla de Luciano, 26/12/2026)
+
+- **La gelatina (toda: común, diet, con leche, sin TACC) nunca está lista en el mismo turno**, siempre para el siguiente: la de la mañana, para la cena; la de la tarde, para el almuerzo del día siguiente.
+- **Los postres de leche** conviene planificarlos igual, pero ante un imprevisto **llegan en el mismo turno**: a la mañana para ese almuerzo, a la tarde para esa cena.
+- La app avisa si se pasa a la mañana una gelatina que es para el almuerzo. En Stock, "Sale esta noche" marca lo que falta: gelatina "NO LLEGA", postre de leche "HACER HOY". Flan, féculas, compota y fruta asada no llevan marca: falta confirmarlo.
+
 ### Un solo turno cuando es poco (regla de Luciano, 26/12/2026)
 
 - Si un postre toca en los dos turnos y **una de las dos partes es poca (hasta 40 porciones)**, se hace **todo junto en el primer turno**, que es el turno tarde. Ejemplos: flan 0,5 + 0,5 = 1 kg; fruta asada 73 + 15 = 88.
