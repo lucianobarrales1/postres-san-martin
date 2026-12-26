@@ -126,8 +126,10 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 | IDDSI 4, 5 y 6 | 23 en total (8, 8 y 7) | 23 en total (8, 8 y 7) |
 | PO1 | 10 | 10 |
 | PO2 | 15 | 15 |
+| Líquido | 7 | 7 |
 
 - **FD 17 y PO2 15 en almuerzo y cena, en todas las listas** (los bajó Luciano el 26/12/2026, FD primero a 20 y después a 17; la comanda decía FD 30 y 25, y PO2 20).
+- **Líquido: 7 en el almuerzo y 7 en la cena, en todas las listas** (Luciano, 26/12/2026: entre 10 y 15 por día). Lleva un caldo y una **gelatina común**; a postres le toca solo la gelatina. Se cuenta aparte de las demás dietas y va en vaso 180, sin ocupar postreros.
 - **Astringente de la cena bajado de 15 a 10 por Luciano el 26/12/2026.** El hiper lo revisó ese día y queda en 17,5.
 - **IDDSI: 8, 8 y 7 (23 en total)**, en almuerzo y cena (Luciano, 26/12/2026; el IDDSI 6 bajó de 9 a 7; antes 10 cada una). Las colaciones siguen con 4.
 - **General 140 y 110, PO1 10 y DBT 15, en todas las listas** (Luciano, 26/12/2026; la comanda decía 160 y 180, 15 y 25).
@@ -258,6 +260,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 | FD | Fruta asada | Compota | Gelatina | Flan | Fruta asada | Fruta asada | Compota | Gelatina |
 | Astringente | Fruta asada | Compota | Gelatina | Compota | Fruta asada | Fruta asada | Compota | Gelatina |
 | PO1 | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
+| Líquido | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
 | PO2 | Fruta asada | Compota | Gelatina | Compota | Fruta asada | Fruta asada | Compota | Gelatina |
 | IDDSI 4 | Puré de compota | Postre de vainilla | Flan | Puré de compota | Gelatina con leche | Postre de chocolate | Puré de compota | Fécula |
 | IDDSI 5 | Compota triturada | Postre de vainilla | Flan | Compota triturada | Gelatina con leche | Postre de chocolate | Compota triturada | Fécula |
@@ -273,6 +276,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 | FD | Gelatina | Flan | Fruta asada | Gelatina | Gelatina | Gelatina | Gelatina | Fruta asada |
 | Astringente | Gelatina | Gelatina | Fruta asada | Gelatina | Gelatina | Gelatina | Gelatina | Fruta asada |
 | PO1 | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
+| Líquido | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
 | PO2 | Gelatina | Gelatina | Fruta asada | Gelatina | Gelatina | Gelatina | Gelatina | Fruta asada |
 | IDDSI 4 y 5 | Postre de chocolate | Flan | Postre de dulce de leche | Flan | Fécula | Flan | Postre de vainilla | Flan |
 | IDDSI 6 | Postre de chocolate | Gelatina | Postre de dulce de leche | Flan | Fécula | Gelatina | Postre de vainilla | Flan |
