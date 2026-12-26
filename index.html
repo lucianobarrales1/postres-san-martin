@@ -389,12 +389,16 @@ function noche(c){
  const queda={};for(const l of pool)queda[l.id]=Math.floor(l.left+1e-9);
  return{E,sale,queda};
 }
-const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,frac,sur=0;
+/* redondeo (Luciano, 26/12/2026): si el decimal es hasta 0,3 y pico (0,35) de la cantidad base, va para abajo y lo que falta lo cubre la emergencia.
+   Solo en los postres que tienen stock de emergencia; nunca baja a cero */
+const POCO=0.35;
+const redondo=(c,r,x)=>{const n=Math.floor(x+1e-9);return c.em[r]>0&&n>=1&&x-n<=POCO+1e-9?n:Math.ceil(x-1e-9)};
+const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   o.p=o.p||0;
-  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
-  else if(rc.t==='c'){qty=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
+  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
+  else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
   else{qty=Math.ceil(o.s+o.c+o.p-1e-9)}
-  return Object.assign({key:t+':'+r,t,r,q:qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
+  return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
 function calc(D){
  const c=C(),inf=info(D,c),p=P(),{r:R,base}=raciones(D,c,inf,p);
  const{dem,fixed,budin}=demanda(c,inf,p,R);
@@ -477,8 +481,8 @@ function juntos(res,ov){
   const e=res.emInfo.find(x=>x.r===a.r&&!x.p),em=e?Math.max(0,e.E-e.have):0;
   const o={s:a.s+(b.dTT||0)+b.s-(b.em||0)+em,c:a.c+b.c,p:(a.p||0)+(b.p||0),src:[...a.src,...b.src]};
   const j=armar(c,pasado?(oa.t||'TT'):'TT',a.r,o,{key:'J:'+a.r,em,emp:b.emp||0,junto:true});
-  // nunca más que la suma de los dos turnos por separado
-  if(j.q>a.q+b.q){j.sur=Math.max(0,j.sur-(j.q-a.q-b.q)*(rc.ys||1));j.q=a.q+b.q}
+  // nunca más que la suma de los dos turnos (cada uno para arriba: el redondeo para abajo se aplica una sola vez, sobre el total)
+  if(j.q>a.up+b.up){j.sur-=(j.q-a.up-b.up)*(rc.ys||1);j.q=a.up+b.up}
   L.push({a,b,j})}
  return L;
 }
@@ -589,7 +593,7 @@ function item(it,c){
  const corta=lib?'':unidad(rc,it.qf).replace(/^(kg|g) de .*/,'$1');
  const ing=lib||rc.t==='u'?[]:parseIng(rc.i).map(g=>fmtIng(g,it.qf));
  const n=v=>Math.ceil(v-1e-9),en=[];
- if(!it.extra){if(it.s)en.push('🥤 '+n(it.s)+' '+(rc.e||(rc.t==='u'?'porciones':'vasos')));if(it.p)en.push('🍽️ '+n(it.p)+' sala');if(it.c)en.push('🪑 '+n(it.c)+' comedor');if(it.sur>=1&&!it.ed)en.push('sobran '+Math.floor(it.sur+1e-9))}
+ if(!it.extra){if(it.s)en.push('🥤 '+n(it.s)+' '+(rc.e||(rc.t==='u'?'porciones':'vasos')));if(it.p)en.push('🍽️ '+n(it.p)+' sala');if(it.c)en.push('🪑 '+n(it.c)+' comedor');if(it.sur>=1&&!it.ed)en.push('sobran '+Math.floor(it.sur+1e-9));if(it.sur<=-0.5&&!it.ed)en.push('faltan '+n(-it.sur)+' → emergencia')}
  if(rc.d)en.push('marcar D');
  const nt=[];if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
  if(it.aTM)nt.push(it.aTM+' de la sobra van a la noche');if(it.dTT)nt.push('ya descuenta '+it.dTT+' del turno tarde');
