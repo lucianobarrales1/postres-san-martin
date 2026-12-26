@@ -191,7 +191,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 15 y compota diet 15 (Luciano, 26/12/2026; antes 20). Los demás postres no tienen.
 - **En postrero de sala:** solo gelatina, 13. El flan en postrero lo sacó Luciano el 26/12/2026: alcanza con los 20 en vaso.
 - **Es fijo: después de servir el menú, eso tiene que quedar en la heladera** (Luciano, 26/12/2026, última palabra). Sirve para cubrir un paciente de más o un postre mal estimado.
-- **Cuenta: se elabora = lo que pide el menú + emergencia − lo que se contó.** O sea, baja el pedido solo lo que hay por encima de la emergencia. Con 45 compotas de menú y emergencia 15: si hay 15 → 45; si hay 20 → 40; si hay 30 → 30; si hay 0 → 60. (Ese mismo día probamos descontar también la emergencia y Luciano aclaró que se había expresado mal.)
+- **Cuenta: se elabora = lo que pide el menú + emergencia − lo que se contó.** O sea, baja el pedido solo lo que hay por encima de la emergencia. Con 45 compotas de menú y emergencia 15: si hay 15 → 45; si hay 20 → 40; si hay 30 → 30; si hay 0 → 60. **Confirmado por Luciano con el ejemplo de 45 y 20 → 40.** (Ese mismo día probamos descontar también la emergencia y aclaró que se había expresado mal.)
 - Si lo que hay vence ese día, se usa para el menú y la emergencia se repone con elaboración nueva.
 - **Sin el conteo del día, se toma como que está completa** y se elabora solo lo del menú.
 - Lo poco (menos de 10 compotas o frutas asadas) sale de la emergencia y se repone después.
