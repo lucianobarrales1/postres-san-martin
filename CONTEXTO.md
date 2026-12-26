@@ -120,16 +120,16 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 | Dieta | Almuerzo | Cena |
 |---|---|---|
 | General | 140 | 110 |
-| FD | 20 | 20 |
+| FD | 17 | 17 |
 | DBT | 15 | 15 |
 | Astringente | 10 | 10 |
-| IDDSI 4, 5 y 6 | 25 en total (8, 8 y 9) | 25 en total (8, 8 y 9) |
+| IDDSI 4, 5 y 6 | 23 en total (8, 8 y 7) | 23 en total (8, 8 y 7) |
 | PO1 | 10 | 10 |
 | PO2 | 15 | 15 |
 
-- **FD 20 y PO2 15 en almuerzo y cena, en todas las listas** (los bajó Luciano el 26/12/2026; la comanda decía FD 30 y 25, y PO2 20).
+- **FD 17 y PO2 15 en almuerzo y cena, en todas las listas** (los bajó Luciano el 26/12/2026, FD primero a 20 y después a 17; la comanda decía FD 30 y 25, y PO2 20).
 - **Astringente de la cena bajado de 15 a 10 por Luciano el 26/12/2026.** El hiper lo revisó ese día y queda en 17,5.
-- **IDDSI: 25 en total entre las tres**, en almuerzo y cena (Luciano, 26/12/2026; antes 10 cada una). Las colaciones siguen con 4.
+- **IDDSI: 8, 8 y 7 (23 en total)**, en almuerzo y cena (Luciano, 26/12/2026; el IDDSI 6 bajó de 9 a 7; antes 10 cada una). Las colaciones siguen con 4.
 - **General 140 y 110, PO1 10 y DBT 15, en todas las listas** (Luciano, 26/12/2026; la comanda decía 160 y 180, 15 y 25).
 - **Los pacientes son los mismos de lunes a domingo**: en fin de semana y feriado solo cambian los autorizados.
 - **Hiper**: promedio **17,5**, **siempre aparte**: no está contado en General, FD ni DBT, y no se resta de ninguno (Luciano, 26/12/2026).
