@@ -84,6 +84,7 @@ main{padding:0 0 96px}
 .add{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:8px;padding:4px 0 14px}
 .add input,.add select,.f input,.f select,.f textarea,td input,td select{border:1.5px solid var(--med);background:#fff;padding:8px 10px;min-height:44px;font-size:16px;width:100%}
 .add .qty{width:100%;padding:0 4px}
+.cub{margin:10px 0 0;font-size:15px;color:var(--mut)}
 .empty{padding:14px 0;color:var(--mut)}
 .restored{padding:4px 0 12px;font-size:15px;color:var(--mut)}
 .restored button{min-height:44px;border:0;background:none;padding:0;color:#000;font-weight:600;text-decoration:underline;text-underline-offset:4px}
@@ -415,12 +416,13 @@ const POCO=0.35,PARABAJO=['gela','gelad'];
 const redondo=(c,r,x)=>{const n=Math.floor(x+1e-9);return PARABAJO.includes(r)&&c.em[r]>0&&n>=1&&x-n<=POCO+1e-9?n:Math.ceil(x-1e-9)};
 /* compota y fruta asada, de 5 en 5 al más cercano: 22 → 20, 22,5 → 25 (Luciano, 26/12/2026). Lo que falta lo cubre la emergencia */
 // menos que esto no se manda a hacer: es tedioso para los cocineros (Luciano, 26/12/2026)
-const DE5=5,MINIMO={comp:25,compd:25,fasada:20};
+// y si hacen falta menos de POQUITO, no se elabora: los cubre la emergencia
+const DE5=5,POQUITO=10,MINIMO={comp:25,compd:25,fasada:20};
 const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   o.p=o.p||0;
   if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
   else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
-  else{const x=o.s+o.c+o.p;mi=MINIMO[r]||0;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;if(qty>0)qty=Math.max(qty,mi);up=Math.max(Math.ceil(x/DE5-1e-9)*DE5,mi);sur=qty-x}
+  else{const x=o.s+o.c+o.p;mi=MINIMO[r]||0;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;if(mi)qty=x<POQUITO-1e-9?0:Math.max(qty,mi);up=Math.max(Math.ceil(x/DE5-1e-9)*DE5,mi);sur=qty-x}
   return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
 /* para practicar con otra fecha: toma el último conteo como si fuera del día en que se elabora. No guarda nada */
 function correr(st,E){const k=dn(E)-dn(st.dia),m=l=>({...l,f:add(l.f,k)});return Object.assign({},st,{dia:E,lotes:(st.lotes||[]).map(m)})}
@@ -524,13 +526,13 @@ function juntos(res,ov){
 }
 function itemDe(k){const res=calc(S.date);return res.items.find(i=>i.key===k)||juntos(res,P().ov||{}).map(x=>x.j).find(i=>i.key===k)}
 function final(res){
- const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},del=[],J=juntos(res,ov);
+ const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},cub={TT:[],TM:[]},del=[],J=juntos(res,ov);
  for(let it of res.items){const x=J.find(x=>x.a===it||x.b===it);if(x){if(x.b===it)continue;it=x.j}
   const o=ov[it.key]||{};if(o.del){del.push(it);continue}
-  if(!it.q&&o.q==null)continue; // redondeó a 0: lo cubre la emergencia
+  if(!it.q&&o.q==null){const x=-it.sur-(it.em||0);if(x>0.01)cub[it.t].push({r:it.r,q:Math.ceil(x-1e-9)});continue} // es poco: lo cubre la emergencia
   const t=o.t||it.t;out[t].push(Object.assign({},it,{qf:o.q??it.q,ed:o.q!=null&&o.q!==it.q,mv:!!o.t&&o.t!==it.t}))}
  for(const x of (p.extra||[]))out[x.t==='TM'?'TM':'TT'].push({key:'x:'+x.id,extra:x,r:x.r,t:x.t,qf:x.q});
- return{out,del};
+ return{out,del,cub};
 }
 
 /* ================= textos de recetas ================= */
@@ -568,7 +570,7 @@ function hero(res){
  ${seg('Origen de las raciones',[['mprom','Promedio',(p.modo||'prom')==='prom'],['mman','Comanda real',p.modo==='man']])}`;
 }
 function vPedido(){
- const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
+ const res=calc(S.date),{c,inf}=res,{out,del,cub}=final(res),p=res.p;
  hero(res);
  const al=[];
  for(const n of new Set(out.TM.filter(i=>GELAS.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['r',''+n+': si se hace a la mañana, no llega al almuerzo. Pasala a la tarde.']);
@@ -590,7 +592,7 @@ function vPedido(){
  // los dos turnos
  const card=(t)=>{const L=out[t];const day=t==='TT'?add(S.date,-1):S.date;
   return`<section class="turno ${t.toLowerCase()}"><div class="th"><h2>${t==='TT'?'Turno tarde':'Turno mañana'}</h2><span>${esc(dm(day))}</span></div>
-  <ul class="items">${L.length?L.map(it=>item(it,c,t,res.dem)).join(''):`<li class="empty">Nada para elaborar</li>`}</ul>
+  <ul class="items">${L.length?L.map(it=>item(it,c,t,res.dem)).join(''):`<li class="empty">Nada para elaborar</li>`}</ul>${cub[t].length?`<p class="cub">De la emergencia: ${cub[t].map(i=>i.q+' de '+esc(c.rec[i.r].n.toLowerCase())).join(', ')}</p>`:''}
   <details class="ag"><summary>Agregar postre</summary><div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">Elegí el postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div></details>
   ${del.filter(i=>(i.t)===t).length?`<div class="restored">Quitaste: ${del.filter(i=>i.t===t).map(i=>`${esc(c.rec[i.r].n)} <button data-undel="${esc(i.key)}">volver a poner</button>`).join(' · ')}</div>`:''}
   </section>`};

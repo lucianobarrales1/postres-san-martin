@@ -318,7 +318,8 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
 - Budín de pan: **bandeja**.
 - Compota y fruta asada: **porciones** (en la hoja impresa dice "unidades").
   - **Siempre de 5 en 5, al más cercano** (Luciano, 26/12/2026): 22 → 20; 22,5 o más → 25. Vale para compota común, compota diet y fruta asada. Si redondea para abajo, lo que falta lo cubre la emergencia. Lo que se escribe a mano queda tal cual. Es la constante `DE5`.
-  - **Mínimos para elaborar** (Luciano, 26/12/2026): **compota (común o diet) 25; fruta asada 20**. Si hace falta menos, se hace igual el mínimo, porque hilar más fino es tedioso para los cocineros, y siempre las piden, también para dietas especiales. Si no hace falta nada, no se hace. Es la constante `MINIMO`.
+  - **Mínimos para elaborar** (Luciano, 26/12/2026): **compota (común o diet) 25; fruta asada 20**. Si hace falta menos, se hace igual el mínimo, porque hilar más fino es tedioso para los cocineros, y siempre las piden, también para dietas especiales. Es la constante `MINIMO`.
+  - **Si hacen falta menos de 10** (compota común, compota diet o fruta asada), **no se elabora: salen del stock de emergencia** (Luciano, 26/12/2026). Ejemplo: las 4 compotas de IDDSI. En el pedido se ve "De la emergencia: 4 de compota común". Se repone cuando el conteo muestra que faltan 10 o más, o con lo que sobra de la próxima. Es la constante `POQUITO`.
   - **Máximo de una compota: 40.** La fruta asada no tiene ese límite (50 o 60 sin problema). Falta que Luciano confirme qué hacer cuando un mismo día pide más de 40 (menús de L2, L4 y L7).
   - La **compota de guardería** es una compota aparte y siempre se envasa aparte.
 - Gelatina diet: **cajitas** (en la hoja impresa dice "cajas").
