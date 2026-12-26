@@ -188,9 +188,10 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 - **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
 - **En postrero de sala:** solo gelatina, 13. El flan en postrero lo sacó Luciano el 26/12/2026: alcanza con los 20 en vaso.
-- **Queda fijo en la heladera** (Luciano, 26/12/2026, corrige lo anterior): está para cubrir un paciente de más o un postre mal estimado. **No se usa para el menú ni se manda a elaborar todos los días.**
-- Con el conteo del día, la app aparta esos números de lo más nuevo que no venza ese día y elabora **solo lo que falte** (en el turno mañana). Si lo que hay vence, lo repone.
-- **Sin el conteo del día, se toma como que está completo** y no se manda a hacer nada de más.
+- Es lo que **siempre tiene que haber en la heladera**, para cubrir un paciente de más o un postre mal estimado. No se manda a elaborar todos los días.
+- **Todo lo que se anota en el stock baja el pedido, con la emergencia incluida** (Luciano, 26/12/2026, es la regla que manda): el menú pide 45 compotas y hay 20 → 25; pide 50 y hay 20 → 30; pide 65 y hay 30 → 35. No apartar la emergencia ni volver a sumarla porque el menú la usó.
+- Se elabora para reponerla solo si **el conteo muestra menos** de esos números (lo que falta), o si lo que hay vence sin usarse.
+- **Sin el conteo del día, se toma como que está completa** y no se manda a hacer nada de más.
 - Excepción: los 13 postreros de gelatina se usan para PO1 en los menús que dicen "del stock", y ese día se reponen (confirmado por Luciano, 26/12/2026).
 
 ### Elaboraciones fijas
@@ -321,7 +322,7 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
   - **Siempre de 5 en 5, al más cercano** (Luciano, 26/12/2026): 22 → 20; 22,5 o más → 25. Vale para compota común, compota diet y fruta asada. Si redondea para abajo, lo que falta lo cubre la emergencia. Lo que se escribe a mano queda tal cual. Es la constante `DE5`.
   - **Mínimos para elaborar** (Luciano, 26/12/2026): **compota (común o diet) 25; fruta asada 20**. Si hace falta menos, se hace igual el mínimo, porque hilar más fino es tedioso para los cocineros, y siempre las piden, también para dietas especiales. Es la constante `MINIMO`.
   - **Si hacen falta menos de 10** (compota común, compota diet o fruta asada), **no se elabora: salen del stock de emergencia** (Luciano, 26/12/2026). Ejemplo: las 4 compotas de IDDSI. En el pedido se ve "De la emergencia: 4 de compota común". Se repone cuando el conteo muestra que faltan 10 o más, o con lo que sobra de la próxima. Es la constante `POQUITO`.
-  - **Máximo de una compota: 40.** La fruta asada no tiene ese límite (50 o 60 sin problema). Falta que Luciano confirme qué hacer cuando un mismo día pide más de 40 (menús de L2, L4 y L7).
+  - **Una compota es de hasta 40.** Que el menú pida más (listas 2, 4 y 7: 45, 50 y 65) no es problema: siempre hay stock que lo baja (Luciano, 26/12/2026). La app no lo parte ni lo corta. La fruta asada no tiene ese límite.
   - La **compota de guardería** es una compota aparte y siempre se envasa aparte.
 - Gelatina diet: **cajitas** (en la hoja impresa dice "cajas").
 - **Redondeo:** a la cantidad base completa. Se puede pasar a media en Ajustes.

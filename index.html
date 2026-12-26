@@ -439,13 +439,16 @@ function calc0(D){
  const{dem,fixed,budin}=demanda(c,inf,p,R);
  const no=noche(c),desc=no&&!no.vieja&&D>no.E;
  const lotes=lotesOk(c).map(l=>desc&&l.id in no.queda?{...l,q:no.queda[l.id]}:l).filter(l=>l.q>0);
- /* la emergencia queda fija en la heladera (Luciano, 26/12/2026): se aparta de lo más nuevo que no venza ese día y no se usa para el menú.
-    Con el conteo del día, se elabora solo lo que falte. Sin conteo, se toma como que está completa */
- const conte=(S.stock.lotes||[]).length>0&&S.stock.dia>=add(D,-1),EM=[...Object.keys(c.em).map(r=>[r,'s',c.em[r]]),...Object.keys(c.emp).map(r=>[r,'p',c.emp[r]])].filter(x=>x[2]>0&&c.rec[x[0]]);
- const pool0=()=>{const L=enUso(lotes,D);for(const[r,env,E]of EM){let f=E;
-   for(const l of L.filter(l=>l.r===r&&l.env===env&&l.v>D).reverse()){const t=Math.min(l.left,f);l.left-=t;l.res=t;f-=t;if(f<=0)break}
-   if(f>0&&!conte)L.push({id:'em-'+r+'-'+env,r,env,q:f,f:D,v:add(D,2),left:0,res:f})}
-  return L},alloc=pool=>asignar(dem,pool),queda=(r,env)=>pool.filter(l=>l.r===r&&l.env===env&&l.v>D).reduce((a,l)=>a+l.left+(l.res||0),0);
+ /* todo lo que se anota en el stock baja el pedido, con la emergencia incluida: piden 45 y hay 20 → 25 (Luciano, 26/12/2026).
+    La emergencia se repone solo si el conteo muestra que falta, o si lo que hay vence sin usarse. Sin conteo, se toma como completa */
+ const conte=(S.stock.lotes||[]).length>0&&S.stock.dia>=add(D,-1);
+ const pool0=()=>{const L=enUso(lotes,D);
+   // sin conteo, los postreros de PO1 salen igual de los de emergencia
+   if(!conte)for(const r in c.emp)if(c.emp[r]>0&&c.rec[r])L.push({id:'em-'+r,r,env:'p',q:0,f:D,v:add(D,2),left:0,res:c.emp[r]});
+   return L},alloc=pool=>asignar(dem,pool);
+ // lo que había en la heladera: lo que usó el menú más lo que queda sin vencer
+ const habia=(r,env,E)=>{const po1=env==='p'?dem.filter(x=>x.pstock&&x.rid===r).reduce((a,x)=>a+x.st,0):0;
+  return(conte?pool.filter(l=>l.r===r&&l.env===env).reduce((a,l)=>a+l.q-l.left-(l.u7||0)+(l.v>D?l.left:0),0):E)-po1};
  // pasada 1
  let pool=pool0();alloc(pool);
  const old=pool.filter(l=>l.v===D&&l.left>0);
@@ -457,7 +460,7 @@ function calc0(D){
  }
  // pasada 2 (reservando lo de 7ma/UAC)
  pool=pool0();
- for(const s in u7)for(const t of u7[s]){const l=pool.find(l=>l.id===t.id);if(l)l.left-=t.q}
+ for(const s in u7)for(const t of u7[s]){const l=pool.find(l=>l.id===t.id);if(l){l.left-=t.q;l.u7=(l.u7||0)+t.q}}
  alloc(pool);
  // necesidades por turno
  const need={TT:{},TM:{}};
@@ -473,7 +476,7 @@ function calc0(D){
  // stock de emergencia
  const emInfo=[];
  for(const r in c.em){const E=c.em[r];if(!E||!c.rec[r])continue;
-  const have=queda(r,'s');
+  const have=habia(r,'s',E);
   // lo que falta por redondear para abajo sale de la heladera y se repone cuando el próximo conteo muestra que falta
   const sur=items.filter(i=>i.r===r).reduce((a,i)=>a+Math.max(0,i.sur),0);
   const falta=E-have-sur;emInfo.push({r,E,have,sur,falta:Math.max(0,falta)});
@@ -482,7 +485,7 @@ function calc0(D){
  }
  // stock de emergencia en postrero de sala
  for(const r in c.emp){const E=c.emp[r];if(!E||!c.rec[r])continue;
-  const have=queda(r,'p');const falta=E-have;
+  const have=habia(r,'p',E);const falta=E-have;
   emInfo.push({r,E,have,sur:0,falta:Math.max(0,falta),p:1});
   if(falta>0.001){const ex=items.find(i=>i.key==='TM:'+r);const o=ex?{s:ex.s,c:ex.c,p:(ex.p||0)+falta,src:ex.src}:{s:0,c:0,p:falta,src:[]};
    const it=mk('TM',r,o,{em:(ex&&ex.em||0),emp:falta,dTT:ex&&ex.dTT});if(ex)items.splice(items.indexOf(ex),1,it);else items.push(it)}
@@ -760,7 +763,7 @@ function vAjustes(){
   <label>Sobrantes a 7ma/UAC en cena<select id="aj-u7c"><option value="1"${c.u7.cena?' selected':''}>Sí</option><option value="0"${!c.u7.cena?' selected':''}>No</option></select></label></div>
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Stock de emergencia (unidades en sala)</th></tr></thead><tbody>
   ${Object.keys(c.rec).filter(k=>k!=='remojo').map(k=>`<tr><td>${esc(c.rec[k].n)}</td><td><input class="n" id="em-${k}" data-em="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.em[k]||'')}" placeholder="0"></td></tr>`).join('')}
-  </tbody></table></div><p class="note">Queda fijo en la heladera y no se usa para el menú. Según el conteo, se elabora solo lo que falte. En blanco = sin stock de emergencia.</p>
+  </tbody></table></div><p class="note">Lo que tiene que haber siempre en la heladera. Todo lo que cargás en el stock baja el pedido; si el conteo muestra menos que esto, se elabora lo que falta. En blanco = sin stock de emergencia.</p>
   <h3 style="margin-top:14px">Elaboraciones fijas</h3>
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Cada (días)</th><th>Cantidad</th><th>Turno</th><th>Se hace el</th><th></th></tr></thead><tbody>
   ${c.fijo.map((f,i)=>`<tr><td><select id="fr-${i}" data-fi="${i}:r">${Object.keys(c.rec).map(k=>`<option value="${k}"${f.r===k?' selected':''}>${esc(c.rec[k].n)}</option>`).join('')}</select></td>
