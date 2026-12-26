@@ -4,156 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Postres San Martín</title>
-<meta name="claude:search" content="Planificador de postres para la cocina de un hospital: arma el pedido diario de elaboración para el turno tarde y el turno mañana a partir de las raciones de la comanda, el stock por lote y el stock de emergencia. Permite cargar raciones promedio o las del día, editar el pedido a mano y descargar una hoja A4 para imprimir. Colores chocolate, frambuesa y caramelo.">
+<meta name="claude:search" content="Planificador de postres para la cocina de un hospital: arma el pedido diario de elaboración para el turno tarde y el turno mañana a partir de las raciones de la comanda, el stock por lote y el stock de emergencia. Permite cargar raciones promedio o las del día, editar el pedido a mano y descargar una hoja A4 para imprimir. Diseño en blanco y negro, con caramelo para lo que vence.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#3a1c17">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff6f0,#1b1110);--ink:light-dark(#2b1411,#f8ebe4);--mut:light-dark(#80615a,#c4a79e);
---card:light-dark(#ffffff,#281a17);--line:light-dark(#f0dcd2,#47322d);--soft:light-dark(#fdeee6,#33221e);
---choc:#3a1c17;--choc2:#55302a;--rasp:#e0245e;--rasp2:light-dark(#fde3ec,#4a1a29);--car:#f2a93b;--car2:light-dark(#fff0d6,#46331a);
---ok:light-dark(#1f7a4d,#6fd3a0)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#fff;--ink:#000;--mut:#595959;--line:#cfcfcf;--med:#8c8c8c;--car:#f2a93b;--car2:#fff4de;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
-button,input,select,textarea{font:inherit;color:inherit}
+html{scroll-padding:96px 0 84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.35 Barlow,system-ui,sans-serif;overflow-x:clip}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:2px}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--rasp);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--choc);color:#fbe9e1;position:relative;overflow:hidden}
-header .wrap{padding-top:14px;padding-bottom:36px;position:relative;z-index:1}
-.drip{position:absolute;inset:auto 0 -1px 0;height:26px;z-index:0}
-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-nav .brand{font-family:"Baloo 2";font-weight:800;font-size:20px;margin-right:auto;display:flex;gap:8px;align-items:center}
-nav a{color:#fbe9e1;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:var(--rasp);color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:14px}
-.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800}
-.hero .sub{color:#f1c9bb;font-size:17px;margin-top:4px}
-.datebox{display:flex;gap:6px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.datebox input{background:#fff3ee;color:#3a1c17;border:0;border-radius:12px;padding:9px 12px;min-height:44px;font-size:16px;font-weight:700}
-.ib{background:var(--choc2);color:#fbe9e1;border:0;border-radius:12px;min-width:44px;min-height:44px;font-size:18px;font-weight:800}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{background:var(--choc2);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
-.chip.r{background:var(--rasp);color:#fff}.chip.c{background:var(--car);color:#3a1c17}
-.seg{display:inline-flex;background:var(--choc2);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
-.seg button{border:0;background:none;color:#fbe9e1;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:800}
-.seg button[aria-pressed=true]{background:#fff3ee;color:var(--choc)}
-.segl{font-size:13px;color:#f1c9bb;margin-bottom:4px;font-weight:700}
-main{padding:22px 0 60px}
-.alerts{display:grid;gap:8px;margin-bottom:16px}
-.al{background:var(--car2);border-left:6px solid var(--car);padding:10px 14px;border-radius:10px;font-weight:600}
-.al.r{background:var(--rasp2);border-color:var(--rasp)}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
-.tanda{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 10px 30px -18px #3a1c1755}
-.tanda>.th{padding:14px 18px 12px;color:#3a1c17}
-.tanda.tt>.th{background:var(--car)}
-.tanda.tm>.th{background:var(--rasp);color:#fff}
-.th h2{font-size:28px;font-weight:800}
-.th p{margin:2px 0 0;font-weight:700;font-size:15px;opacity:.9}
-.items{list-style:none;margin:0;padding:4px 0}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+:focus-visible{outline:3px solid #000;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:fixed;inset:auto 0 0 0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#000}
+nav .brand{display:none}
+nav a{height:56px;display:flex;align-items:center;justify-content:center;color:#c9c9c9;font-weight:600;text-decoration:none}
+nav a[aria-current=page]{color:#fff;box-shadow:inset 0 4px 0 var(--car)}
+nav a:focus-visible{outline-color:#fff;outline-offset:-6px}
+.hero{padding-top:20px;max-width:520px}
+.hero h1{font-size:36px}
+.hero .sub{margin:10px 0 0}
+.dia{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dl{position:relative;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center}
+.dl h1{font-size:31px;white-space:nowrap}
+.dl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dl:focus-within{outline:3px solid #000;outline-offset:2px}
+.dia+.sub,.dia~.sub{text-align:center}
+.dia~.sub.g{margin-top:2px;color:var(--mut)}
+.ib{flex:none;width:44px;height:44px;border:1.5px solid #000;background:#fff;padding:0;display:flex;align-items:center;justify-content:center}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;border:1.5px solid #000;border-radius:2px}
+.seg button{height:44px;border:0;border-radius:0;background:#fff;font-weight:600}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+main{padding:0 0 96px}
+.lk{min-height:44px;border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.alerts{display:grid;gap:8px;margin-top:20px}
+.alerts:empty{display:none}
+.al{border:1.5px solid #000;border-radius:2px;padding:10px 12px}
+.al.r{background:#000;color:#fff;font-weight:600}
+.u7{border:1.5px solid #000;border-radius:2px;background:var(--car2);padding:12px;margin-top:20px}
+.u7 h3{font-size:22px}
+.u7 ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;align-items:start}
+.turno{padding-top:28px}
+.th{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:4px solid #000;padding-bottom:6px}
+.th h2{font-size:32px}
+.th span{font-weight:600;white-space:nowrap}
+.items{list-style:none;margin:0;padding:0}
 .it{border-bottom:1px solid var(--line)}
-.it:last-child{border-bottom:0}
-.it>details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:11px 16px 11px 18px;min-height:56px}
-.it summary::-webkit-details-marker{display:none}
-.it summary::after{content:"›";color:var(--mut);font-size:22px;line-height:1;transition:transform .15s;justify-self:center}
-.it details[open]>summary::after{transform:rotate(90deg)}
-.it details[open]{background:var(--soft)}
-.it .nm{font-weight:800;font-size:18px;line-height:1.2}
-.it .ca{font-family:"Baloo 2";font-weight:800;font-size:24px;line-height:1;white-space:nowrap;text-align:right}
-.it .ca small{font-family:"Nunito Sans";font-size:14px;font-weight:700;color:var(--mut);margin-left:4px}
-.it .ca.ed{color:var(--rasp)}
-.dd{padding:0 18px 16px;display:grid;gap:12px}
-.dd ul{list-style:none;margin:0;padding:0;font-size:16px;font-weight:600}
-.ch{display:flex;flex-wrap:wrap;gap:6px}
-.ch span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px;font-weight:700}
-.dd .st{line-height:1.4}
-.dd .ctl{flex-wrap:wrap}.dd .sb{padding:0 14px;font-size:15px;background:var(--card);border:1px solid var(--line)}
-.ag>summary{list-style:none;cursor:pointer;padding:12px 18px;font-weight:800;color:var(--mut);min-height:48px}
-.ag>summary::-webkit-details-marker{display:none}
-.ctl{display:flex;gap:6px;align-items:center}
-.qty{width:78px;text-align:center;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 4px;font-weight:800;font-size:17px;min-height:44px}
-.qty.ed{border-color:var(--rasp)}
-.un{font-weight:700;color:var(--mut);font-size:14px;min-width:52px}
-.sb{border:0;background:var(--soft);border-radius:10px;min-width:44px;min-height:44px;font-weight:800;font-size:16px;color:var(--ink)}
-.sb:hover{background:var(--line)}
-.empty{padding:18px;color:var(--mut);font-weight:600}
-.add{display:grid;grid-template-columns:minmax(0,1fr) 78px auto;gap:8px;padding:12px 18px;background:var(--soft)}
-.add input,.add select,.f input,.f select,.f textarea,td input,td select{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;width:100%}
-.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:800;background:var(--choc);color:#fbe9e1}
-.btn.r{background:var(--rasp);color:#fff}.btn.l{background:var(--soft);color:var(--ink)}
-.restored{padding:8px 18px 12px;font-size:14px;color:var(--mut)}
-.restored button{border:0;background:none;color:var(--rasp);font-weight:800;text-decoration:underline;min-height:32px}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.u7{background:var(--card);border:2px dashed var(--rasp);border-radius:16px;padding:12px 16px;margin-bottom:16px}
-.u7 h3{font-size:20px;color:var(--rasp)}
-.u7 ul{margin:6px 0 0;padding-left:20px}
-details.box{background:var(--card);border-radius:16px;margin-top:14px;box-shadow:0 1px 0 var(--line)}
-details.box>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:52px}
-details.box>summary::-webkit-details-marker{display:none}
-details.box>summary::before{content:"▸";color:var(--rasp);font-weight:800;transition:transform .15s}
-details.box[open]>summary::before{transform:rotate(90deg)}
-details.box>summary b{font-family:"Baloo 2";font-size:20px}
-details.box>summary span{color:var(--mut);font-weight:600;font-size:14px}
-.in{padding:0 18px 18px}
+.it summary{display:flex;align-items:baseline;gap:8px;min-height:50px;padding:11px 0}
+.it .nm{font-weight:600;font-size:18px;line-height:1.2}
+.it .pu{flex:1 0 12px;border-bottom:2px dotted var(--med);transform:translateY(-4px)}
+.it .ca{font-family:var(--cond);font-weight:700;font-size:28px;line-height:1;white-space:nowrap}
+.it .ca.ed{background:var(--car);padding:1px 6px;margin-right:-4px}
+.it .uc{flex:none;width:70px;font-size:15px}
+.dd{padding:2px 0 14px;display:grid;gap:14px}
+.dd ul{list-style:none;margin:0;padding:0}
+.en{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1.5px solid #000;border-radius:2px}
+.en div{padding:8px 10px;font-size:14px;line-height:1.2}
+.en div+div{border-left:1.5px solid #000}
+.en b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;line-height:1.05}
+.dd .st{font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.cq{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.cq[hidden]{display:none}
+.qty{width:84px;height:44px;border:1.5px solid #000;background:#fff;text-align:center;font-weight:600;font-size:18px;padding:0 4px}
+.ag>summary{min-height:48px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 72px auto;gap:8px;padding:4px 0 14px}
+.add input,.add select,.f input,.f select,.f textarea,td input,td select{border:1.5px solid var(--med);background:#fff;padding:8px 10px;min-height:44px;font-size:16px;width:100%}
+.add .qty{width:100%;padding:0 4px}
+.empty{padding:14px 0;color:var(--mut)}
+.restored{padding:4px 0 12px;font-size:15px;color:var(--mut)}
+.restored button{min-height:44px;border:0;background:none;padding:0;color:#000;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:28px 0 24px;max-width:520px}
+.acts.dos{grid-template-columns:2fr 1fr}
+.acts .btn{height:52px;padding:0 6px}
+.acts .btn.r{font-size:19px}
+.acts .lk{grid-column:1/-1}
+.btn{border:1.5px solid #000;border-radius:2px;padding:8px 16px;min-height:44px;font-weight:600;background:#fff;color:#000;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.r{background:#000;color:#fff}
+.sb{border:0;background:none;min-width:44px;min-height:44px;font-weight:600}
+details.box{border-top:1.5px solid #000}
+details.box:last-of-type{border-bottom:1.5px solid #000}
+details.box>summary{padding:14px 32px 14px 0;position:relative;display:grid;gap:4px}
+details.box>summary::after{content:"";position:absolute;right:4px;top:21px;width:10px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+details.box[open]>summary::after{transform:rotate(-135deg) translate(-4px,-4px)}
+details.box>summary b{font-family:var(--cond);font-weight:700;font-size:24px;line-height:1.05}
+details.box>summary span{color:var(--mut);font-size:15px}
+#view>details.box:first-child,#view>.grp:first-child{margin-top:24px}
+.in{padding:0 0 20px}
+.in h3{font-size:22px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
-th,td{padding:6px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:13px;color:var(--mut);font-weight:800}
-td input.n{width:76px;text-align:center;padding:6px 4px;min-height:40px}
-td input.n.ed{border-color:var(--rasp)}
-td input.t{min-width:118px;font-size:14px;padding:6px 6px}
+th,td{padding:6px 8px 6px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;font-weight:600;border-bottom:1.5px solid #000;vertical-align:bottom}
+td select{min-width:150px}td .n+.st{white-space:nowrap}
+td input.n{width:76px;text-align:center;padding:6px 4px;font-weight:600}
+td input.n.ed{background:var(--car);border-color:#000}
+td input.t{min-width:118px;font-size:15px;padding:6px 8px}
 .na{color:var(--mut);text-align:center}
-.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;margin:10px 0}
-.f label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--mut)}
-.note{font-size:14px;color:var(--mut);margin:6px 0}
-.pl{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line);max-width:640px;margin-top:12px}
-.pr,.pt{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px) 46px;gap:5px;align-items:center;padding:5px 8px 5px 12px}
-.pt{position:sticky;top:0;z-index:2;background:var(--choc);color:#fbe9e1;border-radius:16px 16px 0 0;font-weight:800;text-align:center;line-height:1.15;padding-top:8px;padding-bottom:8px}
-.pt>:first-child{text-align:left}.pt b{display:block;font-size:17px}.pt small{font-size:12px;font-weight:700;display:block}
-.pt .vh{background:var(--car);color:#3a1c17;border-radius:8px;padding:2px 0}
-.pr{border-left:7px solid var(--g);border-bottom:1px solid var(--line)}
-.pr.sep{border-top:5px solid var(--bg)}
-.pr:last-child{border-radius:0 0 16px 16px}
-.pn{font-weight:800;font-size:16px;line-height:1.15;overflow-wrap:break-word}
-.tg{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.tg.c{background:var(--car);color:#3a1c17;border-color:var(--car)}.tg.p{background:var(--choc);color:#fff;border-color:var(--choc)}.tg.d{background:var(--rasp);color:#fff;border-color:var(--rasp)}
-.pq{width:100%;height:46px;text-align:center;font-weight:800;font-size:19px;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:0}
-.pq::placeholder{color:var(--mut);opacity:.5;font-weight:600}
-.pq:not(:placeholder-shown){border-color:var(--car);background:var(--car2)}
-.pq:focus{border-color:var(--rasp);outline:0;box-shadow:0 0 0 2px var(--rasp)}
-.pz{text-align:center;font-family:"Baloo 2";font-weight:800;font-size:22px;color:var(--mut)}
-.pr.ok .pz{color:var(--rasp)}
-.grp{background:var(--card);border-radius:16px;padding:6px 18px 8px;margin-top:12px;box-shadow:0 1px 0 var(--line)}
-.grp h3{font-size:21px;padding-top:8px;display:flex;justify-content:space-between;gap:8px}
-.grp h3 span{font-family:"Nunito Sans";font-size:15px;color:var(--mut)}
-.st{font-size:13px;color:var(--mut);font-weight:700}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--choc);color:#fbe9e1;padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.f{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:end;margin:12px 0}
+.f label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.note{font-size:15px;color:var(--mut);margin:10px 0}
+.st{font-size:14px;color:var(--mut)}
+.dd .st{color:#000}
+.st-w{max-width:640px}
+.pl{border:1.5px solid #000;border-radius:2px;max-width:640px;margin-top:20px}
+.pr,.pt{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,58px) 50px}
+.pt{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1.5px solid #000;font-weight:600;text-align:center;line-height:1.15}
+.pt>*{padding:8px 2px;border-left:1px solid var(--med)}
+.pt>:first-child{padding-left:10px;border-left:0;text-align:left;align-self:end}
+.pt>:last-child,.pz{border-left:1.5px solid #000}
+.pt>:last-child{display:flex;align-items:flex-end;justify-content:center}
+.pt small{display:block;font-size:13px}
+.pt .vh{background:var(--car)}
+.pr{min-height:54px;border-top:1px solid var(--line)}
+.pt+.pr{border-top:0}
+.pr.sep{border-top:1.5px solid #000}
+.pn{padding:4px 6px 4px 10px;display:flex;flex-direction:column;justify-content:center;font-weight:600;font-size:17px;line-height:1.1;overflow-wrap:break-word}
+.pn span{font-weight:500;font-size:14px;line-height:1.25}
+.pq{width:100%;border:0;border-left:1px solid var(--med);border-radius:0;background:#fff;text-align:center;font-weight:600;font-size:20px;padding:0}
+.pq.v{background:var(--car2)}
+.pq::placeholder{color:#8c8c8c;opacity:1;font-weight:500}
+.pq:focus{outline:3px solid #000;outline-offset:-3px}
+.pz{display:flex;align-items:center;justify-content:center;font-family:var(--cond);font-weight:700;font-size:26px}
+.xr{appearance:none;border:0;background:none;padding:0;min-height:48px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;max-width:100%}
+.tg{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid #000;border-radius:2px;padding:0 6px;white-space:nowrap}
+.tg.c{background:var(--car)}.tg.d{background:#000;color:#fff}
+.grp h3{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.grp h3 span{font:500 15px Barlow,sans-serif;color:var(--mut)}
+.grp{margin-bottom:24px}
+.toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:2px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;width:max-content;max-width:calc(100vw - 40px)}
 .toast.on{opacity:1}
 .dim{opacity:.55;pointer-events:none}
-@media(max-width:640px){nav .brand{flex-basis:100%}nav a{padding:8px 12px}.hero{grid-template-columns:1fr}.pr,.pt{grid-template-columns:minmax(0,1fr) repeat(3,52px) 42px;gap:4px;padding-left:8px;padding-right:6px}.seg{display:flex}.seg button{flex:1;padding:8px 6px}}
+@media(min-width:760px){
+nav{position:static;display:flex;padding:0 max(20px,calc((100vw - 1060px)/2))}
+nav .brand{display:flex;align-items:center;margin-right:auto;color:#fff;font:700 24px var(--cond)}
+nav a{padding:0 22px}nav a[aria-current=page]{box-shadow:inset 0 -4px 0 var(--car)}
+main{padding-bottom:60px}.toast{bottom:24px}}
+@media(max-width:359px){.wrap{padding:0 14px}.pr,.pt{grid-template-columns:minmax(0,1fr) repeat(3,50px) 44px}.ctl{gap:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div class="wrap">
-  <nav>
-   <span class="brand">🍮 Postres San Martín</span>
-   <a href="#pedido" id="nv-pedido">Pedido</a>
-   <a href="#stock" id="nv-stock">Stock</a>
-   <a href="#ajustes" id="nv-ajustes">Ajustes</a>
-  </nav>
-  <div class="hero" id="hero"></div>
- </div>
- <svg class="drip" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V8c-30 0-30 14-60 14s-24-14-60-14-40 18-80 18-30-18-70-18-34 10-70 10-40-10-80-10-30 16-64 16-30-16-66-16-40 12-80 12-36-12-72-12-30 18-66 18-34-18-70-18-40 10-76 10-34-10-70-10-30 14-60 14-36-14-70-14-30 12-60 12S30 8 0 8Z" fill="var(--bg)"/></svg>
-</header>
+<nav>
+ <span class="brand">Postres San Martín</span>
+ <a href="#pedido" id="nv-pedido">Pedido</a>
+ <a href="#stock" id="nv-stock">Stock</a>
+ <a href="#ajustes" id="nv-ajustes">Ajustes</a>
+</nav>
+<header class="wrap"><div class="hero" id="hero"></div></header>
 <main><div class="wrap" id="view"></div></main>
 <div class="toast" id="toast"></div>
 
@@ -168,7 +176,7 @@ const SERV=[['alm','Almuerzo'],['cena','Cena']];
 const CSERV=[['ctm','Colación TM'],['ctt','Colación TT']];
 const SN=Object.fromEntries([...SERV,...CSERV]);
 const SDIETS={alm:DIETS.map(d=>d[0]),cena:DIETS.map(d=>d[0])};
-/* colaciones (siempre al derecho): por lista, postres que se elaboran. q = cantidad promedio; f = tandas fijas; i = es para IDDSI */
+/* colaciones (siempre al derecho): por lista, postres que se elaboran. q = cantidad promedio; f = cantidades fijas; i = es para IDDSI */
 const COL0={
  ctm:[[{r:'fland',q:7,d:'DBT'},{r:'flan',q:4,d:'IDDSI 4, 5 y 6',i:1}],[{r:'pvai',q:20,d:'General'},{r:'comp',q:4,d:'IDDSI 4, 5 y 6',i:1}],[{r:'flan',q:20,d:'General'},{r:'fec',q:4,d:'IDDSI 4 y 5',i:1}],
   [{r:'fland',q:7,d:'DBT'},{r:'pddl',q:4,d:'IDDSI 4, 5 y 6',i:1},{r:'budin',f:1,d:'General y FD'}],[{r:'pvai',q:25,d:'General y FD'},{r:'flan',q:4,d:'IDDSI 4, 5 y 6',i:1}],
@@ -426,7 +434,7 @@ function calc(D){
  pool=pool0();
  for(const s in u7)for(const t of u7[s]){const l=pool.find(l=>l.id===t.id);if(l)l.left-=t.q}
  alloc(pool);
- // necesidades por tanda
+ // necesidades por turno
  const need={TT:{},TM:{}};
  const addN=(t,r,env,n)=>{const o=need[t][r]||(need[t][r]={s:0,c:0,p:0,src:[]});o[env]+=n};
  for(const x of dem)if(x.rid&&x.rest>0){addN(TAN[x.s],x.rid,x.env,x.rest);need[TAN[x.s]][x.rid].src.push(x)}
@@ -459,18 +467,18 @@ function calc(D){
   const k=dn(ed)-dn(f.desde);if(((k%f.n)+f.n)%f.n===0)items.push({key:t+':f:'+f.r,t,r:f.r,q:f.q,s:0,c:0,sur:0,src:[],nota:'obligatorio cada '+f.n+' días'});}
  // guardería
  if(inf.g){const g=c.guard[inf.g-1];if(g&&g.r&&c.rec[g.r]&&g.q>0)items.push({key:'TT:g:'+g.r,t:'TT',r:g.r,q:g.q,s:0,c:0,sur:0,src:[],guard:true})}
- // tandas fijas de colaciones (gela c/ leche, fécula diet blanca…)
+ // cantidades fijas de colaciones (gela c/ leche, fécula diet blanca…)
  for(const f of fixed){const key=f.t+':c:'+f.r;const ex=items.find(i=>i.key===key);if(ex){ex.q=Math.max(ex.q,f.q);continue}
   items.push({key,t:f.t,r:f.r,q:f.q,s:0,c:0,sur:0,src:[],nota:f.nota})}
  // budín de pan: 1 bandeja por día, la hace el turno tarde
  const warn=[];
  const dia=S.stock.dia;
  if(dia&&lotes.some(l=>l.v>=D&&l.f<=D)){
-  if(dia<add(D,-1))warn.push('📦 El stock cargado es del conteo del '+dm(dia)+': para este pedido hace falta el del '+dm(add(D,-1))+'.');
-  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('📦 La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock va solo lo que queda libre.');
+  if(dia<add(D,-1))warn.push('El stock cargado es del conteo del '+dm(dia)+': para este pedido hace falta el del '+dm(add(D,-1))+'.');
+  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock va solo lo que queda libre.');
  }
  if(budin){items.push({key:'TT:budin',t:'TT',r:'budin',q:1,s:0,c:0,sur:0,src:[],nota:'1 bandeja para todo el día'});
-  warn.push('🍞 Hay budín de pan en el turno tarde: el pan tenía que quedar en remojo desde el turno mañana.')}
+  warn.push('Hay budín de pan en el turno tarde: el pan tenía que quedar en remojo desde el turno mañana.')}
  const D1=add(D,1),inf1=info(D1,c);
  if(!inf1.before&&tieneBudin(c,inf1,S.ped[D1]||{}))items.push({key:'TM:remojo',t:'TM',r:'remojo',q:1,s:0,c:0,sur:0,src:[],nota:'para el budín de mañana ('+dm(D1)+')'});
  return{c,inf,R,base,dem,items,u7,emInfo,warn,lotes,tonight:lotes.filter(l=>l.v===add(D,-1)),noche:desc?no:null,p};
@@ -527,26 +535,27 @@ const base=rc=>rc.t==='t'?num(kOf(rc))+' '+unidad(rc,1):rc.t==='c'?'1 cajita':'1
 function recName(it,c){return it.extra&&!it.extra.r?it.extra.n:(c.rec[it.r]||{}).n||'?'}
 
 /* ================= vistas ================= */
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const largo=f=>{const d=pd(f),t=DAYL[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()];return t[0].toUpperCase()+t.slice(1)};
+const fle=d=>`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="${d}"/></svg>`;
 function hero(res){
- const{inf}=res,p=res.p,D=S.date;
- const g=inf.g?res.c.guard[inf.g-1]:null;
- $('hero').innerHTML=`<div>
-  ${S.tab==='pedido'?'':'<h1>'+(S.tab==='stock'?'Stock de postres':'Ajustes')+'</h1>'}
-  <div class="sub">${S.tab==='pedido'?'':S.tab==='stock'?'Conteo del '+esc(dm(today())):'Todos los números que usa el cálculo'}</div>
-  ${S.tab==='pedido'?`<div class="segl" style="font-size:16px">Elaboro el <b style="color:#fff">${esc(dm(add(D,-1)))}</b></div><div class="datebox" style="margin-top:4px"><button class="ib" id="dprev" aria-label="Día anterior">◀</button><input type="date" id="dsel" value="${esc(add(D,-1))}" aria-label="Día de elaboración"><button class="ib" id="dnext" aria-label="Día siguiente">▶</button><button class="ib" id="dman" style="padding:0 12px;font-size:15px">Hoy</button></div>
-  <div class="chips"><span class="chip">Para el ${esc(dm(D))}</span><span class="chip c">Lista ${inf.n} ${inf.inv?'invertida':'derecho'}</span><span class="chip">${g?'Guardería L'+inf.g+' · '+esc(g.p):'Sin guardería'}</span>${inf.fer?'<span class="chip r">Feriado</span>':''}</div>`:''}
- </div>
- ${S.tab==='pedido'?`<div><div class="seg" role="group" aria-label="Origen de las raciones"><button id="mprom" aria-pressed="${(p.modo||'prom')==='prom'}">📊 Promedio</button><button id="mman" aria-pressed="${p.modo==='man'}">✍️ Comanda real</button></div></div>`:S.tab==='stock'?`<div><div class="seg" role="group" aria-label="Momento del conteo"><button id="calm" aria-pressed="${vista()!=='cena'}">🍽️ Post almuerzo</button><button id="ccena" aria-pressed="${vista()==='cena'}">🌙 Post cena</button></div></div>`:''}`;
+ const{inf}=res,p=res.p,D=S.date,E=add(D,-1),seg=(l,b)=>`<div class="seg" role="group" aria-label="${l}">${b.map(([id,t,on])=>`<button id="${id}" aria-pressed="${on}">${t}</button>`).join('')}</div>`;
+ if(S.tab==='ajustes'){$('hero').innerHTML='<h1>Ajustes</h1>';return}
+ if(S.tab==='stock'){$('hero').innerHTML='<h1>Stock de postres</h1>'+seg('Momento del conteo',[['calm','Post almuerzo',vista()!=='cena'],['ccena','Post cena',vista()==='cena']]);return}
+ const g=inf.g?res.c.guard[inf.g-1]:null,t=largo(E);
+ $('hero').innerHTML=`<div class="dia"><button class="ib" id="dprev" aria-label="Día anterior">${fle('M11.5 3 5.5 9l6 6')}</button><div class="dl"><h1 style="font-size:${Math.min(31,Math.floor(600/t.length))}px">${esc(t)}</h1><input type="date" id="dsel" value="${esc(E)}" aria-label="Día de elaboración"></div><button class="ib" id="dnext" aria-label="Día siguiente">${fle('m6.5 3 6 6-6 6')}</button></div>
+ <p class="sub">Para servir el ${esc(DAYL[pd(D).getDay()]+' '+pd(D).getDate())}, lista ${inf.n} ${inf.inv?'invertida':'derecho'}${inf.fer?', <b>feriado</b>':''}</p>${g?`<p class="sub g">Guardería: ${esc(g.p.toLowerCase())}</p>`:''}${E!==today()?'<p class="sub" style="margin:0"><button class="lk" id="dman">Volver a hoy</button></p>':''}
+ ${seg('Origen de las raciones',[['mprom','Promedio',(p.modo||'prom')==='prom'],['mman','Comanda real',p.modo==='man']])}`;
 }
 function vPedido(){
  const res=calc(S.date),{c,inf}=res,{out,del}=final(res),p=res.p;
  hero(res);
  const al=[];
- for(const n of new Set(out.TM.filter(i=>GELAS.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['r','⚠️ '+n+': si se hace a la mañana, no llega al almuerzo. Pasala a la tarde.']);
- for(const n of new Set(out.TM.filter(i=>SINFRIO.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['','❄️ '+n+': si se hace a la mañana, no llega a enfriarse para el almuerzo.']);
- if(inf.before)al.push(['r','⚠️ Las listas nuevas arrancan con lo que se sirve el '+dm(c.anc)+'. Para fechas anteriores, no uses este pedido.']);
+ for(const n of new Set(out.TM.filter(i=>GELAS.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['r',''+n+': si se hace a la mañana, no llega al almuerzo. Pasala a la tarde.']);
+ for(const n of new Set(out.TM.filter(i=>SINFRIO.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['',''+n+': si se hace a la mañana, no llega a enfriarse para el almuerzo.']);
+ if(inf.before)al.push(['r','Las listas nuevas arrancan con lo que se sirve el '+dm(c.anc)+'. Para fechas anteriores, no uses este pedido.']);
  res.warn.forEach(w=>al.push(['',w]));
- if(p.modo==='man'){const f=['alm','cena'].some(s=>SDIETS[s].some(d=>((p.man||{})[s]||{})[d]==null));if(f)al.push(['','✍️ Comanda del día: los casilleros vacíos usan el promedio.'])}
+ if(p.modo==='man'){const f=['alm','cena'].some(s=>SDIETS[s].some(d=>((p.man||{})[s]||{})[d]==null));if(f)al.push(['','Comanda del día: los casilleros vacíos usan el promedio.'])}
  let h=`<div class="alerts">${al.map(a=>`<div class="al ${a[0]}">${esc(a[1])}</div>`).join('')}</div>`;
  // 7ma / UAC
  const u7l=[];
@@ -555,30 +564,29 @@ function vPedido(){
  // lo que vence hoy primero se usa en la cena; a 7ma/UAC va solo lo que sobra
  if(ton.length){const q=ton.map(l=>num(l.q)+' '+esc(c.rec[l.r].n)).join(' + '),E=add(S.date,-1),pc=S.stock.mom==='cena'&&S.stock.dia===E;
   u7l.unshift(`<li><b>Hoy a la noche (${esc(dm(E))}):</b> `+(res.noche?`cubierta la cena, sobran y vencen ${q} → hasta ${c.n7} a 7ma / UAC`:pc?`sobraron de la cena ${q}, que vencen hoy: mañana ya no sirven`:`vencen ${q}. Usalos primero en la cena; <b>solo lo que sobre</b> va a 7ma / UAC (hasta ${c.n7})`)+'</li>')}
- if(u7l.length)h+=`<div class="u7"><h3>🏥 Sobrantes para 7ma y UAC</h3><ul>${u7l.join('')}</ul></div>`;
- // tandas
+ if(u7l.length)h+=`<div class="u7"><h3>Sobrantes para 7ma y UAC</h3><ul>${u7l.join('')}</ul></div>`;
+ // los dos turnos
  const card=(t)=>{const L=out[t];const day=t==='TT'?add(S.date,-1):S.date;
-  const para=t==='TT'?'Almuerzo · colación TM'+(inf.g?' · guardería':''):'Cena · colación TT';
-  return`<section class="tanda ${t.toLowerCase()}"><div class="th"><h2>${t==='TT'?'Turno tarde':'Turno mañana'} · ${esc(dm(day))}</h2><p>${esc(para)}</p></div>
-  <ul class="items">${L.length?L.map(it=>item(it,c)).join(''):`<li class="empty">Nada para elaborar 🎉</li>`}</ul>
-  <details class="ag"><summary>+ Agregar postre</summary><div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">Elegí el postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div></details>
+  return`<section class="turno ${t.toLowerCase()}"><div class="th"><h2>${t==='TT'?'Turno tarde':'Turno mañana'}</h2><span>${esc(dm(day))}</span></div>
+  <ul class="items">${L.length?L.map(it=>item(it,c,t)).join(''):`<li class="empty">Nada para elaborar</li>`}</ul>
+  <details class="ag"><summary>Agregar postre</summary><div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">Elegí el postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div></details>
   ${del.filter(i=>(i.t)===t).length?`<div class="restored">Quitaste: ${del.filter(i=>i.t===t).map(i=>`${esc(c.rec[i.r].n)} <button data-undel="${esc(i.key)}">volver a poner</button>`).join(' · ')}</div>`:''}
   </section>`};
  h+=`<div class="board">${card('TT')}${card('TM')}</div>`;
- h+=`<div class="acts" id="acts"><button class="btn r" id="dl">${S.sb?'🖨️ Imprimir':'⬇️ Descargar hoja'}</button>${mailDe()?`<a class="btn" id="ml" href="${esc(mailHref())}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Mail</a>`:''}<button class="btn l" id="cp">📋 Copiar</button>${(p.ov&&Object.keys(p.ov).length)||(p.extra&&p.extra.length)?'<button class="btn l" id="rs">↺ Volver al cálculo</button>':''}</div>`;
+ h+=`<div class="acts${mailDe()?'':' dos'}" id="acts"><button class="btn r" id="dl">${S.sb?'Imprimir':'Descargar'}</button>${mailDe()?`<a class="btn" id="ml" href="${esc(mailHref())}">Mail</a>`:''}<button class="btn l" id="cp">Copiar</button>${(p.ov&&Object.keys(p.ov).length)||(p.extra&&p.extra.length)?'<button class="lk" id="rs">Volver al cálculo</button>':''}</div>`;
  // raciones del día
  const tot=s=>SDIETS[s].reduce((a,d)=>a+(Number(res.R[s][d])||0),0);
  const man=p.modo==='man';
- h+=`<details class="box" id="bx-rac"${S.openRac?' open':''}><summary><b>📋 Raciones del día</b><span>${SERV.map(([s,l])=>l+' '+num(tot(s))).join(' · ')}</span></summary><div class="in">
+ h+=`<details class="box" id="bx-rac"${S.openRac?' open':''}><summary><b>Raciones del día</b><span>${SERV.map(([s,l])=>l+' '+num(tot(s))).join(' · ')}</span></summary><div class="in">
   <p class="note">${man?'Cargá los números de la comanda del día. Lo que dejes vacío usa el promedio (en gris).':'Promedios de la comanda de la lista '+inf.n+' '+(inf.inv?'invertida':'derecho')+'. Si cambiás un número vale solo para este día (queda marcado).'}</p>
   <div class="scroll"><table><thead><tr><th>Dieta</th>${SERV.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>
   ${DIETS.map(([d,l])=>`<tr><td><b>${l}</b></td>${SERV.map(([s])=>{if(!SDIETS[s].includes(d))return'<td class="na">—</td>';
    const src=man?(p.man||{}):(p.rac||{});const v=(src[s]||{})[d];const b=res.base[s][d];
    return`<td><input class="n${v!=null?' ed':''}" id="r-${s}-${d}" data-r="${s}:${d}" type="number" inputmode="decimal" min="0" step="0.5" value="${v!=null?esc(v):man?'':esc(b)}" placeholder="${esc(b)}" aria-label="${l} ${SN[s]}"></td>`}).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">🩺 Al General del almuerzo se le restan ${nefro(c,inf)} de nefro. El hiper va aparte.</p>
+  <p class="note">Al General del almuerzo se le restan ${nefro(c,inf)} de nefro. El hiper va aparte.</p>
   <div class="note">Postres de cada dieta: ${['alm','cena'].map(s=>SN[s]+': '+DIETS.map(([d,l])=>l+' '+postreDe(c,inf,s,d)).join(', ')).map(esc).join('<br>')}</div>
-  <h3 style="margin-top:14px">🥪 Colaciones de la lista ${inf.n} (siempre al derecho)</h3>
+  <h3 style="margin-top:14px">Colaciones de la lista ${inf.n} (siempre al derecho)</h3>
   <div class="scroll"><table><thead><tr><th>Colación</th><th>Postre</th><th>Para</th><th>Cantidad</th></tr></thead><tbody>
   ${CSERV.map(([s,l])=>{const L=colDia(c,inf,p,s);const ov=(p.colq||{})[s]||{};return L.length?L.map((x,i)=>`<tr><td>${l}</td><td>${esc((c.rec[x.r]||{n:x.r}).n)}</td><td>${esc(x.d||'')}</td><td>${x.r==='budin'?'<span class="st">1 bandeja</span>':`<input class="n${ov[i]!=null?' ed':''}" id="cq-${s}-${i}" data-cq="${s}:${i}" type="number" inputmode="decimal" min="0" step="${x.f?r3(kOf(c.rec[x.r])/2):1}" value="${esc(x.f?qd(c.rec[x.r],x.f):x.q)}" aria-label="Cantidad"> <span class="st">${x.f?esc(unidad(c.rec[x.r],x.f))+' fijo':'postres'}</span>`}</td></tr>`).join(''):`<tr><td>${l}</td><td colspan="3" class="st">Nada para elaborar</td></tr>`}).join('')}
   </tbody></table></div>
@@ -587,7 +595,7 @@ function vPedido(){
  const agg={};
  for(const x of res.dem){if(!x.rid)continue;const a=agg[x.rid]||(agg[x.rid]={q:0,st:0,rest:0});a.q+=x.q;a.st+=x.st;a.rest+=x.rest}
  const skip=[...new Set(res.dem.filter(x=>!x.rid).map(x=>x.name))].filter(Boolean);
- h+=`<details class="box"><summary><b>🧮 Cómo se calculó</b></summary><div class="in">
+ h+=`<details class="box"><summary><b>Cómo se calculó</b></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Pedido</th><th>Del stock</th><th>A elaborar</th></tr></thead><tbody>
   ${Object.entries(agg).map(([r,a])=>`<tr><td>${esc(c.rec[r].n)}</td><td>${num(a.q)}</td><td>${num(a.st)}</td><td><b>${num(a.rest)}</b></td></tr>`).join('')}
   </tbody></table></div>
@@ -599,31 +607,30 @@ function vPedido(){
  $('view').innerHTML=h;
 }
 // solo postre y cantidad; al tocarlo se ven ingredientes, envases y los cambios
-function item(it,c){
+function item(it,c,t){
  const rc=c.rec[it.r]||{t:'u',i:''},nm=recName(it,c),lib=it.extra&&!it.extra.r,k=esc(it.key);
  const corta=lib?'':unidad(rc,it.qf).replace(/^(kg|g) de .*/,'$1');
  const ing=lib||rc.t==='u'?[]:parseIng(rc.i).map(g=>fmtIng(g,it.qf));
- const n=v=>Math.ceil(v-1e-9),en=[];
- if(!it.extra){if(it.s)en.push('🥤 '+n(it.s)+' '+(rc.e||(rc.t==='u'?'porciones':'vasos')));if(it.p)en.push('🍽️ '+n(it.p)+' sala');if(it.c)en.push('🪑 '+n(it.c)+' comedor');if(it.sur>=1&&!it.ed)en.push('sobran '+Math.floor(it.sur+1e-9));if(it.sur<=-0.5&&!it.ed)en.push('faltan '+n(-it.sur)+' → emergencia')}
- if(rc.d)en.push('marcar D');
- const nt=[];if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
+ const n=v=>Math.ceil(v-1e-9),en=[],nt=[];
+ if(!it.extra){if(it.s)en.push([n(it.s),rc.e||(rc.t==='u'?'porciones':'vaso 180')]);if(it.p)en.push([n(it.p),'sala']);if(it.c)en.push([n(it.c),'comedor']);if(it.sur>=1&&!it.ed)nt.push('sobran '+Math.floor(it.sur+1e-9));if(it.sur<=-0.5&&!it.ed)nt.push('faltan '+n(-it.sur)+', los cubre la emergencia')}
+ if(rc.d)nt.push('marcar D');
+ if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
  if(it.aTM)nt.push(it.aTM+' de la sobra van a la noche');if(it.dTT)nt.push('ya descuenta '+it.dTT+' del turno tarde');
  const com=(it.src||[]).reduce((a,x)=>a+(x.comodin||0),0);if(com)nt.push('usa '+com+' gela c/ leche diet');
  if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.junto)nt.push('para los dos turnos');if(it.extra)nt.push('agregado a mano');
- return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}${corta?`<small>${esc(corta)}</small>`:''}</span></summary>
- <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="ch">${en.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
- <div class="ctl"><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}"><button class="sb" data-mv="${k}">⇄ Otro turno</button><button class="sb" data-del="${k}">✕ Quitar</button>${it.junto?`<button class="sb" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
+ return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="pu" aria-hidden="true"></span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}</span><span class="uc">${esc(corta)}</span></summary>
+ <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="en">${en.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join('')}</div>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
+ <div class="ctl"><button class="lk" data-cc="${k}">Cambiar cantidad</button><label class="cq" hidden><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}">${esc(corta)}</label><button class="lk" data-mv="${k}">Pasar a la ${t==='TT'?'mañana':'tarde'}</button><button class="lk" data-del="${k}">Quitar</button>${it.junto?`<button class="lk" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
 }
-/* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, etiqueta] */
-const PLAN=[[1,'gela','p','Gela','POSTRERO'],[1,'gela','s','Gela','180'],[1,'gelad','s','Gela','DIET'],
- [2,'flan','p','Flan','POSTRERO'],[2,'flan','s','Flan','180'],[2,'fland','s','Flan','DIET'],
- [3,'fasada','s','Fruta asada',''],[3,'fasadad','s','Fruta asada','DIET'],[4,'comp','s','Compota','AZÚCAR'],[4,'compd','s','Compota','DIET'],
- [5,'fec','s','Fécula',''],[5,'feccac','s','Fécula cacao','DIET'],
- [6,'pvai','s','Postre vainilla',''],[6,'pch','s','Postre choco',''],[6,'pddl','s','Postre D.D. leche',''],
- [1,'gelal','s','Gela c/ leche',''],[1,'gelald','s','Gela c/ leche','DIET'],
- [7,'gelast','s','Gela s/ TACC',''],[7,'flanstl','s','Flan s/ TACC',''],
- [8,'gela','c','Gela','COMEDOR'],[8,'flan','c','Flan','COMEDOR']];
-const GCOL=['#80615a','#e0245e','#f2a93b','#b5522b','#8a9a3b','#a98467','#7a4a3c','#3f8f8a','#55302a'];
+/* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, detalle] */
+const PLAN=[[1,'gela','p','Gelatina','postrero'],[1,'gela','s','Gelatina','vaso 180'],[1,'gelad','s','Gelatina','diet'],
+ [2,'flan','p','Flan','postrero'],[2,'flan','s','Flan','vaso 180'],[2,'fland','s','Flan','diet'],
+ [3,'fasada','s','Fruta asada','común'],[3,'fasadad','s','Fruta asada','diet'],[3,'comp','s','Compota','con azúcar'],[3,'compd','s','Compota','diet'],
+ [4,'fec','s','Fécula','común'],[4,'feccac','s','Fécula con cacao','diet'],
+ [5,'pvai','s','Vainilla','vaso 180'],[5,'pch','s','Chocolate','vaso 180'],[5,'pddl','s','Dulce de leche','vaso 180'],
+ [6,'gelal','s','Gelatina con leche','común'],[6,'gelald','s','Gelatina con leche','diet'],
+ [7,'gelast','s','Gelatina sin TACC',''],[7,'flanstl','s','Flan sin TACC',''],
+ [8,'gela','c','Gelatina','comedor'],[8,'flan','c','Flan','comedor']];
 /* hay dos conteos (post almuerzo y post cena); s.lotes/s.dia/s.mom son siempre los del último cargado, que es el que usa el pedido */
 function conteo(m){const s=S.stock;return s[m]||((s.mom||'alm')===m&&(s.lotes||[]).length&&!s.alm&&!s.cena?{dia:s.dia||'',lotes:s.lotes}:{dia:'',lotes:[]})}
 const vista=()=>S.vst||(S.stock.mom==='cena'&&S.stock.dia===today()?'cena':'alm');
@@ -651,7 +658,7 @@ function stAbajo(c){
  const no=m==='alm'&&S.stock.mom!=='cena'&&S.stock.dia===T&&(S.stock.lotes||[]).length?noche(c):null;
  if(no&&!no.vieja){const g={};for(const x of no.sale){const k=x.rid+x.env,a=g[k]||(g[k]={r:x.rid,env:x.env,q:0,st:0});a.q+=x.q;a.st+=x.st}
   const G=Object.values(g).map(a=>({...a,q:Math.ceil(a.q-1e-9),st:Math.ceil(a.st-1e-9)})),f=G.filter(a=>a.st<a.q).length;
-  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale esta noche</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':''):'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Contaste</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>'+(GELAS.includes(a.r)?' <span class="tg d">NO LLEGA</span>':DELECHE.includes(a.r)?' <span class="tg">HACER HOY</span>':SINFRIO.includes(a.r)?' <span class="tg c">SIN FRÍO</span>':''):a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de hoy.</p></div></details>`}
+  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>Sale esta noche</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':''):'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Contaste</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>'+a.st+'</b>'+(GELAS.includes(a.r)?' <span class="tg d">NO LLEGA</span>':DELECHE.includes(a.r)?' <span class="tg">HACER HOY</span>':SINFRIO.includes(a.r)?' <span class="tg c">SIN FRÍO</span>':''):a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de hoy.</p></div></details>`}
  return h;
 }
 function vStock(){
@@ -661,40 +668,39 @@ function vStock(){
  const ant=hoy?(k.prev||{lotes:[]}).lotes:k.lotes,alm=conteo('alm'),guia=m==='cena'&&alm.dia===T?alm.lotes:ant;
  const F=[add(T,-2),add(T,-1),T],val=(L,r,e,f)=>L.filter(l=>l.r===r&&l.env===e&&l.f===f).reduce((a,l)=>a+l.q,0);
  const filas=PLAN.filter(x=>c.rec[x[1]]),tiene=(r,e)=>filas.some(x=>x[1]===r&&x[2]===e);
- for(const l of[...act,...guia])if(c.rec[l.r]&&F.includes(l.f)&&!tiene(l.r,l.env))filas.push([0,l.r,l.env,c.rec[l.r].n,l.env==='p'?'POSTRERO':l.env==='c'?'COMEDOR':'']);
+ for(const l of[...act,...guia])if(c.rec[l.r]&&F.includes(l.f)&&!tiene(l.r,l.env))filas.push([0,l.r,l.env,c.rec[l.r].n,l.env==='p'?'postrero':l.env==='c'?'comedor':'']);
  for(const x of S.xr||[])if(c.rec[x]&&!tiene(x,'s'))filas.push([0,x,'s',c.rec[x].n,'']);
  let g=null;
- const tag=t=>t?` <span class="tg${t==='DIET'?' d':t==='POSTRERO'?' p':''}">${t}</span>`:'';
- $('view').innerHTML=`<div id="st-a" class="alerts" style="max-width:640px;margin-bottom:0">${stArriba(c)}</div>
- <div class="pl"><div class="pt"><span>Elaborado el</span>${F.map((f,i)=>`<span class="${i?'':'vh'}"><small>${DAYS[pd(f).getDay()]}</small><b>${f.slice(8)}/${f.slice(5,7)}</b><small>${i===0?'vence hoy':i===1?'ayer':'hoy'}</small></span>`).join('')}<span><b>T</b></span></div>
+ $('view').innerHTML=`<div id="st-a" class="alerts st-w">${stArriba(c)}</div>
+ <div class="pl"><div class="pt"><span>Elaborado</span>${F.map((f,i)=>`<span class="${i?'':'vh'}">${DAYS[pd(f).getDay()]}<br>${f.slice(8)}/${f.slice(5,7)}${i?'':'<small>vence</small>'}</span>`).join('')}<span>Total</span></div>
  ${filas.map(([gr,r,e,n,t])=>{const sep=g!==null&&g!==gr;g=gr;const tot=F.reduce((a,f)=>a+val(act,r,e,f),0);
-  return`<div class="pr${sep?' sep':''}${tot?' ok':''}" style="--g:${GCOL[gr]}"><div class="pn">${esc(n)}${tag(t)}</div>${F.map(f=>{const v=val(act,r,e,f),w=val(guia,r,e,f);
-   return`<input class="pq" id="pq-${r}-${e}-${f}" data-pq="${r}:${e}:${f}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" maxlength="4" value="${v||''}" placeholder="${w||' '}" aria-label="${esc(n+' '+t+', elaborado '+dm(f))}">`}).join('')}<div class="pz">${tot||'–'}</div></div>`}).join('')}</div>
- <div class="f" style="max-width:640px"><label><select id="xr" aria-label="Agregar otro postre"><option value="">+ Otro postre…</option>${Object.keys(c.rec).filter(x=>x!=='remojo'&&!filas.some(y=>y[1]===x)).map(x=>`<option value="${x}">${esc(c.rec[x].n)}</option>`).join('')}</select></label></div>
- <p class="note" style="max-width:640px">Se guarda solo. En gris, lo del conteo anterior, de guía: no suma hasta que lo escribas.${m==='alm'&&T>=c.anc?' Cargá todo lo que contaste: la cena y la colación TT de hoy se descuentan solas.':''}</p>
- <div id="st-b" style="max-width:640px">${stAbajo(c)}</div>`;
+  return`<div class="pr${sep?' sep':''}${tot?' ok':''}"><div class="pn">${esc(n)}${t?`<span>${esc(t)}</span>`:''}</div>${F.map((f,i)=>{const v=val(act,r,e,f),w=val(guia,r,e,f);
+   return`<input class="pq${i?'':' v'}" id="pq-${r}-${e}-${f}" data-pq="${r}:${e}:${f}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" maxlength="4" value="${v||''}" placeholder="${w||' '}" aria-label="${esc(n+' '+t+', elaborado '+dm(f))}">`}).join('')}<div class="pz">${tot||''}</div></div>`}).join('')}</div>
+ <select class="xr" id="xr" aria-label="Agregar otro postre"><option value="">Agregar otro postre</option>${Object.keys(c.rec).filter(x=>x!=='remojo'&&!filas.some(y=>y[1]===x)).map(x=>`<option value="${x}">${esc(c.rec[x].n)}</option>`).join('')}</select>
+ <p class="note st-w" style="margin-top:0">Se guarda solo. En gris, el conteo anterior: no suma hasta que lo escribas.${m==='alm'&&T>=c.anc?' Cargá todo lo que contaste: la cena y la colación TT de hoy se descuentan solas.':''}</p>
+ <div id="st-b" class="st-w">${stAbajo(c)}</div>`;
 }
 function vAjustes(){
  const c=C();hero({inf:{},p:{},c});
  const key=S.ajL+S.ajO;
  const ra=racAvg(c,key+'a'),rc=racAvg(c,key+'c');
  const ovr=(k,d)=>((c.rac[k]||{})[d]!=null);
- let h=S.sb?`<div class="grp"><h3>🔗 Conexión <span>${S.off?'sin conexión, mostrando lo último guardado':'datos compartidos con el equipo'}</span></h3><p class="note">Todas las que entran con el código ven y cambian el mismo stock, ajustes y pedidos. Se actualiza solo cada 20 segundos.</p><button class="btn l" id="salir">Salir de este teléfono</button></div>`:'';
- h+=`<details class="box" open><summary><b>📊 Raciones promedio por lista</b><span>sacadas de las comandas · hiper ${num(c.hip)}</span></summary><div class="in">
+ let h=S.sb?`<div class="grp"><h3>Conexión <span>${S.off?'sin conexión, mostrando lo último guardado':'datos compartidos con el equipo'}</span></h3><p class="note">Todas las que entran con el código ven y cambian el mismo stock, ajustes y pedidos. Se actualiza solo cada 20 segundos.</p><button class="btn l" id="salir">Salir de este teléfono</button></div>`:'';
+ h+=`<details class="box" open><summary><b>Raciones promedio por lista</b><span>sacadas de las comandas · hiper ${num(c.hip)}</span></summary><div class="in">
   <div class="f"><label>Lista<select id="aj-l">${[1,2,3,4,5,6,7,8].map(n=>`<option${S.ajL==n?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>Orientación<select id="aj-o"><option value="d"${S.ajO==='d'?' selected':''}>Derecho</option><option value="i"${S.ajO==='i'?' selected':''}>Invertida</option></select></label>
   <label>Hiper (va aparte)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
   <div class="scroll"><table><thead><tr><th>Dieta</th><th>Almuerzo</th><th>Cena</th></tr></thead><tbody>
   ${DIETS.filter(d=>d[0]!=='aut').map(([d,l])=>`<tr><td><b>${l}</b></td>${[['a',ra],['c',rc]].map(([s,o])=>`<td><input class="n${ovr(key+s,d)?' ed':''}" id="ar-${s}-${d}" data-ar="${key+s}:${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(o[d])}" aria-label="${l}"></td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">El hiper va aparte: no está contado en las otras dietas. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
+  <p class="note">El hiper va aparte: no está contado en las otras dietas. Los resaltados los cambiaste vos. <br><button class="lk" id="aj-rr">Volver a la comanda en esta lista</button></p>
  </div></details>`;
- h+=`<details class="box"><summary><b>🧑‍⚕️ Autorizados del comedor</b><span>almuerzo según el menú · cena ${c.autS.cena}</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>Autorizados del comedor</b><span>almuerzo según el menú · cena ${c.autS.cena}</span></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Almuerzo, lunes a viernes</th><th>Se sientan</th></tr></thead><tbody>${Object.keys(AUTM).map(k=>`<tr><td>L${k[0]}${k[1]==='i'?' inv.':''} · ${esc(AUTM[k])}</td><td><input class="n" id="al-${k}" data-asl="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.autL[k])}" aria-label="${esc('Autorizados, '+AUTM[k])}"></td></tr>`).join('')}</tbody></table></div>
   <div class="f"><label>Almuerzo del sábado<input id="af-sab" data-asf="sab" type="number" inputmode="numeric" min="0" value="${esc(c.autF.sab)}"></label><label>Almuerzo del domingo y feriado<input id="af-dom" data-asf="dom" type="number" inputmode="numeric" min="0" value="${esc(c.autF.dom)}"></label><label>Cena<input id="as-cena" data-as="cena" type="number" inputmode="numeric" value="${esc(c.autS.cena)}"></label></div>
   <p class="note">Solo cuentan los que se sientan a comer en el comedor, cuando a General le toca gelatina o flan: van en postrero de comedor. Los que retiran y se llevan a la sala llevan fruta.</p></div></details>`;
  const CL=(c.col[S.ajCT]||[])[S.ajCL-1]||[];
- h+=`<details class="box"${S.openCol?' open':''} id="bx-col"><summary><b>🥪 Colaciones</b><span>postres que se elaboran en cada lista</span></summary><div class="in">
+ h+=`<details class="box"${S.openCol?' open':''} id="bx-col"><summary><b>Colaciones</b><span>postres que se elaboran en cada lista</span></summary><div class="in">
   <div class="f"><label>Lista<select id="ac-l">${[1,2,3,4,5,6,7,8].map(n=>`<option${S.ajCL==n?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>Colación<select id="ac-t">${CSERV.map(([s,l])=>`<option value="${s}"${S.ajCT===s?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Para</th><th>Cantidad</th><th>Cómo</th><th>IDDSI</th><th></th></tr></thead><tbody>
@@ -706,7 +712,7 @@ function vAjustes(){
    <td><button class="sb" data-acdel="${i}" aria-label="Quitar">✕</button></td></tr>`).join('')||'<tr><td colspan="6" class="st">Nada para elaborar en esta colación</td></tr>'}
   </tbody></table></div><button class="btn l" id="acadd">+ Agregar postre a esta colación</button>
   <p class="note">Las colaciones van siempre al derecho, con el número de lista del día. No se cuentan sándwiches, queso y dulce, yogures, fruta, durazno, galletitas, magdalenas ni pan de salvado. El budín de pan es 1 bandeja por día (alcanza también para el hiper). Lo que sobra de gelatina con leche cubre a IDDSI solo si le toca gelatina con leche.</p></div></details>`;
- h+=`<details class="box"><summary><b>🧊 Stock de emergencia, fijas, redondeo y 7ma/UAC</b><span>${Object.keys(c.em).filter(k=>c.em[k]>0&&c.rec[k]).length} postres con stock de emergencia · fijas: ${c.fijo.length} · 7ma/UAC ${c.n7}</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>Stock de emergencia, fijas, redondeo y 7ma/UAC</b><span>${Object.keys(c.em).filter(k=>c.em[k]>0&&c.rec[k]).length} postres con stock de emergencia · fijas: ${c.fijo.length} · 7ma/UAC ${c.n7}</span></summary><div class="in">
   <div class="f"><label>Redondear a<select id="aj-step"><option value="1"${c.step==1?' selected':''}>Receta completa (1 kg de gelatina, 500 g de flan…)</option><option value="0.5"${c.step==0.5?' selected':''}>Media receta (500 g de gelatina, 250 g de flan…)</option></select></label>
   ${[['lmv','lun, mié y vie'],['mjs','mar, jue y sáb'],['dom','domingo']].map(([k,t])=>`<label>Nefro ${t} (se resta del almuerzo)<input id="nf-${k}" data-nef="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.nefD[k])}"></label>`).join('')}
   <label>Pacientes General de 7ma + UAC<input id="aj-n7" type="number" inputmode="numeric" value="${esc(c.n7)}"></label>
@@ -715,7 +721,7 @@ function vAjustes(){
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Stock de emergencia (unidades en sala)</th></tr></thead><tbody>
   ${Object.keys(c.rec).filter(k=>k!=='remojo').map(k=>`<tr><td>${esc(c.rec[k].n)}</td><td><input class="n" id="em-${k}" data-em="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.em[k]||'')}" placeholder="0"></td></tr>`).join('')}
   </tbody></table></div><p class="note">Si después del día no queda esa cantidad (contando lo que sobra de lo elaborado), se agrega al turno mañana. En blanco = sin stock de emergencia.</p>
-  <h3 style="margin-top:14px">📌 Elaboraciones fijas</h3>
+  <h3 style="margin-top:14px">Elaboraciones fijas</h3>
   <div class="scroll"><table><thead><tr><th>Postre</th><th>Cada (días)</th><th>Cantidad</th><th>Turno</th><th>Se hace el</th><th></th></tr></thead><tbody>
   ${c.fijo.map((f,i)=>`<tr><td><select id="fr-${i}" data-fi="${i}:r">${Object.keys(c.rec).map(k=>`<option value="${k}"${f.r===k?' selected':''}>${esc(c.rec[k].n)}</option>`).join('')}</select></td>
    <td><input class="n" id="fn-${i}" data-fi="${i}:n" type="number" inputmode="numeric" min="1" value="${esc(f.n)}"></td>
@@ -725,32 +731,32 @@ function vAjustes(){
    <td><button class="sb" data-fdel="${i}" aria-label="Quitar">✕</button></td></tr>`).join('')}
   </tbody></table></div><button class="btn l" id="fadd">+ Agregar elaboración fija</button>
   <p class="note">Sale en el pedido cada tantos días contando desde la fecha "Se hace el" (por ejemplo: 11/01, 13/01, 15/01…). Para correr el día, cambiá esa fecha.</p></div></details>`;
- h+=`<details class="box"><summary><b>🍽️ Postreros de sala</b><span>de a 13 · stock de emergencia gela ${c.emp.gela||0} / flan ${c.emp.flan||0}</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>Postreros de sala</b><span>de a 13 · stock de emergencia gela ${c.emp.gela||0} / flan ${c.emp.flan||0}</span></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Lista</th><th>Gelatina · menú almuerzo</th><th>Flan · menú almuerzo</th><th>Gelatina · menú cena</th><th>Flan · menú cena</th></tr></thead><tbody>
   ${[0,1,2,3,4,5,6,7].map(i=>`<tr><td><b>L${i+1}</b></td>${[['a','gela'],['a','flan'],['c','gela'],['c','flan']].map(([col,r])=>{const v=((c.ps[col]||[])[i]||{})[r];return`<td><input class="n" style="width:88px" id="ps-${col}-${i}-${r}" data-ps="${col}:${i}:${r}" value="${esc(v??'')}" placeholder="—"></td>`}).join('')}</tr>`).join('')}
   </tbody></table></div>
   <div class="f"><label>Stock de emergencia: gelatina en postrero<input id="emp-gela" data-emp="gela" type="number" inputmode="numeric" value="${esc(c.emp.gela||0)}"></label><label>Stock de emergencia: flan en postrero<input id="emp-flan" data-emp="flan" type="number" inputmode="numeric" value="${esc(c.emp.flan||0)}"></label></div>
   <p class="note">Número de postreros para los pacientes con vajilla (múltiplos de 13), o "stock" si salen de los postreros del stock de emergencia. Vacío = todo en vaso 180. Va por menú: en lista invertida, el número se va con el menú a la otra comida. Los postres de IDDSI van siempre en descartable. Si faltan postreros, se completa con vasos 180 (comodín).</p></div></details>`;
- h+=`<details class="box"><summary><b>📖 Recetas y rendimientos</b><span>rinde por cantidad base: vaso 180, postrero de sala y postrero de comedor</span></summary><div class="in"><div class="scroll"><table class="stack"><thead><tr><th>Receta</th><th>Rinde vaso 180</th><th>Rinde postrero sala</th><th>Rinde postrero comedor</th><th>Ingredientes de la cantidad base (separados con ;)</th></tr></thead><tbody>
+ h+=`<details class="box"><summary><b>Recetas y rendimientos</b><span>rinde por cantidad base: vaso 180, postrero de sala y postrero de comedor</span></summary><div class="in"><div class="scroll"><table class="stack"><thead><tr><th>Receta</th><th>Rinde vaso 180</th><th>Rinde postrero sala</th><th>Rinde postrero comedor</th><th>Ingredientes de la cantidad base (separados con ;)</th></tr></thead><tbody>
   ${Object.keys(c.rec).map(k=>{const r=c.rec[k];return`<tr><td><b>${esc(r.n)}</b><div class="st">por ${esc(base(r))}</div></td>
    <td>${r.t==='u'?'—':`<input class="n" id="ys-${k}" data-rs="${k}:ys" type="number" inputmode="decimal" value="${esc(r.ys)}">`}</td>
    <td>${r.t==='u'?'—':`<input class="n" id="yp-${k}" data-rs="${k}:yp" type="number" inputmode="decimal" value="${esc(r.yp||'')}" placeholder="—">`}</td>
    <td>${r.t==='u'?'—':`<input class="n" id="yc-${k}" data-rs="${k}:yc" type="number" inputmode="decimal" value="${esc(r.yc)}">`}</td>
    <td>${r.t==='u'?'<span class="st">se pide en porciones</span>':`<input class="t" id="ri-${k}" data-rs="${k}:i" value="${esc(r.i)}">`}</td></tr>`}).join('')}
   </tbody></table></div><p class="note">Rendimiento de budín de pan, gelatina con leche y flan sin lactosa: revisalos. Flan y gelatina según el cuadro del recetario por kilo: flan 60 vasos / 55 postreros sala / 42 postreros comedor (la base de flan es de 500 g); gelatina 40 / 40 / 27. Los demás postres de comedor están estimados con esa misma proporción.</p></div></details>`;
- h+=`<details class="box"><summary><b>🍓 Postres por lista</b><span>mosaico 2027 · ${SN[S.ajS]}</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>Postres por lista</b><span>mosaico 2027 · ${SN[S.ajS]}</span></summary><div class="in">
   <div class="f"><label>Servicio<select id="aj-s">${SERV.map(([s,l])=>`<option value="${s}"${S.ajS===s?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <div class="scroll"><table><thead><tr><th>Dieta</th>${[1,2,3,4,5,6,7,8].map(n=>`<th>L${n}</th>`).join('')}</tr></thead><tbody>
   ${Object.keys(c.mos[S.ajS]).map(d=>`<tr><td><b>${DN[d]}</b></td>${c.mos[S.ajS][d].map((v,i)=>`<td><input class="t" id="mo-${S.ajS}-${d}-${i}" data-mo="${S.ajS}:${d}:${i}" value="${esc(v)}" list="dl-rec"></td>`).join('')}</tr>`).join('')}
   </tbody></table></div><datalist id="dl-rec">${Object.values(c.rec).map(r=>`<option value="${esc(r.n)}">`).join('')}</datalist>
   <p class="note">En días de lista invertida, el almuerzo toma el postre de la cena y al revés. Los autorizados llevan el de General. Fruta, naranja, queso y dulce, alfajor, durazno, banana y sándwiches no se elaboran.</p></div></details>`;
- h+=`<details class="box"><summary><b>🧒 Guardería</b><span>10 listas, lunes a viernes</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Lista</th><th>Postre</th><th>Se elabora</th><th>Cantidad</th></tr></thead><tbody>
+ h+=`<details class="box"><summary><b>Guardería</b><span>10 listas, lunes a viernes</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Lista</th><th>Postre</th><th>Se elabora</th><th>Cantidad</th></tr></thead><tbody>
   ${c.guard.map((g,i)=>`<tr><td><b>L${i+1}</b></td><td><input class="t" id="gp-${i}" data-gu="${i}:p" value="${esc(g.p)}"></td><td><select id="gr-${i}" data-gu="${i}:r"><option value="">— nada —</option>${Object.keys(c.rec).map(k=>`<option value="${k}"${g.r===k?' selected':''}>${esc(c.rec[k].n)}</option>`).join('')}</select></td><td><input class="n" id="gq-${i}" data-gu="${i}:q" type="number" inputmode="decimal" value="${esc(g.r&&c.rec[g.r]?qd(c.rec[g.r],g.q):g.q)}"> <span class="st">${g.r&&c.rec[g.r]?esc(unidad(c.rec[g.r],g.q)):''}</span></td></tr>`).join('')}
   </tbody></table></div><p class="note">La guardería del día la elabora el turno tarde del día anterior. Un feriado saltea esa lista (no corre las siguientes).</p></div></details>`;
- h+=`<details class="box"><summary><b>✉️ Mail del pedido</b><span>${esc(mailDe()||'sin mail')}</span></summary><div class="in"><div class="f"><label>Se envía a<input id="aj-mail" type="email" inputmode="email" value="${esc(mailDe())}" placeholder="correo@ejemplo.com"></label></div><p class="note">Dejalo vacío para esconder el botón. Para varios destinatarios, separalos con coma.</p></div></details>`;
- h+=`<details class="box"><summary><b>📅 Calendario y feriados</b><span>lista 1 derecho el ${esc(dm(c.anc))}/${c.anc.slice(0,4)}</span></summary><div class="in">
+ h+=`<details class="box"><summary><b>Mail del pedido</b><span>${esc(mailDe()||'sin mail')}</span></summary><div class="in"><div class="f"><label>Se envía a<input id="aj-mail" type="email" inputmode="email" value="${esc(mailDe())}" placeholder="correo@ejemplo.com"></label></div><p class="note">Dejalo vacío para esconder el botón. Para varios destinatarios, separalos con coma.</p></div></details>`;
+ h+=`<details class="box"><summary><b>Calendario y feriados</b><span>lista 1 derecho el ${esc(dm(c.anc))}/${c.anc.slice(0,4)}</span></summary><div class="in">
   <div class="f"><label>Día de lista 1 derecho<input id="aj-anc" type="date" value="${esc(c.anc)}"></label></div>
-  <h3 style="margin-top:10px">🧒 Ciclo de guardería</h3>
+  <h3 style="margin-top:10px">Ciclo de guardería</h3>
   <div class="scroll"><table><thead><tr><th>Desde el día</th><th>Lunes que sale la L1</th><th></th></tr></thead><tbody>
   ${c.ancG.map((x,i)=>`<tr><td><input type="date" id="agd-${i}" data-ag="${i}:desde" value="${esc(x.desde)}"></td><td><input type="date" id="aga-${i}" data-ag="${i}:a" value="${esc(x.a)}"></td><td>${c.ancG.length>1?`<button class="sb" data-agdel="${i}" aria-label="Quitar">✕</button>`:''}</td></tr>`).join('')}
   </tbody></table></div><button class="btn l" id="agadd">+ Nuevo arranque de guardería</button>
@@ -819,10 +825,10 @@ tr.h1{height:28pt}tr.h2{height:22pt}tr.h3{height:7pt}tr.b{height:21.5pt}
 .ti,.tx{font-size:16pt}
 .ti{font-weight:700;border:1px solid #000}
 .cut{border-left:1.5px dashed #000;text-align:center;font-size:14pt;padding:0}
-.np{display:block;margin:12px auto;font:700 18px Arial,sans-serif;padding:12px 22px;border:0;border-radius:10px;background:#3a1c17;color:#fff}
+.np{display:block;margin:12px auto;font:700 18px Arial,sans-serif;padding:12px 22px;border:0;border-radius:2px;background:#000;color:#fff}
 @media print{.np{display:none}}
 @media screen{body{background:#e9e9e9;padding:10px}.pg{background:#fff;box-shadow:0 2px 10px #0003;margin-bottom:16px;padding:0.35in 0.25in;width:calc(837pt + 0.5in);height:calc(594.5pt + 0.7in)}}
-</style></head><body><button class="np" onclick="print()">🖨️ Imprimir</button>${html}</body></html>`;
+</style></head><body><button class="np" onclick="print()">Imprimir</button>${html}</body></html>`;
 }
 function textoPlano(){
  const res=calc(S.date),{c,inf}=res,{out}=final(res);
@@ -852,6 +858,7 @@ document.addEventListener('click',async e=>{
  if(id==='mprom'||id==='mman'){const p=P();p.modo=id==='mman'?'man':'prom';saveP();render();return}
  if(ds.del){if(ds.del.startsWith('x:')){const p=P();p.extra=(p.extra||[]).filter(x=>'x:'+x.id!==ds.del);saveP();render()}else setOv(ds.del,{del:true});toast('Quitado');return}
  if(ds.undel){setOv(ds.undel,{del:null});return}
+ if(ds.cc){b.hidden=true;const l=b.nextElementSibling;l.hidden=false;const i=l.querySelector('input');i.focus();i.select();return}
  if(ds.sep){const p=P(),r=ds.sep.slice(2);p.ov=p.ov||{};for(const t of['TT:','TM:'])if(p.ov[t+r]){delete p.ov[t+r].t;if(!Object.keys(p.ov[t+r]).length)delete p.ov[t+r]}p.ov[ds.sep]={sep:1};saveP();render();return}
  if(ds.mv){if(ds.mv.startsWith('x:')){const p=P();const x=(p.extra||[]).find(x=>'x:'+x.id===ds.mv);if(x)x.t=x.t==='TM'?'TT':'TM';saveP();render()}
   else{const it=itemDe(ds.mv);if(!it)return;const jk='J:'+it.r;if(ds.mv!==jk&&((P().ov||{})[jk]||{}).sep)delete P().ov[jk];const cur=(P().ov||{})[ds.mv]?.t||it.t;const nt=cur==='TT'?'TM':'TT';setOv(ds.mv,{t:nt===it.t?null:nt})}return}
@@ -924,8 +931,10 @@ document.addEventListener('toggle',e=>{const di=e.target.dataset&&e.target.datas
 // planilla de stock: suma y guarda mientras se escribe, sin redibujar (no se pierde el teclado)
 document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.pq)return;
  const d=el.value.replace(/\D/g,'');if(d!==el.value)el.value=d;const[r,env,f]=el.dataset.pq.split(':');setCelda(r,env,f,Number(d)||0);
- const row=el.closest('.pr'),t=[...row.querySelectorAll('.pq')].reduce((a,i)=>a+(Number(i.value)||0),0);row.querySelector('.pz').textContent=t||'–';row.classList.toggle('ok',t>0);
+ const row=el.closest('.pr'),t=[...row.querySelectorAll('.pq')].reduce((a,i)=>a+(Number(i.value)||0),0);row.querySelector('.pz').textContent=t||'';row.classList.toggle('ok',t>0);
  const c=C();$('st-a').innerHTML=stArriba(c);$('st-b').innerHTML=stAbajo(c)});
+// en la computadora, tocar la fecha abre el calendario
+document.addEventListener('click',e=>{if(e.target.id==='dsel')try{e.target.showPicker()}catch(x){}});
 document.addEventListener('focusin',e=>{if(e.target.matches('.pq'))e.target.select()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.pq')){e.preventDefault();const L=[...document.querySelectorAll('.pq')];const n=L[L.indexOf(e.target)+1];if(n)n.focus();else e.target.blur()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input.qty,input.n')){e.target.blur()}});
@@ -966,7 +975,7 @@ async function sbStart(){
 }
 function vLogin(){
  $('hero').innerHTML=`<div><h1>Postres San Martín</h1><div class="sub">Entrá con el código del equipo de cocina</div></div>`;
- $('view').innerHTML=`<div class="grp" style="max-width:460px"><h3>🔑 Código del equipo</h3><form id="lg" class="f" style="grid-template-columns:1fr"><label>Código<input id="lg-c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="palabra-palabra-número"></label><button class="btn r">Entrar</button></form>${S.codeErr?`<p class="al r">${esc(S.codeErr)}</p>`:''}<p class="note">Lo pedís a Luciano. Se guarda en este teléfono: no hace falta ponerlo cada vez.</p></div>`;
+ $('view').innerHTML=`<div class="grp" style="max-width:460px;margin-top:24px"><h3>Código del equipo</h3><form id="lg" class="f" style="grid-template-columns:1fr"><label>Código<input id="lg-c" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="palabra-palabra-número"></label><button class="btn r">Entrar</button></form>${S.codeErr?`<p class="al r">${esc(S.codeErr)}</p>`:''}<p class="note">Lo pedís a Luciano. Se guarda en este teléfono: no hace falta ponerlo cada vez.</p></div>`;
 }
 document.addEventListener('submit',async e=>{if(e.target.id!=='lg')return;e.preventDefault();const c=$('lg-c').value.trim().toLowerCase();if(!c)return;S.code=c;$('view').classList.add('dim');await sbStart();$('view')?.classList.remove('dim')});
 
