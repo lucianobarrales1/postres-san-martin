@@ -243,7 +243,7 @@ const GUARD0=[{p:'Compota de peras',r:'compp',q:30},{p:'Naranja',r:'',q:0},{p:'B
 const FER0=['2026-12-24','2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-25','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-20','2027-06-21','2027-07-09','2027-08-16','2027-10-11','2027-11-20','2027-12-08','2027-12-25'];
 /* autorizados que se sientan en el almuerzo, según el menú (Luciano, 26/12/2026). Solo las listas con gelatina o flan: en las demás comen fruta */
 const AUTM={'1d':'Medallón de pollo con puré','2d':'Ravioles con fileto','5d':'Fideos con salsa y pollo','3i':'Medallón con jardinera','5i':'Pan de pollo con puré mixto','7i':'Pollo al verdeo con arroz','8i':'Pollo con arroz amarillo'};
-const DEF={hip:17.5,autS:{alm:120,cena:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nef:25,emp:{gela:13,flan:13},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
+const DEF={hip:17.5,autS:{alm:120,cena:30},autF:{sab:60,dom:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nef:25,emp:{gela:13,flan:13},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
 
 /* ================= utilidades ================= */
 const $=id=>document.getElementById(id);
@@ -287,7 +287,7 @@ function C(){
  const rec={};for(const k in REC0)rec[k]=Object.assign({},REC0[k],(a.rec||{})[k]||{});
  for(const k in (a.rec||{}))if(!rec[k]&&a.rec[k].n)rec[k]=Object.assign({t:'t',ys:1,yc:1,i:''},a.rec[k]);
  const mos={};for(const s in MOS0){mos[s]={};for(const d in MOS0[s])mos[s][d]=((a.mos||{})[s]||{})[d]||MOS0[s][d]}
- return{hip:a.hip??DEF.hip,autS:Object.assign({},DEF.autS,a.autS||{}),autL:Object.assign({},DEF.autL,a.autL||{}),aut:{alm:(a.aut||{}).alm||DEF.aut.alm,cena:(a.aut||{}).cena||DEF.aut.cena},
+ return{hip:a.hip??DEF.hip,autS:Object.assign({},DEF.autS,a.autS||{}),autL:Object.assign({},DEF.autL,a.autL||{}),autF:Object.assign({},DEF.autF,a.autF||{}),aut:{alm:(a.aut||{}).alm||DEF.aut.alm,cena:(a.aut||{}).cena||DEF.aut.cena},
   col:a.colq||COL0,
   em:Object.assign({},DEF.em,a.em||{}),step:a.step??DEF.step,nef:a.nef??DEF.nef,emp:Object.assign({},DEF.emp,a.emp||{}),ps:a.ps||PS0,n7:a.n7??DEF.n7,u7:Object.assign({},DEF.u7,a.u7||{}),
   fijo:a.fijo||DEF.fijo,anc:a.anc||DEF.anc,ancG:Array.isArray(a.ancG)?a.ancG:DEF.ancG,fer:a.fer||FER0,rec,mos,guard:a.guard||GUARD0,rac:a.rac||{}};
@@ -329,7 +329,8 @@ function raciones(D,c,inf,p){
  const out={},base={},mode=p.modo||'prom';
  for(const s of['alm','cena']){
   const av=racAvg(c,inf.n+(inf.inv?'i':'d')+(s==='alm'?'a':'c'));
-  av.aut=s==='alm'?c.autL[inf.n+(inf.inv?'i':'d')]??c.autS.alm:c.autS.cena;base[s]=av;
+  // almuerzo: domingo y feriado, y sábado, tienen su número; de lunes a viernes va según el menú
+  const wd=pd(D).getDay();av.aut=s==='cena'?c.autS.cena:inf.fer||wd===0?c.autF.dom:wd===6?c.autF.sab:c.autL[inf.n+(inf.inv?'i':'d')]??c.autS.alm;base[s]=av;
  }
  for(const s in base){out[s]={};for(const d of SDIETS[s]){
   const src=mode==='man'?(p.man||{}):(p.rac||{});const v=(src[s]||{})[d];
@@ -685,8 +686,8 @@ function vAjustes(){
   <p class="note">El hiper viene sumado a otro grupo en cada comanda (General, FD o DBT); acá ya está separado. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
  </div></details>`;
  h+=`<details class="box"><summary><b>🧑‍⚕️ Autorizados del comedor</b><span>almuerzo según el menú · cena ${c.autS.cena}</span></summary><div class="in">
-  <div class="scroll"><table><thead><tr><th>Almuerzo</th><th>Se sientan</th></tr></thead><tbody>${Object.keys(AUTM).map(k=>`<tr><td>L${k[0]}${k[1]==='i'?' inv.':''} · ${esc(AUTM[k])}</td><td><input class="n" id="al-${k}" data-asl="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.autL[k])}" aria-label="${esc('Autorizados, '+AUTM[k])}"></td></tr>`).join('')}</tbody></table></div>
-  <div class="f"><label>Cena<input id="as-cena" data-as="cena" type="number" inputmode="numeric" value="${esc(c.autS.cena)}"></label></div>
+  <div class="scroll"><table><thead><tr><th>Almuerzo, lunes a viernes</th><th>Se sientan</th></tr></thead><tbody>${Object.keys(AUTM).map(k=>`<tr><td>L${k[0]}${k[1]==='i'?' inv.':''} · ${esc(AUTM[k])}</td><td><input class="n" id="al-${k}" data-asl="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.autL[k])}" aria-label="${esc('Autorizados, '+AUTM[k])}"></td></tr>`).join('')}</tbody></table></div>
+  <div class="f"><label>Almuerzo del sábado<input id="af-sab" data-asf="sab" type="number" inputmode="numeric" min="0" value="${esc(c.autF.sab)}"></label><label>Almuerzo del domingo y feriado<input id="af-dom" data-asf="dom" type="number" inputmode="numeric" min="0" value="${esc(c.autF.dom)}"></label><label>Cena<input id="as-cena" data-as="cena" type="number" inputmode="numeric" value="${esc(c.autS.cena)}"></label></div>
   <p class="note">Solo cuentan los que se sientan a comer en el comedor, cuando a General le toca gelatina o flan: van en postrero de comedor. Los que retiran y se llevan a la sala llevan fruta.</p></div></details>`;
  const CL=(c.col[S.ajCT]||[])[S.ajCL-1]||[];
  h+=`<details class="box"${S.openCol?' open':''} id="bx-col"><summary><b>🥪 Colaciones</b><span>postres que se elaboran en cada lista</span></summary><div class="in">
@@ -896,6 +897,7 @@ document.addEventListener('change',e=>{
   a.colq=col});return}
  if(id==='aj-l'){S.ajL=el.value;render();return}if(id==='aj-o'){S.ajO=el.value;render();return}if(id==='aj-s'){S.ajS=el.value;render();return}
  if(id==='aj-hip'){const v=pnum(el.value);setAj(a=>{if(v==null)delete a.hip;else a.hip=v});return}
+ if(ds.asf){const v=pnum(el.value);setAj(a=>{a.autF=a.autF||{};if(v==null)delete a.autF[ds.asf];else a.autF[ds.asf]=v});return}
  if(ds.asl){const v=pnum(el.value);setAj(a=>{a.autL=a.autL||{};if(v==null)delete a.autL[ds.asl];else a.autL[ds.asl]=v});return}
  if(ds.as){const v=pnum(el.value);setAj(a=>{a.autS=Object.assign({},DEF.autS,a.autS||{});a.autS[ds.as]=v??0});return}
  if(ds.au){const[s,i]=ds.au.split(':');const v=pnum(el.value)??0;setAj(a=>{a.aut=a.aut||{};a.aut[s]=(a.aut[s]||DEF.aut[s]).slice();a.aut[s][+i]=v});return}

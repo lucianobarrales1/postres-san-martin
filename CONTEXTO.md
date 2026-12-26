@@ -126,7 +126,7 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 - **Hiper**: promedio **17,5**, separado. Se resta del grupo que lo trae en cada comanda (General, FD o DBT).
 - **Sin TACC no se cuenta**: Luciano lo agrega a mano cuando hace falta.
 - **Nefro**: al General del **almuerzo** se le restan **25** porque nefro lleva otro postre. **En la cena no.**
-- **Autorizados**: solo cuentan **los que se sientan en el comedor**: **en el almuerzo depende del menú (100 o 120) y en la cena son 30**. Llevan el postre de General, en postrero de comedor, cuando ese postre es gelatina o flan. Los que retiran para llevar a la sala llevan fruta.
+- **Autorizados**: solo cuentan **los que se sientan en el comedor**: **en el almuerzo, de lunes a viernes depende del menú (100 o 120), el sábado son 60 y el domingo o feriado 30; en la cena son siempre 30** (Luciano, 26/12/2026). Llevan el postre de General, en postrero de comedor, cuando ese postre es gelatina o flan. Los que retiran para llevar a la sala llevan fruta.
   - Almuerzo por menú (Luciano, 26/12/2026), solo donde hay gelatina o flan. Se cambia en Ajustes:
 
     | Lista del día | Menú de autorizados | Se sientan |
@@ -398,7 +398,6 @@ Todo queda guardado por día.
   Hay que preguntarle por las colaciones y los postreros **como encuesta, de a una pregunta**.
 - **Datos que faltan confirmar:**
   - el rendimiento real del budín;
-  - si los sábados y domingos se sientan menos de 120 autorizados en el almuerzo;
   - si el comodín de gelatina con leche diet también se aplica en el almuerzo y la cena (hoy solo va en las colaciones);
   - si el stock de emergencia de flan en postrero (13) también hace falta (hoy está puesto).
 - **No tocar el Excel "PEDIDO DE POSTRES.xlsx"** salvo que Luciano lo pida. Ahí los postres de leche siguen con 4 L de agua: el cambio a 3 L se hizo solo en la app.
