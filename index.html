@@ -72,6 +72,10 @@ main{padding:0 0 96px}
 .en div{padding:8px 10px;font-size:14px;line-height:1.2}
 .en div+div{border-left:1.5px solid #000}
 .en b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;line-height:1.05}
+.pq2{margin:0;font-size:15px;border-top:1px solid var(--line)}
+.pq2 div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.pq2 dd{margin:0;font-weight:600}
+.al .lk{min-height:36px;color:inherit}
 .dd .st{font-size:15px}
 .ctl{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
 .cq{display:inline-flex;align-items:center;gap:8px;font-weight:600}
@@ -415,7 +419,14 @@ const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
   else{qty=Math.ceil(o.s+o.c+o.p-1e-9)}
   return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
+/* para practicar con otra fecha: toma el último conteo como si fuera del día en que se elabora. No guarda nada */
+function correr(st,E){const k=dn(E)-dn(st.dia),m=l=>({...l,f:add(l.f,k)});return Object.assign({},st,{dia:E,lotes:(st.lotes||[]).map(m)})}
+const viejo=D=>!!S.stock.dia&&S.stock.dia<add(D,-1)&&(S.stock.lotes||[]).length>0;
 function calc(D){
+ if(!S.sim||!viejo(D))return calc0(D);
+ const real=S.stock;S.stock=correr(real,add(D,-1));try{return Object.assign(calc0(D),{sim:true})}finally{S.stock=real}
+}
+function calc0(D){
  const c=C(),inf=info(D,c),p=P(),{r:R,base}=raciones(D,c,inf,p);
  const{dem,fixed,budin}=demanda(c,inf,p,R);
  const no=noche(c),desc=no&&!no.vieja&&D>no.E;
@@ -474,8 +485,7 @@ function calc(D){
  const warn=[];
  const dia=S.stock.dia;
  if(dia&&lotes.some(l=>l.v>=D&&l.f<=D)){
-  if(dia<add(D,-1))warn.push('El stock cargado es del conteo del '+dm(dia)+': para este pedido hace falta el del '+dm(add(D,-1))+'.');
-  else if(no&&no.vieja&&D>dia&&D>=c.anc)warn.push('La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock va solo lo que queda libre.');
+  if(dia>=add(D,-1)&&no&&no.vieja&&D>dia&&D>=c.anc)warn.push('La cena del '+dm(dia)+' es de las listas viejas y la app no la puede descontar: en Stock va solo lo que queda libre.');
  }
  if(budin){items.push({key:'TT:budin',t:'TT',r:'budin',q:1,s:0,c:0,sur:0,src:[],nota:'1 bandeja para todo el día'});
   warn.push('Hay budín de pan en el turno tarde: el pan tenía que quedar en remojo desde el turno mañana.')}
@@ -554,9 +564,11 @@ function vPedido(){
  for(const n of new Set(out.TM.filter(i=>GELAS.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['r',''+n+': si se hace a la mañana, no llega al almuerzo. Pasala a la tarde.']);
  for(const n of new Set(out.TM.filter(i=>SINFRIO.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['',''+n+': si se hace a la mañana, no llega a enfriarse para el almuerzo.']);
  if(inf.before)al.push(['r','Las listas nuevas arrancan con lo que se sirve el '+dm(c.anc)+'. Para fechas anteriores, no uses este pedido.']);
+ if(res.sim)al.push(['','Prueba: usa el conteo del '+dm(S.stock.dia)+' como si fuera del '+dm(add(S.date,-1))+'.','Dejar de probar']);
+ else if(viejo(S.date))al.push(['r',res.lotes.some(l=>l.v>=S.date&&l.f<=S.date)?'El conteo es del '+dm(S.stock.dia)+': parte del stock ya está vencida para este día y no se descuenta.':'El stock no se descontó: lo del conteo del '+dm(S.stock.dia)+' ya está vencido para este día.','Probar igual con ese stock']);
  res.warn.forEach(w=>al.push(['',w]));
  if(p.modo==='man'){const f=['alm','cena'].some(s=>SDIETS[s].some(d=>((p.man||{})[s]||{})[d]==null));if(f)al.push(['','Comanda del día: los casilleros vacíos usan el promedio.'])}
- let h=`<div class="alerts">${al.map(a=>`<div class="al ${a[0]}">${esc(a[1])}</div>`).join('')}</div>`;
+ let h=`<div class="alerts">${al.map(a=>`<div class="al ${a[0]}">${esc(a[1])}${a[2]?`<br><button class="lk" id="sim">${a[2]}</button>`:''}</div>`).join('')}</div>`;
  // 7ma / UAC
  const u7l=[];
  for(const s of['alm','cena'])if(res.u7[s]&&res.u7[s].length)u7l.push(`<li><b>${SN[s]} ${esc(dm(S.date))}:</b> ${res.u7[s].map(x=>x.q+' '+esc(c.rec[x.r].n)+(x.env==='c'?' (comedor)':'')).join(' + ')} <span class="st">en vez del postre General</span></li>`);
@@ -568,7 +580,7 @@ function vPedido(){
  // los dos turnos
  const card=(t)=>{const L=out[t];const day=t==='TT'?add(S.date,-1):S.date;
   return`<section class="turno ${t.toLowerCase()}"><div class="th"><h2>${t==='TT'?'Turno tarde':'Turno mañana'}</h2><span>${esc(dm(day))}</span></div>
-  <ul class="items">${L.length?L.map(it=>item(it,c,t)).join(''):`<li class="empty">Nada para elaborar</li>`}</ul>
+  <ul class="items">${L.length?L.map(it=>item(it,c,t,res.dem)).join(''):`<li class="empty">Nada para elaborar</li>`}</ul>
   <details class="ag"><summary>Agregar postre</summary><div class="add"><select id="ad-${t}" aria-label="Postre a agregar"><option value="">Elegí el postre…</option>${Object.keys(c.rec).map(k=>`<option value="${k}">${esc(c.rec[k].n)}</option>`).join('')}<option value="_">Otro (texto libre)…</option></select><input class="qty" id="aq-${t}" type="number" inputmode="decimal" step="0.5" min="0" placeholder="cant." aria-label="Cantidad"><button class="btn" data-add="${t}">Agregar</button></div></details>
   ${del.filter(i=>(i.t)===t).length?`<div class="restored">Quitaste: ${del.filter(i=>i.t===t).map(i=>`${esc(c.rec[i.r].n)} <button data-undel="${esc(i.key)}">volver a poner</button>`).join(' · ')}</div>`:''}
   </section>`};
@@ -607,19 +619,23 @@ function vPedido(){
  $('view').innerHTML=h;
 }
 // solo postre y cantidad; al tocarlo se ven ingredientes, envases y los cambios
-function item(it,c,t){
+const QUIEN={ctm:'Colación TM',alm:'Almuerzo, sala',almc:'Almuerzo, comedor',ctt:'Colación TT',cena:'Cena, sala',cenac:'Cena, comedor'};
+function item(it,c,t,dem){
  const rc=c.rec[it.r]||{t:'u',i:''},nm=recName(it,c),lib=it.extra&&!it.extra.r,k=esc(it.key);
  const corta=lib?'':unidad(rc,it.qf).replace(/^(kg|g) de .*/,'$1');
  const ing=lib||rc.t==='u'?[]:parseIng(rc.i).map(g=>fmtIng(g,it.qf));
  const n=v=>Math.ceil(v-1e-9),en=[],nt=[];
  if(!it.extra){if(it.s)en.push([n(it.s),rc.e||(rc.t==='u'?'porciones':'vaso 180')]);if(it.p)en.push([n(it.p),'sala']);if(it.c)en.push([n(it.c),'comedor']);if(it.sur>=1&&!it.ed)nt.push('sobran '+Math.floor(it.sur+1e-9));if(it.sur<=-0.5&&!it.ed)nt.push('faltan '+n(-it.sur)+', los cubre la emergencia')}
  if(rc.d)nt.push('marcar D');
- if(it.nota)nt.push(it.nota);if(it.em||it.emp)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
+ const pq=[];if(!it.extra&&(it.src||[]).length){const L=dem.filter(x=>x.rid===it.r&&(it.junto||TAN[x.s]===it.key.slice(0,2)));
+  for(const k in QUIEN){const q=L.filter(x=>x.s+(x.env==='c'?'c':'')===k).reduce((a,x)=>a+x.q,0);if(q>0)pq.push([QUIEN[k],n(q)])}
+  const e=(it.em||0)+(it.emp||0),st=L.reduce((a,x)=>a+x.st,0);if(e>0)pq.push(['Emergencia',n(e)]);if(st>0)pq.push(['Del stock','−'+n(st)])}
+ if(it.nota)nt.push(it.nota);if((it.em||it.emp)&&!pq.length)nt.push('incluye '+n((it.em||0)+(it.emp||0))+' de emergencia');
  if(it.aTM)nt.push(it.aTM+' de la sobra van a la noche');if(it.dTT)nt.push('ya descuenta '+it.dTT+' del turno tarde');
  const com=(it.src||[]).reduce((a,x)=>a+(x.comodin||0),0);if(com)nt.push('usa '+com+' gela c/ leche diet');
  if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.junto)nt.push('para los dos turnos');if(it.extra)nt.push('agregado a mano');
  return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="pu" aria-hidden="true"></span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}</span><span class="uc">${esc(corta)}</span></summary>
- <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="en">${en.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join('')}</div>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
+ <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${en.length?`<div class="en">${en.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join('')}</div>`:''}${pq.length?`<dl class="pq2">${pq.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`:''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
  <div class="ctl"><button class="lk" data-cc="${k}">Cambiar cantidad</button><label class="cq" hidden><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}">${esc(corta)}</label><button class="lk" data-mv="${k}">Pasar a la ${t==='TT'?'mañana':'tarde'}</button><button class="lk" data-del="${k}">Quitar</button>${it.junto?`<button class="lk" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
 }
 /* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, detalle] */
@@ -854,6 +870,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#ml');if(!a)retu
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const id=b.id,ds=b.dataset;
  if(id==='dprev'||id==='dnext'){setDate(add(S.date,id==='dprev'?-1:1));return}
+ if(id==='sim'){S.sim=!S.sim;render();return}
  if(id==='dman'){setDate(add(today(),1));return}
  if(id==='mprom'||id==='mman'){const p=P();p.modo=id==='mman'?'man':'prom';saveP();render();return}
  if(ds.del){if(ds.del.startsWith('x:')){const p=P();p.extra=(p.extra||[]).filter(x=>'x:'+x.id!==ds.del);saveP();render()}else setOv(ds.del,{del:true});toast('Quitado');return}

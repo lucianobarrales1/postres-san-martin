@@ -171,7 +171,7 @@ Fruta, naranja, banana, manzana sola, durazno, queso y dulce, alfajor, sándwich
 - El descuento usa las raciones de ese día (o la comanda real, si se cargó). Las cantidades fijas de la colación TT se descuentan enteras.
 - "Sale esta noche" muestra qué se descuenta y si alcanza el conteo.
 - **Hasta el 10/01/2027 no descuenta**: esas cenas son de las listas viejas. Ahí se carga solo lo libre, y la app avisa.
-- Si el conteo no es del día anterior al servicio, el pedido lo avisa.
+- Si el conteo no es del día en que se elabora, el pedido lo avisa y dice si el stock no se descontó por estar vencido para ese día. El aviso tiene el botón **"Probar igual con ese stock"**: hace la cuenta como si el conteo fuera de ese día, para practicar con fechas futuras. No guarda nada y se apaga con "Dejar de probar" (26/12/2026).
 - Lo que sobra del turno tarde se descuenta de lo que necesita el turno mañana.
 
 ### 7ma y UAC
@@ -380,6 +380,8 @@ El botón "Enviar por mail" abre un mailto a **hospitalsanmartin@belclau.com.ar*
 
 - Luciano pidió **pocas palabras**: cada renglón muestra **solo el postre y la cantidad**.
 - Al tocarlo se abre (de a uno) y muestra los ingredientes ya multiplicados, los envases, las notas y las acciones: "Cambiar cantidad", "Pasar a la mañana" (o a la tarde) y "Quitar".
+- Al abrir un postre también se ve **para quién es**: almuerzo sala, almuerzo comedor, cena, colaciones, emergencia y lo que se descontó del stock.
+- **Postreros y vasos 180 se reparten entre los mismos pacientes de sala**: si hay 116 de General y 52 van en postrero, los otros 64 van en vaso. No se suman aparte.
 - Una cantidad resaltada en caramelo indica que se cambió, se movió de turno o se agregó a mano.
 - "Agregar postre" está plegado. **No volver a poner textos explicativos a la vista.**
 
