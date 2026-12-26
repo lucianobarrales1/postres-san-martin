@@ -162,7 +162,7 @@ Fruta, naranja, banana, manzana sola, durazno, queso y dulce, alfajor, sándwich
   - un renglón por postre y envase, con **3 casilleros** (elaborado anteayer, ayer y hoy, porque dura 2 días) y el **Total**, que se suma solo;
   - arriba, dos conteos separados: **Post almuerzo** y **Post cena**;
   - se guarda solo mientras se escribe; en gris se ve el conteo anterior, de guía, y no suma;
-  - renglones agregados a los del papel: fruta asada diet, y comedor separado en gela y flan. El resto va en "Agregar otro postre".
+  - renglones agregados a los del papel: comedor separado en gela y flan. El resto va en "Agregar otro postre".
 - **Post almuerzo:** se carga el conteo **tal cual**; la app descuenta sola la cena y la colación TT de esa noche, siempre del lote más viejo.
 - **Post cena:** no se descuenta nada.
 - El pedido usa **el último conteo cargado**. Uno vacío no pisa al anterior.
@@ -249,7 +249,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 |---|---|---|---|---|---|---|---|---|
 | General | Gelatina | Flan | Fruta | Fruta | Gelatina | Fruta | Fruta | Fruta |
 | Hiper | Fruta asada | Flan | Fruta | Queso y dulce | Flan | Postre de chocolate | Flan | Alfajor |
-| DBT | Fruta | Fruta asada diet | Naranja | Compota diet | Fruta asada diet | Flan diet | Compota diet | Naranja |
+| DBT | Fruta | Fruta asada | Naranja | Compota diet | Fruta asada | Flan diet | Compota diet | Naranja |
 | FD | Fruta asada | Compota | Gelatina | Flan | Fruta asada | Fruta asada | Compota | Gelatina |
 | Astringente | Fruta asada | Compota | Gelatina | Compota | Fruta asada | Fruta asada | Compota | Gelatina |
 | PO1 | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
@@ -264,7 +264,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 |---|---|---|---|---|---|---|---|---|
 | General | Fruta | Fruta | Gelatina | Fruta | Flan | Fruta | Gelatina | Flan |
 | Hiper | Postre de chocolate | Gelatina | Postre de dulce de leche | Budín de pan | Durazno | Fruta | Postre de vainilla | Budín de pan |
-| DBT | Gelatina diet | Flan diet | Gelatina diet | Fruta | Gelatina diet | Fruta | Fruta | Fruta asada diet |
+| DBT | Gelatina diet | Flan diet | Gelatina diet | Fruta | Gelatina diet | Fruta | Fruta | Fruta asada |
 | FD | Gelatina | Flan | Fruta asada | Gelatina | Gelatina | Gelatina | Gelatina | Fruta asada |
 | Astringente | Gelatina | Gelatina | Fruta asada | Gelatina | Gelatina | Gelatina | Gelatina | Fruta asada |
 | PO1 | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina | Gelatina |
@@ -272,7 +272,8 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 | IDDSI 4 y 5 | Postre de chocolate | Flan | Postre de dulce de leche | Flan | Fécula | Flan | Postre de vainilla | Flan |
 | IDDSI 6 | Postre de chocolate | Gelatina | Postre de dulce de leche | Flan | Fécula | Gelatina | Postre de vainilla | Flan |
 
-- En la dieta DBT, la gelatina, el flan, la compota, la fruta asada y la gelatina con leche son siempre la **versión diet**, y se marcan con una **"D"** en el envase.
+- En la dieta DBT, la gelatina, el flan, la compota y la gelatina con leche son siempre la **versión diet**, y se marcan con una **"D"** en el envase.
+- **La fruta asada es una sola** (Luciano, 26/12/2026): se llama "Fruta asada", sin nada más, y es la misma para todos los menús, también para DBT. No lleva azúcar: en el horno pierde agua y los azúcares se concentran, así que ya sale dulce. Antes había una común con azúcar y una diet. Si un conteo viejo trae fruta asada diet, la app la suma como fruta asada.
 
 ### Postreros de sala
 

@@ -187,7 +187,7 @@ const COL0={
 const MOS0={
  alm:{gen:['Gelatina','Flan','Fruta','Fruta','Gelatina','Fruta','Fruta','Fruta'],
   hip:['Fruta asada','Flan','Fruta','Queso y dulce','Flan','Postre de chocolate','Flan','Alfajor'],
-  dbt:['Fruta','Fruta asada diet','Naranja','Compota diet','Fruta asada diet','Flan diet','Compota diet','Naranja'],
+  dbt:['Fruta','Fruta asada','Naranja','Compota diet','Fruta asada','Flan diet','Compota diet','Naranja'],
   fd:['Fruta asada','Compota','Gelatina','Flan','Fruta asada','Fruta asada','Compota','Gelatina'],
   ast:['Fruta asada','Compota','Gelatina','Compota','Fruta asada','Fruta asada','Compota','Gelatina'],
   po1:['Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina'],
@@ -197,7 +197,7 @@ const MOS0={
   i6:['Fruta asada','Postre de vainilla','Flan','Compota','Gelatina con leche','Postre de chocolate','Compota','Fécula']},
  cena:{gen:['Fruta','Fruta','Gelatina','Fruta','Flan','Fruta','Gelatina','Flan'],
   hip:['Postre de chocolate','Gelatina','Postre de dulce de leche','Budín de pan','Durazno','Fruta','Postre de vainilla','Budín de pan'],
-  dbt:['Gelatina diet','Flan diet','Gelatina diet','Fruta','Gelatina diet','Fruta','Fruta','Fruta asada diet'],
+  dbt:['Gelatina diet','Flan diet','Gelatina diet','Fruta','Gelatina diet','Fruta','Fruta','Fruta asada'],
   fd:['Gelatina','Flan','Fruta asada','Gelatina','Gelatina','Gelatina','Gelatina','Fruta asada'],
   ast:['Gelatina','Gelatina','Fruta asada','Gelatina','Gelatina','Gelatina','Gelatina','Fruta asada'],
   po1:['Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina','Gelatina'],
@@ -240,7 +240,6 @@ const REC0={
  compd:{n:'Compota diet',t:'u',ys:1,yc:1,d:1,i:''},
  compp:{n:'Compota de peras (guardería)',t:'u',ys:1,yc:1,i:''},
  fasada:{n:'Fruta asada',t:'u',ys:1,yc:1,i:''},
- fasadad:{n:'Fruta asada diet',t:'u',ys:1,yc:1,d:1,i:''},
  arroz:{m:[350,'g de arroz'],n:'Arroz con leche',t:'t',ys:30,yc:30,i:'350 g arroz común; 560 g leche; 3,5 L agua; esencia de vainilla'},
  ensalada:{m:[1,'receta'],n:'Ensalada de frutas',t:'t',ys:30,yc:30,i:'1,5 kg manzana; 1,5 kg naranja; 1 lata durazno'}};
 /* postreros de sala (pacientes con vajilla), de a 13, por menú: a = menú del almuerzo, c = menú de la cena de cada lista. 'stock' = salen de los 13 del stock de emergencia */
@@ -274,7 +273,9 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 /* ================= estado y base de datos ================= */
 const S={aj:{},stock:{lotes:[]},ped:{},date:add(today(),1),tab:'pedido',ajL:'1',ajO:'d',ajS:'alm',ajCL:'1',ajCT:'ctm',loaded:{},db:null,local:false};
 const LS={get(k){try{return JSON.parse(localStorage.getItem('pst:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('pst:'+k,JSON.stringify(v))}catch(e){}}};
-S.aj=LS.get('postres/ajustes')||{};S.stock=LS.get('postres/stock')||{lotes:[]};
+// los conteos viejos podían traer fruta asada diet: ahora es la misma fruta asada
+const unaFruta=v=>JSON.parse(JSON.stringify(v??null).replace(/"fasadad"/g,'"fasada"'));
+S.aj=LS.get('postres/ajustes')||{};S.stock=unaFruta(LS.get('postres/stock'))||{lotes:[]};
 const q={},busy={},tm={};
 function save(path,obj){
  LS.set(path,obj);q[path]=obj;clearTimeout(tm[path]);tm[path]=setTimeout(()=>flush(path),500);
@@ -325,13 +326,14 @@ function postreDe(c,inf,s,d){
 }
 const MAP=[['budin','budin'],['gelatina con leche diet','gelald'],['gela c leche diet','gelald'],['gelatina con leche','gelal'],['gela c leche','gelal'],['gelatina con fruta diet','gelad'],['gelatina diet','gelad'],['gelatina sin tacc','gelast'],['gelatina','gela'],
  ['flan diet sin tacc','flanstl'],['flan diet','fland'],['flan de chocolate','flanch'],['flan','flan'],['fecula diet','fecd'],['fecula c cacao','feccac'],['fecula','fec'],
- ['postre de chocolate','pch'],['postre de vainilla','pvai'],['postre de dulce de leche','pddl'],['postre de frutilla','pfru'],['fruta asada diet','fasadad'],['fruta asada','fasada'],['manzana asada','fasada'],
+ ['postre de chocolate','pch'],['postre de vainilla','pvai'],['postre de dulce de leche','pddl'],['postre de frutilla','pfru'],['fruta asada','fasada'],['manzana asada','fasada'],
  ['compota diet','compd'],['compota de pera','compp'],['compota','comp'],['arroz con leche','arroz'],['ensalada de frutas','ensalada']];
+// la fruta asada es una sola, sin azúcar, y sirve también para diabéticos (Luciano, 26/12/2026)
 function mapRec(name,d,c){
  const n=norm(name);if(!n)return null;
  for(const k in c.rec)if(norm(c.rec[k].n)===n)return k;
  for(const[k,r]of MAP)if(n.includes(k)){
-  if(d==='dbt'){if(r==='gela')return'gelad';if(r==='flan')return'fland';if(r==='fasada')return'fasadad';if(r==='comp')return'compd';if(r==='gelal')return'gelald';if(r==='fec')return'fecd'}
+  if(d==='dbt'){if(r==='gela')return'gelad';if(r==='flan')return'fland';if(r==='comp')return'compd';if(r==='gelal')return'gelald';if(r==='fec')return'fecd'}
   return r;
  }
  return null;
@@ -404,7 +406,7 @@ function noche(c){
 }
 /* la gelatina no está lista en el mismo turno: recién para el siguiente (Luciano, 26/12/2026).
    Los postres de leche sí, para un imprevisto. Flan, compota y fruta asada, solo como último recurso: no llegan a enfriarse bien */
-const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pddl','pfru'],SINFRIO=['flan','fland','flanch','flanstl','comp','compd','compp','fasada','fasadad'];
+const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pddl','pfru'],SINFRIO=['flan','fland','flanch','flanstl','comp','compd','compp','fasada'];
 /* redondeo (Luciano, 26/12/2026): si el decimal es hasta 0,3 y pico (0,35) de la cantidad base, va para abajo y lo que falta lo cubre la emergencia.
    Solo en la gelatina, que va de a 1 kg; el flan no, porque va de a 0,5 kg y siempre sale. Nunca baja a cero */
 const POCO=0.35,PARABAJO=['gela','gelad'];
@@ -625,7 +627,7 @@ function item(it,c,t){
 /* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, detalle] */
 const PLAN=[[1,'gela','p','Gelatina','postrero'],[1,'gela','s','Gelatina','vaso 180'],[1,'gelad','s','Gelatina','diet'],
  [2,'flan','p','Flan','postrero'],[2,'flan','s','Flan','vaso 180'],[2,'fland','s','Flan','diet'],
- [3,'fasada','s','Fruta asada','común'],[3,'fasadad','s','Fruta asada','diet'],[3,'comp','s','Compota','con azúcar'],[3,'compd','s','Compota','diet'],
+ [3,'fasada','s','Fruta asada',''],[3,'comp','s','Compota','con azúcar'],[3,'compd','s','Compota','diet'],
  [4,'fec','s','Fécula','común'],[4,'feccac','s','Fécula con cacao','diet'],
  [5,'pvai','s','Vainilla','vaso 180'],[5,'pch','s','Chocolate','vaso 180'],[5,'pddl','s','Dulce de leche','vaso 180'],
  [6,'gelal','s','Gelatina con leche','común'],[6,'gelald','s','Gelatina con leche','diet'],
@@ -949,7 +951,7 @@ async function rpc(fn,args){
 }
 function applyDoc(path,data){
  if(q[path]||busy[path])return false;
- const v=clone(data)||{};
+ const v=unaFruta(data)||{};
  if(path==='postres/ajustes'){if(JSON.stringify(v)===JSON.stringify(S.aj))return false;S.aj=v}
  else if(path==='postres/stock'){if(!v.lotes)v.lotes=[];if(JSON.stringify(v)===JSON.stringify(S.stock))return false;S.stock=v}
  else if(path.startsWith('pedidos/')){const d=path.slice(8);if(JSON.stringify(v)===JSON.stringify(S.ped[d]||{}))return false;S.ped[d]=v}
@@ -1005,7 +1007,7 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.clau
  const timer=setTimeout(()=>toast('La base tarda en responder; lo que cargues se guarda igual'),10000);
  for(const[path,key]of[['postres/ajustes','aj'],['postres/stock','stock']]){
   db.doc(path).onSnapshot(sn=>{if(!sn.metadata.fromCache)clearTimeout(timer);if(sn.metadata.fromCache&&!sn.exists)return;if(q[path]||busy[path])return;
-   const v=sn.exists?clone(sn.data()):(key==='stock'?{lotes:[]}:{});if(JSON.stringify(v)===JSON.stringify(S[key]))return;S[key]=v;LS.set(path,v);render()},()=>clearTimeout(timer));
+   const v=sn.exists?unaFruta(sn.data()):(key==='stock'?{lotes:[]}:{});if(JSON.stringify(v)===JSON.stringify(S[key]))return;S[key]=v;LS.set(path,v);render()},()=>clearTimeout(timer));
  }
  subPed();
  for(const p in q)flush(p);
