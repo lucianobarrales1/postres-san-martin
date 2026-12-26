@@ -124,7 +124,20 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 - **Hiper**: promedio **17,5**, separado. Se resta del grupo que lo trae en cada comanda (General, FD o DBT).
 - **Sin TACC no se cuenta**: Luciano lo agrega a mano cuando hace falta.
 - **Nefro**: al General del **almuerzo** se le restan **25** porque nefro lleva otro postre. **En la cena no.**
-- **Autorizados**: solo cuentan **los que se sientan en el comedor**: **120 en el almuerzo y 30 en la cena**. Llevan el postre de General, en postrero de comedor, cuando ese postre es gelatina o flan. Los que retiran para llevar a la sala llevan fruta.
+- **Autorizados**: solo cuentan **los que se sientan en el comedor**: **en el almuerzo depende del menú (100 o 120) y en la cena son 30**. Llevan el postre de General, en postrero de comedor, cuando ese postre es gelatina o flan. Los que retiran para llevar a la sala llevan fruta.
+  - Almuerzo por menú (Luciano, 26/12/2026), solo donde hay gelatina o flan. Se cambia en Ajustes:
+
+    | Lista del día | Menú de autorizados | Se sientan |
+    |---|---|---|
+    | L1 derecho | Medallón de pollo con puré de papa | 120 |
+    | L2 derecho | Ravioles con salsa fileto | 100 |
+    | L5 derecho | Fideos con salsa con pollo | 100 |
+    | L3 invertida | Medallón con jardinera | 120 |
+    | L5 invertida | Pan de pollo con puré mixto | 100 |
+    | L7 invertida | Pollo al verdeo con arroz y zanahoria | 120 |
+    | L8 invertida | Pollo con arroz amarillo | 120 |
+
+    Los platos salen de las listas de 2026: con las 8 listas nuevas hay que volver a preguntarlos.
 
 ### No se elaboran
 
