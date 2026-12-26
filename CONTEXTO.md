@@ -120,14 +120,14 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 | PO1 | 10 | 10 |
 | PO2 | 15 | 15 |
 
-- **FD 20 y PO2 15 en almuerzo y cena, en todas las listas: los bajó Luciano el 26/12/2026** (la comanda decía FD 30 y 25, y PO2 20). Donde el FD de la comanda incluye al hiper no se tocó: almuerzo de L6 derecho, L1 invertida y L7 invertida (30 − 17,5 = 12,5) y cena de L1 derecho, L7 derecho y L6 invertida (25 − 17,5 = 7,5).
+- **FD 20 y PO2 15 en almuerzo y cena, en todas las listas** (los bajó Luciano el 26/12/2026; la comanda decía FD 30 y 25, y PO2 20).
 - **Astringente de la cena bajado de 15 a 10 por Luciano el 26/12/2026.** El hiper lo revisó ese día y queda en 17,5.
 - **IDDSI: 25 en total entre las tres**, en almuerzo y cena (Luciano, 26/12/2026; antes 10 cada una). Las colaciones siguen con 4.
-- **General 140 y 110, PO1 10 y DBT 15** (Luciano, 26/12/2026; la comanda decía 160 y 180, 15 y 25). **El hiper no está dentro del General**: va aparte y se suma. Donde el DBT de la comanda incluye al hiper no se tocó (almuerzo de L8 derecho y cena de L8 invertida: 25 − 17,5 = 7,5).
+- **General 140 y 110, PO1 10 y DBT 15, en todas las listas** (Luciano, 26/12/2026; la comanda decía 160 y 180, 15 y 25).
 - **Los pacientes son los mismos de lunes a domingo**: en fin de semana y feriado solo cambian los autorizados.
-- **Hiper**: promedio **17,5**, siempre aparte. **Nunca se resta del General.** Solo se resta donde la comanda lo trae dentro de FD o DBT.
+- **Hiper**: promedio **17,5**, **siempre aparte**: no está contado en General, FD ni DBT, y no se resta de ninguno (Luciano, 26/12/2026).
 - **Sin TACC no se cuenta**: Luciano lo agrega a mano cuando hace falta.
-- **Nefro**: es lo único que se descuenta del General, y solo en el **almuerzo**, porque lleva otro postre (Luciano, 26/12/2026): **27** los lunes, miércoles y viernes; **24** los martes, jueves y sábados. El domingo no se descuenta (supuesto: ese día no hay nefro). **En la cena no.** Se cambia en Ajustes.
+- **Nefro**: es lo único que se descuenta del General, y solo en el **almuerzo** (Luciano, 26/12/2026): **27** los lunes, miércoles y viernes; **24** los martes, jueves y sábados; **24** también el domingo, porque están contados en los 140 pero ese día no hay nefro. **En la cena no.** Se cambia en Ajustes.
 - **Autorizados**: solo cuentan **los que se sientan en el comedor**: **en el almuerzo, de lunes a viernes depende del menú (100 o 120), el sábado son 60 y el domingo o feriado 30; en la cena son siempre 30** (Luciano, 26/12/2026). Llevan el postre de General, en postrero de comedor, cuando ese postre es gelatina o flan. Los que retiran para llevar a la sala llevan fruta.
   - Almuerzo por menú (Luciano, 26/12/2026), solo donde hay gelatina o flan. Se cambia en Ajustes:
 

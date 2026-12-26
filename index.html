@@ -160,7 +160,7 @@ td input.t{min-width:118px;font-size:14px;padding:6px 6px}
 <script>
 {
 /* ================= DATOS BASE (comandas 11 al 26/01/2027 y mosaico 2027) ================= */
-const RAC0={"1da":[140,20,15,10,8,8,9,10,15,"gen"],"1dc":[110,25,15,10,8,8,9,10,15,"fd"],"2da":[140,20,15,10,8,8,9,10,15,"gen"],"2dc":[110,20,15,10,8,8,9,10,15,"gen"],"3da":[140,20,15,10,8,8,9,10,15,"gen"],"3dc":[110,20,15,10,8,8,9,10,15,"gen"],"4da":[140,20,15,10,8,8,9,10,15,"gen"],"4dc":[110,20,15,10,8,8,9,10,15,"gen"],"5da":[140,20,15,10,8,8,9,10,15,"gen"],"5dc":[110,20,15,10,8,8,9,10,15,"gen"],"6da":[140,30,15,10,8,8,9,10,15,"fd"],"6dc":[110,20,15,10,8,8,9,10,15,"gen"],"7da":[140,20,15,10,8,8,9,10,15,"gen"],"7dc":[110,25,15,10,8,8,9,10,15,"fd"],"8da":[140,20,25,10,8,8,9,10,15,"dbt"],"8dc":[110,20,15,10,8,8,9,10,15,"gen"],"1ia":[140,30,15,10,8,8,9,10,15,"fd"],"1ic":[110,20,15,10,8,8,9,10,15,"gen"],"2ia":[140,20,15,10,8,8,9,10,15,"gen"],"2ic":[110,20,15,10,8,8,9,10,15,"gen"],"3ia":[140,20,15,10,8,8,9,10,15,"gen"],"3ic":[110,20,15,10,8,8,9,10,15,"gen"],"4ia":[140,20,15,10,8,8,9,10,15,"gen"],"4ic":[110,20,15,10,8,8,9,10,15,"gen"],"5ia":[140,20,15,10,8,8,9,10,15,"gen"],"5ic":[110,20,15,10,8,8,9,10,15,"gen"],"6ia":[140,20,15,10,8,8,9,10,15,"gen"],"6ic":[110,25,15,10,8,8,9,10,15,"fd"],"7ia":[140,30,15,10,8,8,9,10,15,"fd"],"7ic":[110,20,15,10,8,8,9,10,15,"gen"],"8ia":[140,20,15,10,8,8,9,10,15,"gen"],"8ic":[110,20,25,10,8,8,9,10,15,"dbt"]};
+const RAC0={"1da":[140,20,15,10,8,8,9,10,15],"1dc":[110,20,15,10,8,8,9,10,15],"2da":[140,20,15,10,8,8,9,10,15],"2dc":[110,20,15,10,8,8,9,10,15],"3da":[140,20,15,10,8,8,9,10,15],"3dc":[110,20,15,10,8,8,9,10,15],"4da":[140,20,15,10,8,8,9,10,15],"4dc":[110,20,15,10,8,8,9,10,15],"5da":[140,20,15,10,8,8,9,10,15],"5dc":[110,20,15,10,8,8,9,10,15],"6da":[140,20,15,10,8,8,9,10,15],"6dc":[110,20,15,10,8,8,9,10,15],"7da":[140,20,15,10,8,8,9,10,15],"7dc":[110,20,15,10,8,8,9,10,15],"8da":[140,20,15,10,8,8,9,10,15],"8dc":[110,20,15,10,8,8,9,10,15],"1ia":[140,20,15,10,8,8,9,10,15],"1ic":[110,20,15,10,8,8,9,10,15],"2ia":[140,20,15,10,8,8,9,10,15],"2ic":[110,20,15,10,8,8,9,10,15],"3ia":[140,20,15,10,8,8,9,10,15],"3ic":[110,20,15,10,8,8,9,10,15],"4ia":[140,20,15,10,8,8,9,10,15],"4ic":[110,20,15,10,8,8,9,10,15],"5ia":[140,20,15,10,8,8,9,10,15],"5ic":[110,20,15,10,8,8,9,10,15],"6ia":[140,20,15,10,8,8,9,10,15],"6ic":[110,20,15,10,8,8,9,10,15],"7ia":[140,20,15,10,8,8,9,10,15],"7ic":[110,20,15,10,8,8,9,10,15],"8ia":[140,20,15,10,8,8,9,10,15],"8ic":[110,20,15,10,8,8,9,10,15]};
 const RK=['gen','fd','dbt','ast','i4','i5','i6','po1','po2'];
 const DIETS=[['gen','General'],['hip','Hiper'],['aut','Autorizados'],['fd','FD'],['dbt','DBT'],['ast','Astringente'],['i4','IDDSI 4'],['i5','IDDSI 5'],['i6','IDDSI 6'],['po1','PO1'],['po2','PO2']];
 const DN=Object.fromEntries(DIETS);
@@ -243,7 +243,7 @@ const GUARD0=[{p:'Compota de peras',r:'compp',q:30},{p:'Naranja',r:'',q:0},{p:'B
 const FER0=['2026-12-24','2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-25','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-20','2027-06-21','2027-07-09','2027-08-16','2027-10-11','2027-11-20','2027-12-08','2027-12-25'];
 /* autorizados que se sientan en el almuerzo, según el menú (Luciano, 26/12/2026). Solo las listas con gelatina o flan: en las demás comen fruta */
 const AUTM={'1d':'Medallón de pollo con puré','2d':'Ravioles con fileto','5d':'Fideos con salsa y pollo','3i':'Medallón con jardinera','5i':'Pan de pollo con puré mixto','7i':'Pollo al verdeo con arroz','8i':'Pollo con arroz amarillo'};
-const DEF={hip:17.5,autS:{alm:120,cena:30},autF:{sab:60,dom:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nefD:{lmv:27,mjs:24,dom:0},emp:{gela:13,flan:0},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
+const DEF={hip:17.5,autS:{alm:120,cena:30},autF:{sab:60,dom:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nefD:{lmv:27,mjs:24,dom:24},emp:{gela:13,flan:0},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
 
 /* ================= utilidades ================= */
 const $=id=>document.getElementById(id);
@@ -296,8 +296,8 @@ function C(){
 const nefro=(c,inf)=>c.nefD[inf.wd===0?'dom':inf.wd%2?'lmv':'mjs'];
 function racAvg(c,key){
  const b=RAC0[key],o={};RK.forEach((k,i)=>o[k]=b[i]);
- // el hiper va aparte del General (no está en los 140 / 110); solo se resta donde la comanda lo trae dentro de FD o DBT
- if(b[9]!=='gen')o[b[9]]=Math.max(0,o[b[9]]-c.hip);o.hip=c.hip;
+ // el hiper va siempre aparte: no está contado en ninguna otra dieta (Luciano, 26/12/2026)
+ o.hip=c.hip;
  Object.assign(o,c.rac[key]||{});return o;
 }
 
@@ -683,11 +683,11 @@ function vAjustes(){
  h+=`<details class="box" open><summary><b>📊 Raciones promedio por lista</b><span>sacadas de las comandas · hiper ${num(c.hip)}</span></summary><div class="in">
   <div class="f"><label>Lista<select id="aj-l">${[1,2,3,4,5,6,7,8].map(n=>`<option${S.ajL==n?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>Orientación<select id="aj-o"><option value="d"${S.ajO==='d'?' selected':''}>Derecho</option><option value="i"${S.ajO==='i'?' selected':''}>Invertida</option></select></label>
-  <label>Hiper (va aparte del General)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
+  <label>Hiper (va aparte)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
   <div class="scroll"><table><thead><tr><th>Dieta</th><th>Almuerzo</th><th>Cena</th></tr></thead><tbody>
   ${DIETS.filter(d=>d[0]!=='aut').map(([d,l])=>`<tr><td><b>${l}</b></td>${[['a',ra],['c',rc]].map(([s,o])=>`<td><input class="n${ovr(key+s,d)?' ed':''}" id="ar-${s}-${d}" data-ar="${key+s}:${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(o[d])}" aria-label="${l}"></td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">El hiper va aparte: no está contado en General. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
+  <p class="note">El hiper va aparte: no está contado en las otras dietas. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
  </div></details>`;
  h+=`<details class="box"><summary><b>🧑‍⚕️ Autorizados del comedor</b><span>almuerzo según el menú · cena ${c.autS.cena}</span></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Almuerzo, lunes a viernes</th><th>Se sientan</th></tr></thead><tbody>${Object.keys(AUTM).map(k=>`<tr><td>L${k[0]}${k[1]==='i'?' inv.':''} · ${esc(AUTM[k])}</td><td><input class="n" id="al-${k}" data-asl="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.autL[k])}" aria-label="${esc('Autorizados, '+AUTM[k])}"></td></tr>`).join('')}</tbody></table></div>
