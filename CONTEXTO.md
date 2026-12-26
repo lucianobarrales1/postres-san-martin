@@ -178,6 +178,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
 - **En postrero de sala:** gelatina 13 y flan 13.
 - Si no se llega a esos números contando el stock y lo que sobra de lo elaborado, lo que falta se agrega al turno mañana.
+- **La emergencia cuenta como stock común** (Luciano lo confirmó el 26/12/2026): se usa para el menú, el más viejo primero, y se repone. No se guarda aparte.
 
 ### Elaboraciones fijas
 
