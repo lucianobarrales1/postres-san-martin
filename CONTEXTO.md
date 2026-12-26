@@ -188,7 +188,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 ### Budín de pan
 
-- **Una bandeja por día** cuando toca. Toca en la colación TM de L4 y L8 y en el hiper de la cena de L4 y L8, y esa misma bandeja alcanza para todo.
+- **Una bandeja por día** cuando toca, y nada más: no hace falta calcular porciones (Luciano, 26/12/2026). Toca en la colación TM de L4 y L8 y en el hiper de la cena de L4 y L8, y esa misma bandeja alcanza para todo.
 - La hace el **turno tarde**.
 - El día anterior, el turno mañana recibe en su pedido "**pan en remojo**, 1 kg".
 
@@ -327,7 +327,7 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
 | Fécula común (90 g) | 200 g leche, 1,5 L agua, 90 g fécula, 125 g azúcar | 12 | — | 8 |
 | Fécula diet blanca (90 g) | 200 g leche, 1,5 L agua, 90 g fécula, medio degustador de edulcorante (sin cáscara de naranja) | 12 | — | 8 |
 | Fécula con cacao reforzada (90 g) | 300 g leche, 1,5 L agua, 90 g fécula, 240 g cacao | 12 | — | 8 |
-| Budín de pan, bandeja chica | 1 kg pan en remojo, 2 L leche, 125 g flan, 250 g azúcar, 8 huevos, 1 kg azúcar para caramelo | ~24 (a confirmar) | — | — |
+| Budín de pan, bandeja chica | 1 kg pan en remojo, 2 L leche, 125 g flan, 250 g azúcar, 8 huevos, 1 kg azúcar para caramelo | 1 bandeja, sin calcular porciones | — | — |
 | Arroz con leche (350 g de arroz) | 350 g arroz, 560 g leche, 3,5 L agua, esencia de vainilla | guardería | — | — |
 | Ensalada de frutas (1 receta) | 1,5 kg manzana, 1,5 kg naranja, 1 lata durazno | guardería | — | — |
 
@@ -398,8 +398,7 @@ Todo queda guardado por día.
   - si hace falta, el ciclo de guardería.
 
   Hay que preguntarle por las colaciones y los postreros **como encuesta, de a una pregunta**.
-- **Datos que faltan confirmar:**
-  - el rendimiento real del budín.
+- **Datos por confirmar:** ninguno de las raciones. Luciano las repasó todas el 26/12/2026. Solo falta saber si las féculas llegan a enfriarse en el mismo turno.
 - **No tocar el Excel "PEDIDO DE POSTRES.xlsx"** salvo que Luciano lo pida. Ahí los postres de leche siguen con 4 L de agua: el cambio a 3 L se hizo solo en la app.
 - **Skills de Luciano** con datos del hospital: `recetario-postres-san-martin`, `listas-tipificadas-san-martin`, `dietas-hospital-san-martin` y `comandas-pedidos-san-martin`. Para los postres de 2027, **esta app y este documento mandan** sobre el recetario viejo.
 - **Antes de publicar, probar** varias fechas, por ejemplo del 11 al 22/01/2027 incluyendo listas invertidas, y revisar que la hoja impresa salga en una sola A4.
