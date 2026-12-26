@@ -420,7 +420,10 @@ const redondo=(c,r,x)=>{const n=Math.floor(x+1e-9);return PARABAJO.includes(r)&&
 const DE5=5,POQUITO=10,MINIMO={comp:25,compd:25,fasada:20};
 const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   o.p=o.p||0;
-  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
+  if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;
+   // fécula común de postre para IDDSI 4, 5 y 6: siempre doble, 180 g. Cada una rinde 12 o 13, así que dos alcanzan hasta 26 (Luciano, 26/12/2026)
+   if(r==='fec'&&(o.src||[]).some(x=>x.iddsi&&(x.s==='alm'||x.s==='cena'))&&frac*rc.ys<=26)qty=up=2;
+   sur=(qty-frac)*rc.ys}
   else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
   else{const x=o.s+o.c+o.p;mi=MINIMO[r]||0;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;if(mi)qty=x<POQUITO-1e-9?0:Math.max(qty,mi);up=Math.max(Math.ceil(x/DE5-1e-9)*DE5,mi);sur=qty-x}
   return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};

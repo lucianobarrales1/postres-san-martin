@@ -315,6 +315,7 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
 - Gelatina con leche diet: **g** de polvo, de a 100 g.
 - Flan diet: **g** de polvo, de a 50 g.
 - Féculas: **g** de fécula, de a 90 g.
+  - **Fécula común de postre para IDDSI 4, 5 y 6** (menús del almuerzo de L8 y de la cena de L5): **siempre el doble, 180 g** (400 g leche, 3 L agua, 180 g fécula, 250 g azúcar), porque son unas 20 y una sola rinde 12 o 13 (Luciano, 26/12/2026). En las colaciones (4) va una sola, de 90 g.
 - Budín de pan: **bandeja**.
 - Compota y fruta asada: **porciones** (en la hoja impresa dice "unidades").
   - **Siempre de 5 en 5, al más cercano** (Luciano, 26/12/2026): 22 → 20; 22,5 o más → 25. Vale para compota común, compota diet y fruta asada. Si redondea para abajo, lo que falta lo cubre la emergencia. Lo que se escribe a mano queda tal cual. Es la constante `DE5`.
