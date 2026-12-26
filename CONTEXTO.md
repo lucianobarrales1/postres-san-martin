@@ -162,7 +162,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 ### Stock de emergencia
 
-- **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 20, compota común 20 y compota diet 20. Los demás postres no tienen.
+- **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
 - **En postrero de sala:** gelatina 13 y flan 13.
 - Si no se llega a esos números contando el stock y lo que sobra de lo elaborado, lo que falta se agrega al turno mañana.
 
@@ -178,7 +178,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 ### Un solo turno cuando es poco (regla de Luciano, 26/12/2026)
 
-- Si un postre toca en los dos turnos y **una de las dos partes es poca (hasta 40 porciones)**, se hace **todo junto en el primer turno**, que es el turno tarde. Ejemplos: flan 0,5 + 0,5 = 1 kg; fruta asada 73 + 20 = 93.
+- Si un postre toca en los dos turnos y **una de las dos partes es poca (hasta 40 porciones)**, se hace **todo junto en el primer turno**, que es el turno tarde. Ejemplos: flan 0,5 + 0,5 = 1 kg; fruta asada 73 + 15 = 88.
 - La cantidad junta **nunca supera la suma** de los dos turnos. A veces baja por el redondeo.
 - Si las dos partes son grandes, quedan separadas. Al pasar una al otro turno con ⇄, se suman en un solo renglón.
 - El botón **Separar** (al tocar el postre) lo vuelve a partir. En la base, el renglón junto usa la clave `J:receta`.
