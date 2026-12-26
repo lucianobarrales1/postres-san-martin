@@ -123,7 +123,7 @@ td input.t{min-width:118px;font-size:14px;padding:6px 6px}
 .pr:last-child{border-radius:0 0 16px 16px}
 .pn{font-weight:800;font-size:16px;line-height:1.15;overflow-wrap:break-word}
 .tg{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:6px;padding:1px 6px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.tg.p{background:var(--choc);color:#fff;border-color:var(--choc)}.tg.d{background:var(--rasp);color:#fff;border-color:var(--rasp)}
+.tg.c{background:var(--car);color:#3a1c17;border-color:var(--car)}.tg.p{background:var(--choc);color:#fff;border-color:var(--choc)}.tg.d{background:var(--rasp);color:#fff;border-color:var(--rasp)}
 .pq{width:100%;height:46px;text-align:center;font-weight:800;font-size:19px;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:0}
 .pq::placeholder{color:var(--mut);opacity:.5;font-weight:600}
 .pq:not(:placeholder-shown){border-color:var(--car);background:var(--car2)}
@@ -390,8 +390,8 @@ function noche(c){
  return{E,sale,queda};
 }
 /* la gelatina no está lista en el mismo turno: recién para el siguiente (Luciano, 26/12/2026).
-   Los postres de leche sí, para un imprevisto */
-const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pddl','pfru'];
+   Los postres de leche sí, para un imprevisto. Flan, compota y fruta asada, solo como último recurso: no llegan a enfriarse bien */
+const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pddl','pfru'],SINFRIO=['flan','fland','flanch','flanstl','comp','compd','compp','fasada','fasadad'];
 /* redondeo (Luciano, 26/12/2026): si el decimal es hasta 0,3 y pico (0,35) de la cantidad base, va para abajo y lo que falta lo cubre la emergencia.
    Solo en la gelatina, que va de a 1 kg; el flan no, porque va de a 0,5 kg y siempre sale. Nunca baja a cero */
 const POCO=0.35,PARABAJO=['gela','gelad'];
@@ -537,6 +537,7 @@ function vPedido(){
  hero(res);
  const al=[];
  for(const n of new Set(out.TM.filter(i=>GELAS.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['r','⚠️ '+n+': si se hace a la mañana, no llega al almuerzo. Pasala a la tarde.']);
+ for(const n of new Set(out.TM.filter(i=>SINFRIO.includes(i.r)&&/^(TT|J):/.test(i.key)).map(i=>recName(i,c))))al.push(['','❄️ '+n+': si se hace a la mañana, no llega a enfriarse para el almuerzo.']);
  if(inf.before)al.push(['r','⚠️ Las listas nuevas arrancan con lo que se sirve el '+dm(c.anc)+'. Para fechas anteriores, no uses este pedido.']);
  res.warn.forEach(w=>al.push(['',w]));
  if(p.modo==='man'){const f=['alm','cena'].some(s=>SDIETS[s].some(d=>((p.man||{})[s]||{})[d]==null));if(f)al.push(['','✍️ Comanda del día: los casilleros vacíos usan el promedio.'])}
@@ -644,7 +645,7 @@ function stAbajo(c){
  const no=m==='alm'&&S.stock.mom!=='cena'&&S.stock.dia===T&&(S.stock.lotes||[]).length?noche(c):null;
  if(no&&!no.vieja){const g={};for(const x of no.sale){const k=x.rid+x.env,a=g[k]||(g[k]={r:x.rid,env:x.env,q:0,st:0});a.q+=x.q;a.st+=x.st}
   const G=Object.values(g).map(a=>({...a,q:Math.ceil(a.q-1e-9),st:Math.ceil(a.st-1e-9)})),f=G.filter(a=>a.st<a.q).length;
-  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale esta noche</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':''):'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Contaste</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>'+(GELAS.includes(a.r)?' <span class="tg d">NO LLEGA</span>':DELECHE.includes(a.r)?' <span class="tg">HACER HOY</span>':''):a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de hoy.</p></div></details>`}
+  h+=`<details class="box" id="bx-no"${S.openNo?' open':''}><summary><b>🌙 Sale esta noche</b><span>${G.length?'se descuenta solo · '+(f?f+' no alcanza'+(f>1?'n':''):'alcanza todo ✓'):'nada para descontar'}</span></summary><div class="in"><div class="scroll"><table><thead><tr><th>Postre</th><th>Sale</th><th>Contaste</th></tr></thead><tbody>${G.map(a=>`<tr><td>${esc(c.rec[a.r].n)} <span class="st">${a.env==='c'?'postrero comedor':a.env==='p'?'postrero sala':'vaso 180'}</span></td><td>${a.q}</td><td>${a.st<a.q?'<b>⚠️ '+a.st+'</b>'+(GELAS.includes(a.r)?' <span class="tg d">NO LLEGA</span>':DELECHE.includes(a.r)?' <span class="tg">HACER HOY</span>':SINFRIO.includes(a.r)?' <span class="tg c">SIN FRÍO</span>':''):a.st+' ✓'}</td></tr>`).join('')}</tbody></table></div><p class="note">Cena y colación TT, con las raciones de hoy.</p></div></details>`}
  return h;
 }
 function vStock(){

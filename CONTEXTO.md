@@ -193,7 +193,8 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 - **La gelatina (toda: común, diet, con leche, sin TACC) nunca está lista en el mismo turno**, siempre para el siguiente: la de la mañana, para la cena; la de la tarde, para el almuerzo del día siguiente.
 - **Los postres de leche** conviene planificarlos igual, pero ante un imprevisto **llegan en el mismo turno**: a la mañana para ese almuerzo, a la tarde para esa cena.
-- La app avisa si se pasa a la mañana una gelatina que es para el almuerzo. En Stock, "Sale esta noche" marca lo que falta: gelatina "NO LLEGA", postre de leche "HACER HOY". Flan, féculas, compota y fruta asada no llevan marca: falta confirmarlo.
+- **Flan, compota y fruta asada: lo ideal es como la gelatina**, un turno antes. En el mismo turno solo como último recurso, porque no llegan a enfriarse bien (la compota y la fruta asada menos que el flan). Guardar porciones en el freezer o la heladera para enfriarlas no es una opción.
+- La app avisa si se pasa a la mañana una gelatina, un flan, una compota o una fruta asada para el almuerzo. En Stock, "Sale esta noche" marca lo que falta: gelatina "NO LLEGA", postre de leche "HACER HOY", flan, compota y fruta asada "SIN FRÍO". Las féculas no llevan marca: falta confirmarlo.
 
 ### Un solo turno cuando es poco (regla de Luciano, 26/12/2026)
 
