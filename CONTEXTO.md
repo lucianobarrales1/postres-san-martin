@@ -178,7 +178,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 ### Stock de emergencia
 
 - **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
-- **En postrero de sala:** gelatina 13 y flan 13.
+- **En postrero de sala:** solo gelatina, 13. El flan en postrero lo sacó Luciano el 26/12/2026: alcanza con los 20 en vaso.
 - Si no se llega a esos números contando el stock y lo que sobra de lo elaborado, lo que falta se agrega al turno mañana.
 - **La emergencia cuenta como stock común** (Luciano lo confirmó el 26/12/2026): se usa para el menú, el más viejo primero, y se repone. No se guarda aparte.
 
@@ -398,8 +398,7 @@ Todo queda guardado por día.
   Hay que preguntarle por las colaciones y los postreros **como encuesta, de a una pregunta**.
 - **Datos que faltan confirmar:**
   - el rendimiento real del budín;
-  - si el comodín de gelatina con leche diet también se aplica en el almuerzo y la cena (hoy solo va en las colaciones);
-  - si el stock de emergencia de flan en postrero (13) también hace falta (hoy está puesto).
+  - si el comodín de gelatina con leche diet también se aplica en el almuerzo y la cena (hoy solo va en las colaciones).
 - **No tocar el Excel "PEDIDO DE POSTRES.xlsx"** salvo que Luciano lo pida. Ahí los postres de leche siguen con 4 L de agua: el cambio a 3 L se hizo solo en la app.
 - **Skills de Luciano** con datos del hospital: `recetario-postres-san-martin`, `listas-tipificadas-san-martin`, `dietas-hospital-san-martin` y `comandas-pedidos-san-martin`. Para los postres de 2027, **esta app y este documento mandan** sobre el recetario viejo.
 - **Antes de publicar, probar** varias fechas, por ejemplo del 11 al 22/01/2027 incluyendo listas invertidas, y revisar que la hoja impresa salga en una sola A4.
