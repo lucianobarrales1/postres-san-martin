@@ -414,12 +414,13 @@ const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pd
 const POCO=0.35,PARABAJO=['gela','gelad'];
 const redondo=(c,r,x)=>{const n=Math.floor(x+1e-9);return PARABAJO.includes(r)&&c.em[r]>0&&n>=1&&x-n<=POCO+1e-9?n:Math.ceil(x-1e-9)};
 /* compota y fruta asada, de 5 en 5 al más cercano: 22 → 20, 22,5 → 25 (Luciano, 26/12/2026). Lo que falta lo cubre la emergencia */
-const DE5=5;
+// menos que esto no se manda a hacer: es tedioso para los cocineros (Luciano, 26/12/2026)
+const DE5=5,MINIMO={comp:25,compd:25,fasada:20};
 const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   o.p=o.p||0;
   if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
   else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
-  else{const x=o.s+o.c+o.p;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;up=Math.ceil(x/DE5-1e-9)*DE5;sur=qty-x}
+  else{const x=o.s+o.c+o.p;mi=MINIMO[r]||0;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;if(qty>0)qty=Math.max(qty,mi);up=Math.max(Math.ceil(x/DE5-1e-9)*DE5,mi);sur=qty-x}
   return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
 /* para practicar con otra fecha: toma el último conteo como si fuera del día en que se elabora. No guarda nada */
 function correr(st,E){const k=dn(E)-dn(st.dia),m=l=>({...l,f:add(l.f,k)});return Object.assign({},st,{dia:E,lotes:(st.lotes||[]).map(m)})}
