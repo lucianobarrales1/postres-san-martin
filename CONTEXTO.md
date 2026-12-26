@@ -113,14 +113,14 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 | Dieta | Almuerzo | Cena |
 |---|---|---|
 | General | 160 | 180 |
-| FD | 20 | 25 |
+| FD | 20 | 20 |
 | DBT | 25 | 25 |
 | Astringente | 10 | 15 |
 | IDDSI 4, 5 y 6 | 10 cada una | 10 cada una |
 | PO1 | 15 | 15 |
-| PO2 | 15 | 20 |
+| PO2 | 15 | 15 |
 
-- **FD y PO2 del almuerzo bajados por Luciano el 26/12/2026** (la comanda decía FD 30 y PO2 20), en todas las listas. En L6 derecho, L1 invertida y L7 invertida el FD de la comanda incluye al hiper: ahí queda 30 − 17,5 = 12,5.
+- **FD 20 y PO2 15 en almuerzo y cena, en todas las listas: los bajó Luciano el 26/12/2026** (la comanda decía FD 30 y 25, y PO2 20). Donde el FD de la comanda incluye al hiper no se tocó: almuerzo de L6 derecho, L1 invertida y L7 invertida (30 − 17,5 = 12,5) y cena de L1 derecho, L7 derecho y L6 invertida (25 − 17,5 = 7,5).
 - **Hiper**: promedio **17,5**, separado. Se resta del grupo que lo trae en cada comanda (General, FD o DBT).
 - **Sin TACC no se cuenta**: Luciano lo agrega a mano cuando hace falta.
 - **Nefro**: al General del **almuerzo** se le restan **25** porque nefro lleva otro postre. **En la cena no.**
