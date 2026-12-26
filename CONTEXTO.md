@@ -191,7 +191,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 - **Queda fijo en la heladera** (Luciano, 26/12/2026, corrige lo anterior): está para cubrir un paciente de más o un postre mal estimado. **No se usa para el menú ni se manda a elaborar todos los días.**
 - Con el conteo del día, la app aparta esos números de lo más nuevo que no venza ese día y elabora **solo lo que falte** (en el turno mañana). Si lo que hay vence, lo repone.
 - **Sin el conteo del día, se toma como que está completo** y no se manda a hacer nada de más.
-- Excepción: los 13 postreros de gelatina se usan para PO1 en los menús que dicen "del stock", y ese día se reponen.
+- Excepción: los 13 postreros de gelatina se usan para PO1 en los menús que dicen "del stock", y ese día se reponen (confirmado por Luciano, 26/12/2026).
 
 ### Elaboraciones fijas
 
