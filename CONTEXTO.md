@@ -112,17 +112,19 @@ En el hospital, los días no laborables cuentan como feriado. Los días no labor
 
 | Dieta | Almuerzo | Cena |
 |---|---|---|
-| General | 160 | 180 |
+| General | 140 | 110 |
 | FD | 20 | 20 |
-| DBT | 25 | 25 |
+| DBT | 15 | 15 |
 | Astringente | 10 | 10 |
 | IDDSI 4, 5 y 6 | 25 en total (8, 8 y 9) | 25 en total (8, 8 y 9) |
-| PO1 | 15 | 15 |
+| PO1 | 10 | 10 |
 | PO2 | 15 | 15 |
 
 - **FD 20 y PO2 15 en almuerzo y cena, en todas las listas: los bajó Luciano el 26/12/2026** (la comanda decía FD 30 y 25, y PO2 20). Donde el FD de la comanda incluye al hiper no se tocó: almuerzo de L6 derecho, L1 invertida y L7 invertida (30 − 17,5 = 12,5) y cena de L1 derecho, L7 derecho y L6 invertida (25 − 17,5 = 7,5).
 - **Astringente de la cena bajado de 15 a 10 por Luciano el 26/12/2026.** El hiper lo revisó ese día y queda en 17,5.
 - **IDDSI: 25 en total entre las tres**, en almuerzo y cena (Luciano, 26/12/2026; antes 10 cada una). Las colaciones siguen con 4.
+- **General 140 y 110, PO1 10 y DBT 15** (Luciano, 26/12/2026; la comanda decía 160 y 180, 15 y 25). El General incluye hiper y nefro, que la app descuenta: quedan 97,5 postres en el almuerzo y 92,5 en la cena. Donde el DBT de la comanda incluye al hiper no se tocó (almuerzo de L8 derecho y cena de L8 invertida: 25 − 17,5 = 7,5).
+- **Los pacientes son los mismos de lunes a domingo**: en fin de semana y feriado solo cambian los autorizados.
 - **Hiper**: promedio **17,5**, separado. Se resta del grupo que lo trae en cada comanda (General, FD o DBT).
 - **Sin TACC no se cuenta**: Luciano lo agrega a mano cuando hace falta.
 - **Nefro**: al General del **almuerzo** se le restan **25** porque nefro lleva otro postre. **En la cena no.**
