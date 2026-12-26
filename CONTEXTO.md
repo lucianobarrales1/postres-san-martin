@@ -296,8 +296,8 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
 - Gelatina diet: **cajitas** (en la hoja impresa dice "cajas").
 - **Redondeo:** a la cantidad base completa. Se puede pasar a media en Ajustes.
   - **Si se pasa por hasta "un 3" de decimal (0,35 de la cantidad base), redondea para abajo** (gelatina 7,3 kg → 7 kg) y lo que falta lo cubre el stock de emergencia (regla de Luciano, 26/12/2026).
-  - Solo en los postres con stock de emergencia que van en kilos, gramos o cajitas: gelatina común y diet, flan común y diet. Los demás van siempre para arriba. Nunca baja a cero.
-  - Al tocar el postre dice "faltan N → emergencia". Es la constante `POCO`.
+  - **Solo en la gelatina común y la diet.** El **flan no** (ni común ni diet): va de a 0,5 kg y siempre sale, así que va para arriba, como los demás. Nunca baja a cero.
+  - Al tocar el postre dice "faltan N → emergencia". Son las constantes `POCO` y `PARABAJO`.
 
 ### Recetas
 
