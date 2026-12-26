@@ -209,7 +209,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 ### Gelatina con leche como comodín
 
-Lo que sobra de **gelatina con leche diet** puede cubrir los postres de **IDDSI de las colaciones**, porque esos pacientes no son diabéticos.
+Lo que sobra de **gelatina con leche diet** puede cubrir el postre de **IDDSI en las colaciones, el almuerzo y la cena** (Luciano, 26/12/2026; antes, solo en las colaciones), porque esos pacientes no son diabéticos. Primero se usa el stock del postre que les toca y después el comodín. El comodín cubre primero las colaciones y, con lo que queda, el almuerzo y la cena.
 
 ---
 
@@ -397,8 +397,7 @@ Todo queda guardado por día.
 
   Hay que preguntarle por las colaciones y los postreros **como encuesta, de a una pregunta**.
 - **Datos que faltan confirmar:**
-  - el rendimiento real del budín;
-  - si el comodín de gelatina con leche diet también se aplica en el almuerzo y la cena (hoy solo va en las colaciones).
+  - el rendimiento real del budín.
 - **No tocar el Excel "PEDIDO DE POSTRES.xlsx"** salvo que Luciano lo pida. Ahí los postres de leche siguen con 4 L de agua: el cambio a 3 L se hizo solo en la app.
 - **Skills de Luciano** con datos del hospital: `recetario-postres-san-martin`, `listas-tipificadas-san-martin`, `dietas-hospital-san-martin` y `comandas-pedidos-san-martin`. Para los postres de 2027, **esta app y este documento mandan** sobre el recetario viejo.
 - **Antes de publicar, probar** varias fechas, por ejemplo del 11 al 22/01/2027 incluyendo listas invertidas, y revisar que la hoja impresa salga en una sola A4.
