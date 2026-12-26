@@ -273,7 +273,7 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 | IDDSI 6 | Postre de chocolate | Gelatina | Postre de dulce de leche | Flan | Fécula | Gelatina | Postre de vainilla | Flan |
 
 - En la dieta DBT, la gelatina, el flan, la compota y la gelatina con leche son siempre la **versión diet**, y se marcan con una **"D"** en el envase.
-- **La fruta asada es una sola** (Luciano, 26/12/2026): se llama "Fruta asada", sin nada más, y es la misma para todos los menús, también para DBT. No lleva azúcar: en el horno pierde agua y los azúcares se concentran, así que ya sale dulce. Antes había una común con azúcar y una diet. Si un conteo viejo trae fruta asada diet, la app la suma como fruta asada.
+- **La fruta asada es una sola** (Luciano, 26/12/2026): se llama "Fruta asada", sin nada más, y es la misma para todos los menús, también para DBT. No lleva azúcar: en el horno pierde agua y los azúcares se concentran, así que ya sale dulce. **No volver a separarla en común y diet.**
 
 ### Postreros de sala
 
@@ -419,4 +419,5 @@ Todo queda guardado por día.
   - **Después de la cena:** es solo un control, para ver si falta algo y mandarlo a hacer esa tarde como emergencia para la mañana siguiente. Con los postres automáticos no debería faltar.
   - **Hecho el 24/12/2026:** la app descuenta sola la cena y la colación TT de esa noche (ver "Stock por lote").
 - **Datos de cada versión:** la versión del equipo (GitHub) guarda en Supabase y **arranca sin stock cargado**. Lo que se haya cargado en el artefacto de Claude queda guardado aparte y no pasa solo a GitHub. El primer día hay que cargar el stock en la versión de GitHub.
+- **Al 26/12/2026 la app todavía no está en uso:** lo cargado (stock y pedidos) son simulacros de Luciano y se puede borrar si él lo pide.
 - **Código del equipo:** lo guarda Luciano. Nunca va escrito en el repositorio.

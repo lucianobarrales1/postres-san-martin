@@ -273,9 +273,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 /* ================= estado y base de datos ================= */
 const S={aj:{},stock:{lotes:[]},ped:{},date:add(today(),1),tab:'pedido',ajL:'1',ajO:'d',ajS:'alm',ajCL:'1',ajCT:'ctm',loaded:{},db:null,local:false};
 const LS={get(k){try{return JSON.parse(localStorage.getItem('pst:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('pst:'+k,JSON.stringify(v))}catch(e){}}};
-// los conteos viejos podían traer fruta asada diet: ahora es la misma fruta asada
-const unaFruta=v=>JSON.parse(JSON.stringify(v??null).replace(/"fasadad"/g,'"fasada"'));
-S.aj=LS.get('postres/ajustes')||{};S.stock=unaFruta(LS.get('postres/stock'))||{lotes:[]};
+S.aj=LS.get('postres/ajustes')||{};S.stock=LS.get('postres/stock')||{lotes:[]};
 const q={},busy={},tm={};
 function save(path,obj){
  LS.set(path,obj);q[path]=obj;clearTimeout(tm[path]);tm[path]=setTimeout(()=>flush(path),500);
@@ -951,7 +949,7 @@ async function rpc(fn,args){
 }
 function applyDoc(path,data){
  if(q[path]||busy[path])return false;
- const v=unaFruta(data)||{};
+ const v=clone(data)||{};
  if(path==='postres/ajustes'){if(JSON.stringify(v)===JSON.stringify(S.aj))return false;S.aj=v}
  else if(path==='postres/stock'){if(!v.lotes)v.lotes=[];if(JSON.stringify(v)===JSON.stringify(S.stock))return false;S.stock=v}
  else if(path.startsWith('pedidos/')){const d=path.slice(8);if(JSON.stringify(v)===JSON.stringify(S.ped[d]||{}))return false;S.ped[d]=v}
@@ -1007,7 +1005,7 @@ if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.clau
  const timer=setTimeout(()=>toast('La base tarda en responder; lo que cargues se guarda igual'),10000);
  for(const[path,key]of[['postres/ajustes','aj'],['postres/stock','stock']]){
   db.doc(path).onSnapshot(sn=>{if(!sn.metadata.fromCache)clearTimeout(timer);if(sn.metadata.fromCache&&!sn.exists)return;if(q[path]||busy[path])return;
-   const v=sn.exists?unaFruta(sn.data()):(key==='stock'?{lotes:[]}:{});if(JSON.stringify(v)===JSON.stringify(S[key]))return;S[key]=v;LS.set(path,v);render()},()=>clearTimeout(timer));
+   const v=sn.exists?clone(sn.data()):(key==='stock'?{lotes:[]}:{});if(JSON.stringify(v)===JSON.stringify(S[key]))return;S[key]=v;LS.set(path,v);render()},()=>clearTimeout(timer));
  }
  subPed();
  for(const p in q)flush(p);
