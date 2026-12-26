@@ -243,7 +243,7 @@ const GUARD0=[{p:'Compota de peras',r:'compp',q:30},{p:'Naranja',r:'',q:0},{p:'B
 const FER0=['2026-12-24','2026-12-25','2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-25','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-20','2027-06-21','2027-07-09','2027-08-16','2027-10-11','2027-11-20','2027-12-08','2027-12-25'];
 /* autorizados que se sientan en el almuerzo, según el menú (Luciano, 26/12/2026). Solo las listas con gelatina o flan: en las demás comen fruta */
 const AUTM={'1d':'Medallón de pollo con puré','2d':'Ravioles con fileto','5d':'Fideos con salsa y pollo','3i':'Medallón con jardinera','5i':'Pan de pollo con puré mixto','7i':'Pollo al verdeo con arroz','8i':'Pollo con arroz amarillo'};
-const DEF={hip:17.5,autS:{alm:120,cena:30},autF:{sab:60,dom:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nef:25,emp:{gela:13,flan:0},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
+const DEF={hip:17.5,autS:{alm:120,cena:30},autF:{sab:60,dom:30},autL:{'1d':120,'2d':100,'5d':100,'3i':120,'5i':100,'7i':120,'8i':120},aut:{alm:[290,280,120,110],cena:[50,50,50,60]},col:{ctm:{},ctt:{}},em:{gela:20,flan:20,fland:15,gelad:15,fasada:15,comp:20,compd:20},fijo:[{r:'feccac',n:2,q:1,t:'TM',desde:'2027-01-11'}],step:1,nefD:{lmv:27,mjs:24,dom:0},emp:{gela:13,flan:0},n7:26,u7:{alm:true,cena:true},anc:'2027-01-11',ancG:[{desde:'2000-01-01',a:'2026-12-21'},{desde:'2027-01-11',a:'2027-01-11'}]};
 
 /* ================= utilidades ================= */
 const $=id=>document.getElementById(id);
@@ -289,12 +289,15 @@ function C(){
  const mos={};for(const s in MOS0){mos[s]={};for(const d in MOS0[s])mos[s][d]=((a.mos||{})[s]||{})[d]||MOS0[s][d]}
  return{hip:a.hip??DEF.hip,autS:Object.assign({},DEF.autS,a.autS||{}),autL:Object.assign({},DEF.autL,a.autL||{}),autF:Object.assign({},DEF.autF,a.autF||{}),aut:{alm:(a.aut||{}).alm||DEF.aut.alm,cena:(a.aut||{}).cena||DEF.aut.cena},
   col:a.colq||COL0,
-  em:Object.assign({},DEF.em,a.em||{}),step:a.step??DEF.step,nef:a.nef??DEF.nef,emp:Object.assign({},DEF.emp,a.emp||{}),ps:a.ps||PS0,n7:a.n7??DEF.n7,u7:Object.assign({},DEF.u7,a.u7||{}),
+  em:Object.assign({},DEF.em,a.em||{}),step:a.step??DEF.step,nefD:Object.assign({},DEF.nefD,a.nefD||{}),emp:Object.assign({},DEF.emp,a.emp||{}),ps:a.ps||PS0,n7:a.n7??DEF.n7,u7:Object.assign({},DEF.u7,a.u7||{}),
   fijo:a.fijo||DEF.fijo,anc:a.anc||DEF.anc,ancG:Array.isArray(a.ancG)?a.ancG:DEF.ancG,fer:a.fer||FER0,rec,mos,guard:a.guard||GUARD0,rac:a.rac||{}};
 }
+// nefro lleva otro postre: se resta del General del almuerzo, según el día (Luciano, 26/12/2026)
+const nefro=(c,inf)=>c.nefD[inf.wd===0?'dom':inf.wd%2?'lmv':'mjs'];
 function racAvg(c,key){
  const b=RAC0[key],o={};RK.forEach((k,i)=>o[k]=b[i]);
- o[b[9]]=Math.max(0,o[b[9]]-c.hip);o.hip=c.hip;
+ // el hiper va aparte del General (no está en los 140 / 110); solo se resta donde la comanda lo trae dentro de FD o DBT
+ if(b[9]!=='gen')o[b[9]]=Math.max(0,o[b[9]]-c.hip);o.hip=c.hip;
  Object.assign(o,c.rac[key]||{});return o;
 }
 
@@ -360,7 +363,7 @@ function demanda(c,inf,p,R){
   for(const d of SDIETS[s]){
   const qn=R[s][d];if(!qn)continue;const name=postreDe(c,inf,s,d);let rid=mapRec(name,d,c);
   if(rid==='budin'){budin=true;rid=null;dem.push({s,d,name:name+' (sale de la bandeja del día)',rid,env:'s',q:qn,bud:true});continue}
-  let qq=qn;if(s==='alm'&&d==='gen')qq=Math.max(0,qn-c.nef);if(!qq)continue;
+  let qq=qn;if(s==='alm'&&d==='gen')qq=Math.max(0,qn-nefro(c,inf));if(!qq)continue;
   dem.push({s,d,name,rid,env:d==='aut'?'c':'s',q:qq,iddsi:/^i[456]$/.test(d)});
  }
   // postreros de sala: salen de las raciones de sala (no IDDSI, que va en descartable); el resto queda en vaso 180
@@ -573,7 +576,7 @@ function vPedido(){
    const src=man?(p.man||{}):(p.rac||{});const v=(src[s]||{})[d];const b=res.base[s][d];
    return`<td><input class="n${v!=null?' ed':''}" id="r-${s}-${d}" data-r="${s}:${d}" type="number" inputmode="decimal" min="0" step="0.5" value="${v!=null?esc(v):man?'':esc(b)}" placeholder="${esc(b)}" aria-label="${l} ${SN[s]}"></td>`}).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">🩺 Al General del almuerzo se le restan ${c.nef} de nefro (llevan otro postre). En la cena no.</p>
+  <p class="note">🩺 Al General del almuerzo se le restan ${nefro(c,inf)} de nefro. El hiper va aparte.</p>
   <div class="note">Postres de cada dieta: ${['alm','cena'].map(s=>SN[s]+': '+DIETS.map(([d,l])=>l+' '+postreDe(c,inf,s,d)).join(', ')).map(esc).join('<br>')}</div>
   <h3 style="margin-top:14px">🥪 Colaciones de la lista ${inf.n} (siempre al derecho)</h3>
   <div class="scroll"><table><thead><tr><th>Colación</th><th>Postre</th><th>Para</th><th>Cantidad</th></tr></thead><tbody>
@@ -680,11 +683,11 @@ function vAjustes(){
  h+=`<details class="box" open><summary><b>📊 Raciones promedio por lista</b><span>sacadas de las comandas · hiper ${num(c.hip)}</span></summary><div class="in">
   <div class="f"><label>Lista<select id="aj-l">${[1,2,3,4,5,6,7,8].map(n=>`<option${S.ajL==n?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>Orientación<select id="aj-o"><option value="d"${S.ajO==='d'?' selected':''}>Derecho</option><option value="i"${S.ajO==='i'?' selected':''}>Invertida</option></select></label>
-  <label>Promedio de hiper (se descuenta del grupo que lo trae)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
+  <label>Hiper (va aparte del General)<input id="aj-hip" type="number" inputmode="decimal" step="0.5" value="${esc(c.hip)}"></label></div>
   <div class="scroll"><table><thead><tr><th>Dieta</th><th>Almuerzo</th><th>Cena</th></tr></thead><tbody>
   ${DIETS.filter(d=>d[0]!=='aut').map(([d,l])=>`<tr><td><b>${l}</b></td>${[['a',ra],['c',rc]].map(([s,o])=>`<td><input class="n${ovr(key+s,d)?' ed':''}" id="ar-${s}-${d}" data-ar="${key+s}:${d}" type="number" inputmode="decimal" step="0.5" min="0" value="${esc(o[d])}" aria-label="${l}"></td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">El hiper viene sumado a otro grupo en cada comanda (General, FD o DBT); acá ya está separado. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
+  <p class="note">El hiper va aparte: no está contado en General. Los números en rojo los cambiaste vos. <button class="btn l" id="aj-rr">↺ Volver a la comanda en esta lista</button></p>
  </div></details>`;
  h+=`<details class="box"><summary><b>🧑‍⚕️ Autorizados del comedor</b><span>almuerzo según el menú · cena ${c.autS.cena}</span></summary><div class="in">
   <div class="scroll"><table><thead><tr><th>Almuerzo, lunes a viernes</th><th>Se sientan</th></tr></thead><tbody>${Object.keys(AUTM).map(k=>`<tr><td>L${k[0]}${k[1]==='i'?' inv.':''} · ${esc(AUTM[k])}</td><td><input class="n" id="al-${k}" data-asl="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.autL[k])}" aria-label="${esc('Autorizados, '+AUTM[k])}"></td></tr>`).join('')}</tbody></table></div>
@@ -702,10 +705,10 @@ function vAjustes(){
    <td><select id="aci-${i}" data-ac="${i}:i"><option value="0"${!x.i?' selected':''}>No</option><option value="1"${x.i?' selected':''}>Sí</option></select></td>
    <td><button class="sb" data-acdel="${i}" aria-label="Quitar">✕</button></td></tr>`).join('')||'<tr><td colspan="6" class="st">Nada para elaborar en esta colación</td></tr>'}
   </tbody></table></div><button class="btn l" id="acadd">+ Agregar postre a esta colación</button>
-  <p class="note">Las colaciones van siempre al derecho, con el número de lista del día. No se cuentan sándwiches, queso y dulce, yogures, fruta, durazno, galletitas, magdalenas ni pan de salvado. El budín de pan es 1 bandeja por día (alcanza también para el hiper). Si sobra gelatina con leche diet, cubre a las IDDSI marcadas con "Sí".</p></div></details>`;
+  <p class="note">Las colaciones van siempre al derecho, con el número de lista del día. No se cuentan sándwiches, queso y dulce, yogures, fruta, durazno, galletitas, magdalenas ni pan de salvado. El budín de pan es 1 bandeja por día (alcanza también para el hiper). Lo que sobra de gelatina con leche cubre a IDDSI solo si le toca gelatina con leche.</p></div></details>`;
  h+=`<details class="box"><summary><b>🧊 Stock de emergencia, fijas, redondeo y 7ma/UAC</b><span>${Object.keys(c.em).filter(k=>c.em[k]>0&&c.rec[k]).length} postres con stock de emergencia · fijas: ${c.fijo.length} · 7ma/UAC ${c.n7}</span></summary><div class="in">
   <div class="f"><label>Redondear a<select id="aj-step"><option value="1"${c.step==1?' selected':''}>Receta completa (1 kg de gelatina, 500 g de flan…)</option><option value="0.5"${c.step==0.5?' selected':''}>Media receta (500 g de gelatina, 250 g de flan…)</option></select></label>
-  <label>Nefro: se resta del General del almuerzo<input id="aj-nef" type="number" inputmode="numeric" min="0" value="${esc(c.nef)}"></label>
+  ${[['lmv','lun, mié y vie'],['mjs','mar, jue y sáb'],['dom','domingo']].map(([k,t])=>`<label>Nefro ${t} (se resta del almuerzo)<input id="nf-${k}" data-nef="${k}" type="number" inputmode="numeric" min="0" value="${esc(c.nefD[k])}"></label>`).join('')}
   <label>Pacientes General de 7ma + UAC<input id="aj-n7" type="number" inputmode="numeric" value="${esc(c.n7)}"></label>
   <label>Sobrantes a 7ma/UAC en almuerzo<select id="aj-u7a"><option value="1"${c.u7.alm?' selected':''}>Sí</option><option value="0"${!c.u7.alm?' selected':''}>No</option></select></label>
   <label>Sobrantes a 7ma/UAC en cena<select id="aj-u7c"><option value="1"${c.u7.cena?' selected':''}>Sí</option><option value="0"${!c.u7.cena?' selected':''}>No</option></select></label></div>
@@ -903,7 +906,7 @@ document.addEventListener('change',e=>{
  if(ds.as){const v=pnum(el.value);setAj(a=>{a.autS=Object.assign({},DEF.autS,a.autS||{});a.autS[ds.as]=v??0});return}
  if(ds.au){const[s,i]=ds.au.split(':');const v=pnum(el.value)??0;setAj(a=>{a.aut=a.aut||{};a.aut[s]=(a.aut[s]||DEF.aut[s]).slice();a.aut[s][+i]=v});return}
  if(id==='aj-step'){setAj(a=>a.step=Number(el.value));return}
- if(id==='aj-nef'){const v=pnum(el.value);setAj(a=>{a.nef=v??0});return}
+ if(ds.nef){const v=pnum(el.value);setAj(a=>{a.nefD=a.nefD||{};if(v==null)delete a.nefD[ds.nef];else a.nefD[ds.nef]=v});return}
  if(ds.ps){const[col,i,r]=ds.ps.split(':');const raw=el.value.trim().toLowerCase();setAj(a=>{const ps=clone(a.ps||PS0);const o=ps[col][+i];if(raw==='')delete o[r];else o[r]=raw.startsWith('st')?'stock':(pnum(raw)||0);a.ps=ps});return}
  if(ds.emp){const v=pnum(el.value);setAj(a=>{a.emp=Object.assign({},DEF.emp,a.emp||{});a.emp[ds.emp]=v||0});return}
  if(id==='aj-n7'){const v=pnum(el.value);setAj(a=>{if(v==null)delete a.n7;else a.n7=v});return}
