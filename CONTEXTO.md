@@ -24,6 +24,7 @@ Documento para retomar el trabajo en una conversación nueva. Lo armó Claude el
   - tipografías **Barlow** y **Barlow Condensed**; líneas finas, esquinas casi rectas, sin sombras;
   - **sin emojis** en la app, sin tarjetas redondeadas ni etiquetas tipo pastilla;
   - menú abajo en el celular (Pedido, Stock, Ajustes) y arriba en la computadora;
+  - el **ícono** del celular queda como estaba, con el diseño anterior (lo decidió Luciano el 26/12/2026);
   - las propuestas están en https://claude.ai/artifact/CXE7iaE3kW5ku5WZk3MAZV.
 - **No usar nunca la palabra "tandas"**. Las cantidades van en **kilos o gramos** (ver sección 6).
 - Para preguntarle datos, conviene hacerlo **como encuesta, de a una pregunta**.
@@ -419,5 +420,5 @@ Todo queda guardado por día.
   - **Después de la cena:** es solo un control, para ver si falta algo y mandarlo a hacer esa tarde como emergencia para la mañana siguiente. Con los postres automáticos no debería faltar.
   - **Hecho el 24/12/2026:** la app descuenta sola la cena y la colación TT de esa noche (ver "Stock por lote").
 - **Datos de cada versión:** la versión del equipo (GitHub) guarda en Supabase y **arranca sin stock cargado**. Lo que se haya cargado en el artefacto de Claude queda guardado aparte y no pasa solo a GitHub. El primer día hay que cargar el stock en la versión de GitHub.
-- **Al 26/12/2026 la app todavía no está en uso:** lo cargado (stock y pedidos) son simulacros de Luciano y se puede borrar si él lo pide.
+- **Al 26/12/2026 la app todavía no está en uso:** lo que cargue Luciano hasta el 10/01/2027 son simulacros. Ese día se vaciaron el stock y los pedidos de prueba; los ajustes no se tocaron.
 - **Código del equipo:** lo guarda Luciano. Nunca va escrito en el repositorio.
