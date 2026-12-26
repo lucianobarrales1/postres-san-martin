@@ -413,11 +413,13 @@ const GELAS=['gela','gelad','gelal','gelald','gelast'],DELECHE=['pch','pvai','pd
    Solo en la gelatina, que va de a 1 kg; el flan no, porque va de a 0,5 kg y siempre sale. Nunca baja a cero */
 const POCO=0.35,PARABAJO=['gela','gelad'];
 const redondo=(c,r,x)=>{const n=Math.floor(x+1e-9);return PARABAJO.includes(r)&&c.em[r]>0&&n>=1&&x-n<=POCO+1e-9?n:Math.ceil(x-1e-9)};
+/* compota y fruta asada, de 5 en 5 al más cercano: 22 → 20, 22,5 → 25 (Luciano, 26/12/2026). Lo que falta lo cubre la emergencia */
+const DE5=5;
 const armar=(c,t,r,o,extra)=>{const rc=c.rec[r];let qty,up,frac,sur=0;
   o.p=o.p||0;
   if(rc.t==='t'){frac=o.s/rc.ys+o.p/(rc.yp||rc.ys)+o.c/(rc.yc||rc.ys);const st=r==='remojo'||r==='budin'?1:c.step;qty=redondo(c,r,frac/st)*st;up=Math.ceil(frac/st-1e-9)*st;sur=(qty-frac)*rc.ys}
   else if(rc.t==='c'){qty=redondo(c,r,(o.s+o.c+o.p)/rc.ys);up=Math.ceil((o.s+o.c+o.p)/rc.ys-1e-9);sur=qty*rc.ys-(o.s+o.c+o.p)}
-  else{qty=Math.ceil(o.s+o.c+o.p-1e-9)}
+  else{const x=o.s+o.c+o.p;qty=Math.floor(x/DE5+0.5+1e-9)*DE5;up=Math.ceil(x/DE5-1e-9)*DE5;sur=qty-x}
   return Object.assign({key:t+':'+r,t,r,q:qty,up:up??qty,s:o.s,c:o.c,p:o.p,sur,src:o.src||[]},extra||{})};
 /* para practicar con otra fecha: toma el último conteo como si fuera del día en que se elabora. No guarda nada */
 function correr(st,E){const k=dn(E)-dn(st.dia),m=l=>({...l,f:add(l.f,k)});return Object.assign({},st,{dia:E,lotes:(st.lotes||[]).map(m)})}
@@ -524,6 +526,7 @@ function final(res){
  const p=res.p,ov=p.ov||{},out={TT:[],TM:[]},del=[],J=juntos(res,ov);
  for(let it of res.items){const x=J.find(x=>x.a===it||x.b===it);if(x){if(x.b===it)continue;it=x.j}
   const o=ov[it.key]||{};if(o.del){del.push(it);continue}
+  if(!it.q&&o.q==null)continue; // redondeó a 0: lo cubre la emergencia
   const t=o.t||it.t;out[t].push(Object.assign({},it,{qf:o.q??it.q,ed:o.q!=null&&o.q!==it.q,mv:!!o.t&&o.t!==it.t}))}
  for(const x of (p.extra||[]))out[x.t==='TM'?'TM':'TT'].push({key:'x:'+x.id,extra:x,r:x.r,t:x.t,qf:x.q});
  return{out,del};
@@ -651,7 +654,7 @@ function item(it,c,t,dem){
  if(it.ed)nt.push('calculado: '+cant(rc,it.q));if(it.mv)nt.push('cambiado de turno');if(it.junto)nt.push('para los dos turnos');if(it.extra)nt.push('agregado a mano');
  return`<li class="it"><details data-it="${k}"${S.openIt===it.key?' open':''}><summary><span class="nm">${esc(nm)}</span><span class="pu" aria-hidden="true"></span><span class="ca${it.ed||it.mv||it.extra?' ed':''}">${esc(num(lib?it.qf:qd(rc,it.qf)))}</span><span class="uc">${esc(corta)}</span></summary>
  <div class="dd">${ing.length?`<ul>${ing.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${rp.length?tablaEnv(rp,rc):''}${nt.length?`<div class="st">${esc(nt.join(' · '))}</div>`:''}
- <div class="ctl"><button class="lk" data-cc="${k}">Cambiar cantidad</button><label class="cq" hidden><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}">${esc(corta)}</label><button class="lk" data-mv="${k}">Pasar a la ${t==='TT'?'mañana':'tarde'}</button><button class="lk" data-del="${k}">Quitar</button>${it.junto?`<button class="lk" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
+ <div class="ctl"><button class="lk" data-cc="${k}">Cambiar cantidad</button><label class="cq" hidden><input class="qty${it.ed?' ed':''}" id="q-${k}" data-q="${k}" type="number" inputmode="decimal" min="0" step="${rc.t==='t'?r3(kOf(rc)/2):rc.t==='u'&&!lib?DE5:1}" value="${esc(lib?it.qf:qd(rc,it.qf))}" aria-label="Cantidad de ${esc(nm)}">${esc(corta)}</label><button class="lk" data-mv="${k}">Pasar a la ${t==='TT'?'mañana':'tarde'}</button><button class="lk" data-del="${k}">Quitar</button>${it.junto?`<button class="lk" data-sep="${k}">Separar</button>`:''}</div></div></details></li>`;
 }
 /* planilla de stock: mismos renglones y orden que la de papel. [grupo, receta, envase, nombre, detalle] */
 const PLAN=[[1,'gela','p','Gelatina','postrero'],[1,'gela','s','Gelatina','vaso 180'],[1,'gelad','s','Gelatina','diet'],

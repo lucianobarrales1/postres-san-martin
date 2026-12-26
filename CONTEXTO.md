@@ -317,6 +317,7 @@ Son para los pacientes **con vajilla física**. Van **siempre de a 13**: solo Ge
 - Féculas: **g** de fécula, de a 90 g.
 - Budín de pan: **bandeja**.
 - Compota y fruta asada: **porciones** (en la hoja impresa dice "unidades").
+  - **Siempre de 5 en 5, al más cercano** (Luciano, 26/12/2026): 22 → 20; 22,5 o más → 25. Vale para compota común, compota diet y fruta asada. Si redondea para abajo, lo que falta lo cubre la emergencia. Lo que se escribe a mano queda tal cual. Es la constante `DE5`.
 - Gelatina diet: **cajitas** (en la hoja impresa dice "cajas").
 - **Redondeo:** a la cantidad base completa. Se puede pasar a media en Ajustes.
   - **Si se pasa por hasta "un 3" de decimal (0,35 de la cantidad base), redondea para abajo** (gelatina 7,3 kg → 7 kg) y lo que falta lo cubre el stock de emergencia (regla de Luciano, 26/12/2026).
