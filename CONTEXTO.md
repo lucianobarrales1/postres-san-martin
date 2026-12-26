@@ -186,12 +186,13 @@ Los sobrantes que vencen en D, después de cubrir el menú, se mandan a **7ma y 
 
 ### Stock de emergencia
 
-- **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 20 y compota diet 20. Los demás postres no tienen.
+- **En vasos:** gelatina común 20, flan común 20, flan diet 15, gelatina diet 15, fruta asada 15 (la bajó Luciano el 26/12/2026), compota común 15 y compota diet 15 (Luciano, 26/12/2026; antes 20). Los demás postres no tienen.
 - **En postrero de sala:** solo gelatina, 13. El flan en postrero lo sacó Luciano el 26/12/2026: alcanza con los 20 en vaso.
-- Es lo que **siempre tiene que haber en la heladera**, para cubrir un paciente de más o un postre mal estimado. No se manda a elaborar todos los días.
-- **Todo lo que se anota en el stock baja el pedido, con la emergencia incluida** (Luciano, 26/12/2026, es la regla que manda): el menú pide 45 compotas y hay 20 → 25; pide 50 y hay 20 → 30; pide 65 y hay 30 → 35. No apartar la emergencia ni volver a sumarla porque el menú la usó.
-- Se elabora para reponerla solo si **el conteo muestra menos** de esos números (lo que falta), o si lo que hay vence sin usarse.
-- **Sin el conteo del día, se toma como que está completa** y no se manda a hacer nada de más.
+- **Es fijo: después de servir el menú, eso tiene que quedar en la heladera** (Luciano, 26/12/2026, última palabra). Sirve para cubrir un paciente de más o un postre mal estimado.
+- **Cuenta: se elabora = lo que pide el menú + emergencia − lo que se contó.** O sea, baja el pedido solo lo que hay por encima de la emergencia. Con 45 compotas de menú y emergencia 15: si hay 15 → 45; si hay 20 → 40; si hay 30 → 30; si hay 0 → 60. (Ese mismo día probamos descontar también la emergencia y Luciano aclaró que se había expresado mal.)
+- Si lo que hay vence ese día, se usa para el menú y la emergencia se repone con elaboración nueva.
+- **Sin el conteo del día, se toma como que está completa** y se elabora solo lo del menú.
+- Lo poco (menos de 10 compotas o frutas asadas) sale de la emergencia y se repone después.
 - Excepción: los 13 postreros de gelatina se usan para PO1 en los menús que dicen "del stock", y ese día se reponen (confirmado por Luciano, 26/12/2026).
 
 ### Elaboraciones fijas
